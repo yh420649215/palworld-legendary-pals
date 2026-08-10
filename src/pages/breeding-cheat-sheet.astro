@@ -192,15 +192,25 @@ const pals = [
     </a>
   </div>
 
-  <!-- QUICK REFERENCE — prioritized, not equal-weight -->
-  <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
-    <div class="bg-[#0d0d0d] border border-[#3ecf8e]/20 rounded-lg p-4">
-      <p class="text-sm font-semibold text-[#fafafa] mb-1"> Frostallion Noct is the only exception</p>
-      <p class="text-xs text-[#898989] leading-relaxed">Only legendary that breaks same-species rule. Must pair <span class="text-[#7dd3fc]">Frostallion</span> + <span class="text-[#a78bfa]">Helzephyr</span>. Lucky passive can be inherited.</p>
+  <!-- BREEDING MECHANICS OVERVIEW -->
+  <div class="mt-8 border-t border-[#2e2e2e] pt-8">
+    <h2 class="text-xl font-normal text-[#fafafa] mb-4 tracking-tight">Breeding Mechanics Overview</h2>
+    <div class="space-y-4 text-sm text-[#b4b4b4] leading-relaxed">
+      <p>
+        Understanding the core breeding mechanics helps you plan your legendary Pal breeding strategy. Here is how the key systems work in Palworld 1.0.
+      </p>
+      <p>
+        <strong class="text-[#fafafa]">Breed Power:</strong> Each Pal has a hidden breed power value. When two different Pals breed, the game averages their breed power values to determine the offspring species. This is why Frostallion (breed power 120) is harder to produce through chain-breeding than Necromus (breed power 70). For legendary Pals, same-species breeding bypasses the breed power calculation entirely.
+      </p>
+      <p>
+        <strong class="text-[#fafafa]">Egg Types:</strong> The egg type is determined by the offspring Pal's element. Huge Dragon Egg for Jetragon, Huge Frozen Egg for Frostallion, Huge Dark Egg for Frostallion Noct and Necromus, Huge Common Egg for Paladius, and Huge Damp Egg for Neptilius. All legendary eggs take approximately 2 hours to hatch on default incubation settings.
+      </p>
     </div>
-    <div class="bg-[#0d0d0d] border border-[#2e2e2e] rounded-lg p-4">
-      <p class="text-sm font-semibold text-[#fafafa] mb-1">5 of 6 are same-species only</p>
-      <p class="text-xs text-[#898989] leading-relaxed">All eggs hatch in ~2 hours. Highest breed power: Frostallion (120). All share <span class="text-[#3ecf8e]">Legend</span> passive.</p>
-    </div>
+  </div>
+
+  <!-- QUICK REFERENCE -->
+  <div class="mt-8 bg-[#0d0d0d] border border-[#2e2e2e] rounded-lg p-4">
+    <p class="text-sm font-semibold text-[#fafafa] mb-1">5 of 6 are same-species only</p>
+    <p class="text-xs text-[#898989] leading-relaxed">All eggs hatch in ~2 hours. Highest breed power: Frostallion (120). All share the <span class="text-[#3ecf8e]">Legend</span> passive. The one exception — Frostallion Noct (Frostallion + Helzephyr) — is covered in the note above.</p>
   </div>
 </BaseLayout>

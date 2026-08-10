@@ -81,11 +81,11 @@ const faqItems = [
   },
   {
     question: 'What level do I need to fight legendaries in 1.0?',
-    answer: 'Most legendary Pals are level 60, except Jetragon (level 70) and Frostallion Noct (level 65). You should be at least level 55 with optimized gear, elemental counters, and Legendary Spheres. Bring Ice-types for Jetragon, Fire-types for Frostallion, Dragon-types for Frostallion Noct, and Neutral-types for Paladius.'
+    answer: 'Most legendary Pals are level 60, except Jetragon (level 70) and Frostallion Noct (level 65). You should be at least level 55 with optimized gear, elemental counters, and Legendary Spheres. Bring Ice-types for Jetragon, Fire-types for Frostallion, Dragon-types for Frostallion Noct, and Dark-types for Paladius.'
   },
   {
     question: 'Is the Legend passive still worth it?',
-    answer: 'Absolutely. Legend now gives +25% Attack, +20% Defense, and +15% Movement Speed (buffed from +20%/+20%/+15%). It is still a mandatory passive on every legendary Pal — for combat builds, speed builds, and even base worker builds. The buff actually made it stronger, not weaker.'
+    answer: 'Absolutely. Legend is still a mandatory passive on every legendary Pal — for combat builds, speed builds, and even base worker builds. wiki.gg lists Attack +20%, Defense +20%, and Movement Speed +15%; the 1.0 changelog confirms Legend was enhanced but doesn\'t publish exact new values. The buff made it stronger, not weaker.'
   },
   {
     question: 'Which legendary Pal got the biggest buff in 1.0?',
@@ -95,16 +95,16 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Palworld 1.0: All 6 Legendary Pal Changes & Buffs (2026)"
-  description="Palworld 1.0 changed every legendary Pal — new locations, buffed passives, higher levels. Jetragon moved, Frostallion Noct now spawns wild. See all 6 changes."
+  title="Palworld 1.0 Legendary Pals: All 6 Changes & Buffs Explained"
+  description="Every legendary Pal change in Palworld 1.0: Jetragon moved to Sunreach, Frostallion Noct now wild-spawns, buffed passives, higher levels. Quick-summary table for all 6."
   ogImage="/images/jetragon.webp"
   faqItems={faqItems}
 >
   <!-- Article schema --><script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Article',
-    'headline': 'Palworld 1.0: Every Legendary Pal Change & Buff Explained',
-    'description': 'Palworld 1.0 changed every legendary Pal — new locations, buffed passives, higher levels. Jetragon moved, Frostallion Noct now spawns wild. See all 6 changes.',
+    'headline': 'Palworld 1.0 Legendary Pals: All 6 Changes & Buffs Explained',
+    'description': 'Every legendary Pal change in Palworld 1.0: Jetragon moved to Sunreach, Frostallion Noct now wild-spawns, buffed passives, higher levels. Quick-summary table for all 6.',
     'image': new URL('/images/jetragon.webp', Astro.site || Astro.url).href,
     'url': Astro.url.href,
     'datePublished': '2026-07-27',
@@ -158,6 +158,16 @@ const faqItems = [
       Jetragon moved. Frostallion Noct spawns wild now. The Legend passive got buffed, work suitability values jumped across the board, and the Palpedia was renumbered. Palworld 1.0 touched every single legendary Pal — here's exactly what changed, Pal by Pal, with before-and-after data from the wiki.
     </p>
   </section>
+
+  <!-- ===== TL;DR: instant-answer block (AI-referral / 0s-bounce fix) ===== -->
+  <div class="bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5 mb-10">
+    <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR — Legendary Pals in 1.0</p>
+    <ul class="text-xs text-[#898989] leading-relaxed space-y-1.5 list-disc list-inside">
+      <li><strong class="text-[#b4b4b4]">All 6 legendary Pals changed.</strong> Jetragon moved to Sunreach (-553, -1332) at Level 70; Frostallion Noct now spawns wild at No. 3 Wildlife Sanctuary (689, 648).</li>
+      <li><strong class="text-[#b4b4b4]">Buffed across the board.</strong> Legend passive enhanced (exact value unlisted; wiki.gg lists +20% ATK), Emperor passives increased (exact values unlisted), work suitabilities re-scaled to the new 10-level system.</li>
+      <li><strong class="text-[#b4b4b4]">Biggest change:</strong> Frostallion Noct went from breed-only to a catchable Level 65 Alpha. Full before/after table below ↓</li>
+    </ul>
+  </div>
 
   <!-- ===== NAV: Sticky ToC (desktop) ===== -->
   <nav class="hidden lg:block lg:float-left lg:-ml-52 lg:w-48 lg:mr-8 lg:mb-8 sticky top-20 z-40" aria-label="Table of Contents">
@@ -267,9 +277,9 @@ const faqItems = [
         <div class="sr-only">Legend Passive</div>
         <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">Legend Passive Buffed</h3>
         <p class="text-xs text-[#b4b4b4] leading-relaxed">
-          <span class="text-[#898989] line-through">+20% ATK/DEF, +15% SPD</span><br/>
-          <span class="text-green-400 font-semibold">→ +25% ATK, +20% DEF, +15% SPD</span><br/>
-          The Attack boost jumped from 20% to 25%. Every legendary Pal hits harder now.
+          <span class="text-[#898989] line-through">+20% ATK/DEF, +15% SPD (pre-1.0 wiki.gg)</span><br/>
+          <span class="text-green-400 font-semibold">→ Enhanced in 1.0 — exact new value unpublished</span><br/>
+          The 1.0 changelog confirms Legend was enhanced but doesn't publish exact new values. wiki.gg currently lists Attack +20%, Defense +20%, Movement Speed +15%.
         </p>
       </div>
 
@@ -278,7 +288,7 @@ const faqItems = [
         <div class="sr-only">Emperor Passives</div>
         <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">Elemental Emperor Passives Buffed</h3>
         <p class="text-xs text-[#b4b4b4] leading-relaxed">
-          Ice Emperor, Divine Dragon, Lord of the Underworld, and Celestial Emperor all received damage increases. Elemental damage went from <span class="text-[#898989] line-through">+20%</span> to <span class="text-green-400 font-semibold">+25%</span>. This compounds with the Legend passive buff — legendary Pals with both passives got a double damage upgrade.
+          Ice Emperor, Divine Dragon, Lord of the Underworld, and Celestial Emperor all received damage increases. wiki.gg lists each at +20% elemental damage; the 1.0 notes confirm the passives were increased but exact values are unlisted. This compounds with the Legend passive buff — legendary Pals with both passives got a double damage upgrade.
         </p>
       </div>
 
@@ -358,7 +368,7 @@ const faqItems = [
           <li><strong class="text-[#fafafa]">Level:</strong> <span class="text-[#898989] line-through">60</span> → <span class="text-green-400 font-semibold">70</span> — now the highest-level wild Pal in the game</li>
           <li><strong class="text-[#fafafa]">Aerial Missile:</strong> Partner skill attack values scale from 13→26 across condensation levels. The rapid-fire missiles received a damage buff.</li>
           <li><strong class="text-[#fafafa]">Stats:</strong> Base HP 110, ATK 140, DEF 110 — unchanged in 1.0, but the level increase means the Alpha encounter has more total HP and damage</li>
-          <li><strong class="text-[#fafafa]">Passives:</strong> Legend + Divine Dragon. Both got buffed (Legend: +20%→+25% ATK; Divine Dragon: elemental damage up)</li>
+          <li><strong class="text-[#fafafa]">Passives:</strong> Legend + Divine Dragon. Both got buffed (Legend: enhanced — wiki.gg lists +20% ATK; Divine Dragon: elemental damage up, exact value unlisted)</li>
         </ul>
 
         <h3 class="text-[16px] font-normal text-[#fafafa] mt-5">Work Suitability</h3>
@@ -417,7 +427,7 @@ const faqItems = [
         <h3 class="text-[16px] font-normal text-[#fafafa] mt-5">Stat & Skill Changes</h3>
         <ul class="list-disc list-inside space-y-1 text-sm">
           <li><strong class="text-[#fafafa]">Level:</strong> New wild Alpha at level 65</li>
-          <li><strong class="text-[#fafafa]">Passives:</strong> Legend + Lord of the Underworld. Both buffed — Legend ATK 20%→25%, Lord of the Underworld elemental damage increased</li>
+          <li><strong class="text-[#fafafa]">Passives:</strong> Legend + Lord of the Underworld. Both buffed — Legend enhanced (wiki.gg lists +20% ATK), Lord of the Underworld elemental damage increased (exact value unlisted)</li>
           <li><strong class="text-[#fafafa]">Base Stats:</strong> HP 140, ATK 140, DEF 135. Unchanged — Frostallion Noct remains one of the tankiest legendary mounts</li>
           <li><strong class="text-[#fafafa]">Black Steed:</strong> Partner skill converts player attacks to Dark element and boosts Dark attack damage up to +100% at max condensation</li>
         </ul>
@@ -474,7 +484,7 @@ const faqItems = [
 
         <h3 class="text-[16px] font-normal text-[#fafafa] mt-5">Stat & Skill Changes</h3>
         <ul class="list-disc list-inside space-y-1 text-sm">
-          <li><strong class="text-[#fafafa]">Ice Emperor Passive:</strong> Elemental damage increased. Combined with Legend's ATK buff (20%→25%), Frostallion hits harder than pre-1.0</li>
+          <li><strong class="text-[#fafafa]">Ice Emperor Passive:</strong> Elemental damage increased. Combined with Legend's buff, Frostallion hits harder than pre-1.0</li>
           <li><strong class="text-[#fafafa]">Base Stats:</strong> HP 140, ATK 140, DEF 120 — unchanged</li>
           <li><strong class="text-[#fafafa]">Ice Steed:</strong> Partner skill still converts player attacks to Ice, boosts Ice attack up to +100%, and increases player ATK up to +40% at max condensation</li>
         </ul>
@@ -526,7 +536,7 @@ const faqItems = [
 
         <h3 class="text-[16px] font-normal text-[#fafafa] mt-5">Location & Level</h3>
         <p>
-          <strong>Unchanged.</strong> Necromus spawns as a level 60 Alpha at the Desiccated Desert, coordinates <code class="text-[#3ecf8e] bg-[#0a0a0a] px-1.5 py-0.5 rounded text-xs">(447, 679)</code>. It spawns alongside Paladius — you'll be fighting both legendary centaur Pals simultaneously. Bring Neutral-type Pals for Paladius and Dragon-types for Necromus.
+          <strong>Unchanged.</strong> Necromus spawns as a level 60 Alpha at the Desiccated Desert, coordinates <code class="text-[#3ecf8e] bg-[#0a0a0a] px-1.5 py-0.5 rounded text-xs">(447, 679)</code>. It spawns alongside Paladius — you'll be fighting both legendary centaur Pals simultaneously. Bring Dark-type Pals for Paladius and Dragon-types for Necromus.
         </p>
 
         <h3 class="text-[16px] font-normal text-[#fafafa] mt-5">Stat & Skill Changes</h3>
@@ -609,7 +619,7 @@ const faqItems = [
         <div class="bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-4 mt-3">
           <p class="text-sm text-[#fafafa] font-semibold mb-1">Dual Encounter Strategy</p>
           <p class="text-xs text-[#898989] leading-relaxed">
-            Paladius and Necromus spawn together in the Desiccated Desert. Necromus is the priority target — it's faster and hits harder. Use Neutral-type attacks against Paladius (it resists nothing but has high DEF). Dragon-types handle Necromus. Bring both element types and focus Necromus down first.
+            Paladius and Necromus spawn together in the Desiccated Desert. Necromus is the priority target — it's faster and hits harder. Use Dark-type attacks against Paladius (it's weak to Dark but has high DEF). Dragon-types handle Necromus. Bring both element types and focus Necromus down first.
           </p>
         </div>
 
@@ -702,7 +712,7 @@ const faqItems = [
       <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-5">
         <h3 class="text-[16px] font-normal text-[#fafafa] mb-3">Combat Tier</h3>
         <ul class="space-y-2 text-sm text-[#b4b4b4]">
-          <li>• <strong class="text-[#fafafa]">Legend buff (+20%→+25% ATK)</strong> means every legendary hits ~5% harder than pre-1.0.</li>
+          <li>• <strong class="text-[#fafafa]">Legend buff confirmed</strong> (exact new value unlisted; wiki.gg lists +20% ATK) means every legendary hits harder than pre-1.0.</li>
           <li>• <strong class="text-[#fafafa]">Necromus</strong> (145 ATK) and <strong class="text-[#fafafa]">Neptilius</strong> (145 ATK) tie for highest legendary attack stat.</li>
           <li>• <strong class="text-[#fafafa]">Paladius</strong> (145 DEF) remains the tankiest Pal in the game — no competition.</li>
           <li>• <strong class="text-[#fafafa]">Elemental Emperor buffs</strong> compound with Legend buff: Ice/Fire/Dark/Dragon legendaries all hit meaningfully harder.</li>
@@ -726,7 +736,7 @@ const faqItems = [
         <ul class="space-y-2 text-sm text-[#b4b4b4]">
           <li>• <strong class="text-[#fafafa]">Frostallion Noct</strong> now catchable — eliminates the breeding gate for Dark-type chains.</li>
           <li>• <strong class="text-[#fafafa]">Condensation reduction</strong> (116→48) means max-ranking a legendary is 59% faster. Speed breeding + condensing is the new endgame loop.</li>
-          <li>• <strong class="text-[#fafafa]">Legend passive inheritance</strong> is now higher-value (25% ATK) — makes it worth breeding onto non-legendary Pals via chain breeding.</li>
+          <li>• <strong class="text-[#fafafa]">Legend passive inheritance</strong> is now higher-value (enhanced in 1.0; wiki.gg lists +20% ATK) — makes it worth breeding onto non-legendary Pals via chain breeding.</li>
           <li>• <strong class="text-[#fafafa]">Philanthropist</strong> passive makes mass breeding viable. Pair with the empty-slot strategy from the <a href="/breeding-how-to/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">speed breeding guide</a>.</li>
         </ul>
       </div>

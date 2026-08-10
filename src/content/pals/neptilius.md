@@ -16,7 +16,7 @@ This is a late-game area. You'll need cold-resistant gear and high-level Pals to
 
 ## How to Catch
 
-Bring Water-type counters. Neptilius is pure Water, so Electric or Grass Pals will wreck it. A good Jolthog or a high-level Verdash can take it down fast.
+Bring Electric-type counters. Neptilius is pure Water, so Electric Pals will wreck it — Grass deals only neutral damage (its 2× is vs Ground, not Water). A good Jolthog or a high-level Grizzbolt can take it down fast.
 
 Don't try to capture it at full health. Weaken it to below 20% HP first. Use a Legendary or Hyper Sphere for the best catch rate. The boss has a decent capture rate compared to some other alpha Pals, but don't waste cheap spheres.
 
@@ -30,14 +30,14 @@ It's a glass cannon. High attack for a Water type, but defense is average and HP
 
 ## Neptilius Weakness
 
-Neptilius is a Water-type Pal, making it weak to **Electric** and **Grass** attacks. Both types deal **2× damage** to Water Pals. Electric and Grass Pals also resist Water attacks, taking only **0.5× damage** in return — giving you a massive defensive and offensive edge.
+Neptilius is a Water-type Pal, making it weak to **Electric** attacks. Electric deals **2× damage** to Water Pals, and Electric Pals also resist Water attacks, taking only **0.5× damage** in return — a massive offensive and defensive edge. Grass, by contrast, deals neutral **1× damage** to Water (Grass's 2× is only vs Ground), so don't bother with Grass-type counters.
 
 ### Best Counters
 
 | Pal | Type | Why |
 |-----|------|-----|
 | **Grizzbolt** | Electric | The premier Electric-type damage dealer. Its Electric active skills (Spark Blast, Lightning Strike) hit Neptilius for 2× damage, and it resists Water attacks at 0.5×. High Attack stat makes short work of Neptilius's modest 105 HP pool. |
-| **Verdash** | Grass | Pure Grass-type with strong Attack and Grass active skills like Seed Mine and Grass Tornado. Hits for 2× while taking only 0.5× from Water moves. Much easier to obtain than Grizzbolt. |
+| **Univolt** | Electric | An accessible Electric-type mount with solid Attack and Electric active skills. Hits Neptilius for 2× while taking only 0.5× from Water moves — a strong mid-game pick between Jolthog and Grizzbolt. |
 | **Jolthog** | Electric | An accessible early-game Electric Pal. While its stats are lower, Jolthog is easy to catch and its Electric attacks still deal the full 2× to Neptilius. A good budget option if you're tackling Neptilius early. |
 
 ### What to Avoid
@@ -45,7 +45,7 @@ Neptilius is a Water-type Pal, making it weak to **Electric** and **Grass** atta
 | Type | Why |
 |------|-----|
 | **Fire** | Water Pals resist Fire at **0.5× damage**. Your Fire attacks hit for half — and Fire Pals take full damage from Water moves in return. Blazamut and friends stay home. |
-| **Water** | Water resists Water at **0.5× damage**. Mirror matches are slow and give you no defensive advantage — Neptilius hits your Water Pals for 1× while you hit for 0.5×. |
+| **Water** | Water vs Water deals **1× damage** — same-element matchups have no bonus or penalty. Mirror matches are slow and give you no defensive advantage: Neptilius hits your Water Pals for 1× and you hit back for 1×. |
 
 ## Drops
 
@@ -64,7 +64,7 @@ Neptilius is a Water-type Pal, making it weak to **Electric** and **Grass** atta
 Neptilius's Partner Skill is **Sentinel of the Great Sea**. While fighting together, it follows up your attacks with spear strikes. Can be ridden to travel quickly across water. While mounted, it can leap high into the air over water. Swimming speed increases with condensation level.
 ## Tips & Strategy
 
-- Bring an Electric or Grass weapon or Pal to deal extra damage. Water takes double damage from Electric and Grass in Palworld.
+- Bring an Electric weapon or Pal to deal extra damage. Water takes double damage from Electric in Palworld (Grass is neutral).
 - Use a grappling hook to dodge its water jet attack. The boss telegraphs the attack with a charge-up animation.
 - Don't bother breeding Neptilius if you just want one—the boss spawn is easier to farm.
 - If you're farming Pure Quartz or Carbon Fiber, kill the boss, fast travel away, come back. The respawn timer is about 15 minutes in-game.
@@ -84,13 +84,17 @@ Neptilius follows standard legendary breeding: same species only. It produces a 
 
 ## Passive Skills
 
-- **Legend** — Attack +20%, Defense +20%, Movement Speed +15%. Universal legendary combat passive.
+- **Legend** — Attack +20% (per wiki.gg; the 1.0 changelog confirms Legend was enhanced but doesn't publish exact new values), Defense +20%, Movement Speed +15%. Universal legendary combat passive.
 - **Lunker** — 20% increase to Water attack damage, 20% increase to Ice attack damage, and 20% increase to Defense. One of the strongest hybrid passives in the game. Exclusive to Neptilius.
 
-Both passives are guaranteed on every wild-caught Neptilius. Lunker is exceptional: it buffs two elements and Defense at the same time. Combined with Legend, Neptilius gets a 40% Water/Ice damage boost and a 40% total Defense increase. That makes it tanky and hard-hitting right out of the egg.
+Both passives are guaranteed on every wild-caught Neptilius. Lunker is exceptional: it buffs two elements and Defense at the same time. Combined with Legend, Neptilius's Water and Ice moves hit hard and its Defense gets a 40% total boost (20% from each passive) — a tanky, hard-hitting Pal right out of the egg.
 
 ## 1.0 Update Changes
 
 - **Palpedia renumbered** for 1.0 — Neptilius is now Paldeck No. 201
 
 → [View full 1.0 Update notes →](/1.0-update/)
+
+## Frequently Asked Questions
+
+**How to get Neptilius in Palworld 1.0?** Travel to the Isle of the Glacial Core in the northern waters and engage the Level 60 Alpha Neptilius. It's a Water-type legendary that fights in the water — bring Electric-type Pals like Grizzbolt or Jolthog to exploit its weakness (Grass is neutral). Weaken it to low HP and use Legendary Spheres or better. Alternatively, breed two Neptilius together (same-species legendary breeding rule).

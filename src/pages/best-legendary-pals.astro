@@ -26,12 +26,12 @@ const pals = [
     attack: 140,
     defense: 110,
     tier: 'S',
-    tierReason: 'Fastest mount in the game (3300 sprint speed). Aerial Missile partner skill shreds everything. Divine Dragon + Legend stack for +40% Dragon damage. Level 70 Alpha — the apex legendary. No other Pal competes for raw speed-to-power ratio.',
+    tierReason: 'Fastest mount in the game (3300 sprint speed). Aerial Missile partner skill shreds everything. Divine Dragon + Legend stack for a significant combined Dragon damage boost (exact 1.0 values unconfirmed). Level 70 Alpha — the apex legendary. No other Pal competes for raw speed-to-power ratio.',
     verdict: 'Jetragon is the undisputed king of Palworld legendaries. It\'s the fastest mount by a wide margin, the only flying Dragon legendary, and its Aerial Missile partner skill turns every aerial encounter into a turkey shoot. If you catch only one legendary, make it Jetragon. Its 3300 sprint speed means you cross the map in seconds, and the missile launcher makes short work of tower bosses and wild Alphas alike. The lower HP and Defense are irrelevant when nothing can catch you.',
     partnerSkill: 'Aerial Missile',
     partnerSkillDesc: 'Rapid-fire missile launcher while mounted',
     passive: 'Divine Dragon',
-    passiveDesc: '+20% Dragon damage (stacks with Legend for +40% total)',
+    passiveDesc: '+20% Dragon damage (per wiki.gg; 1.0 buff confirmed, exact value unlisted) — stacks with Legend',
     breedPower: 90,
     speedScore: '10/10',
     combatScore: '9/10',
@@ -47,12 +47,12 @@ const pals = [
     attack: 140,
     defense: 120,
     tier: 'A',
-    tierReason: 'Top-tier stats across the board (400 total). Ice Emperor passive delivers +40% Ice damage with Legend. Ice Steed gives double jump and converts attacks to Ice — counters Jetragon hard. Best Ice-type in the game by a long shot.',
+    tierReason: 'Top-tier stats across the board (400 total). Ice Emperor passive delivers a major Ice damage boost with Legend (exact 1.0 values unconfirmed). Ice Steed gives double jump and converts attacks to Ice — counters Jetragon hard. Best Ice-type in the game by a long shot.',
     verdict: 'Frostallion is the most well-rounded legendary. 140 HP, 140 Attack, 120 Defense — no weak spots. Its Ice typing gives it a decisive edge against Dragon Pals (including Jetragon), and Ice Steed\'s double jump makes it a top-tier exploration mount. The guaranteed Ice Emperor + Legend combo means it hits like a truck with Blizzard Spike and Crystal Wing right out of the catch. It\'s not as fast as Jetragon, but it counters Jetragon. That alone keeps it in A-tier.',
     partnerSkill: 'Ice Steed',
     partnerSkillDesc: 'Ride mount with double jump; attacks deal Ice damage',
     passive: 'Ice Emperor',
-    passiveDesc: '+20% Ice damage (stacks with Legend for +40% total)',
+    passiveDesc: '+20% Ice damage (per wiki.gg; 1.0 buff confirmed, exact value unlisted) — stacks with Legend',
     breedPower: 120,
     speedScore: '8/10',
     combatScore: '9/10',
@@ -68,12 +68,12 @@ const pals = [
     attack: 140,
     defense: 135,
     tier: 'A',
-    tierReason: 'Highest total stats of any legendary (415). Lord of the Underworld passive gives +40% Dark damage. Only legendary that can inherit Lucky through breeding (Frostallion + Helzephyr). Black Steed converts attacks to Dark element.',
+    tierReason: 'Highest total stats of any legendary (415). Lord of the Underworld passive gives a significant Dark damage boost (exact 1.0 value unconfirmed). Only legendary that can inherit Lucky through breeding (Frostallion + Helzephyr). Black Steed converts attacks to Dark element.',
     verdict: 'Frostallion Noct edges out its Ice counterpart on raw stats — 135 Defense is the second-highest among all legendaries, behind only Paladius. The unique breeding mechanic (Frostallion + Helzephyr) is a double-edged sword: you can\'t breed two FN\'s together, but you CAN inherit Lucky from the Helzephyr parent, something no other legendary can do. Black Steed\'s Dark conversion gives it strong neutral coverage, and it shreds Neutral-type Pals like Paladius. The only reason it\'s not S-tier: Dark doesn\'t counter the meta\'s top threats the way Ice and Dragon do.',
     partnerSkill: 'Black Steed',
     partnerSkillDesc: 'Ride mount; attacks deal Dark damage, Dark attacks enhanced',
     passive: 'Lord of the Underworld',
-    passiveDesc: '+20% Dark damage (stacks with Legend for +40% total)',
+    passiveDesc: '+20% Dark damage (per wiki.gg; 1.0 buff confirmed, exact value unlisted) — stacks with Legend',
     breedPower: 100,
     speedScore: '8/10',
     combatScore: '8/10',
@@ -94,7 +94,7 @@ const pals = [
     partnerSkill: 'Dark Knight of the Abyss',
     partnerSkillDesc: 'Ride mount with double jump; speed increases with condensation',
     passive: 'Lord of the Underworld',
-    passiveDesc: '+20% Dark damage (stacks with Legend for +40% total)',
+    passiveDesc: '+20% Dark damage (per wiki.gg; 1.0 buff confirmed, exact value unlisted) — stacks with Legend',
     breedPower: 70,
     speedScore: '7/10',
     combatScore: '8/10',
@@ -110,12 +110,12 @@ const pals = [
     attack: 120,
     defense: 145,
     tier: 'B',
-    tierReason: 'Highest Defense in the game (145). Celestial Emperor passive boosts Neutral damage. Triple jump mount (Holy Knight of the Firmament) is unique. But 120 Attack is the lowest among legendaries, and Neutral type has zero type advantages.',
-    verdict: 'Paladius is a wall. 145 Defense with Legend\'s 20% Defense boost makes it the tankiest legendary by far — it soaks damage that would one-shot other Pals. Holy Knight of the Firmament gives a triple jump, which is genuinely useful for reaching high terrain. The problem: 120 Attack is the lowest among all legendaries, and Neutral type means it never hits for super-effective damage. Celestial Emperor + Legend gives +40% Neutral damage, but that\'s still just neutral damage. Great if you want an unkillable tank. Not great if you want to kill things quickly.',
+    tierReason: 'Highest Defense in the game (145). Celestial Emperor passive boosts Neutral damage. Triple jump mount (Holy Knight of the Firmament) is unique. But 120 Attack is the lowest among legendaries, and Neutral has no offensive type advantages (and is weak to Dark).',
+    verdict: 'Paladius is a wall. 145 Defense with Legend\'s 20% Defense boost makes it the tankiest legendary by far — it soaks damage that would one-shot other Pals. Holy Knight of the Firmament gives a triple jump, which is genuinely useful for reaching high terrain. The problems: 120 Attack is the lowest among all legendaries, Neutral never hits for super-effective damage, and as a Neutral-type it takes 2× from Dark attacks. Celestial Emperor + Legend gives a significant combined Neutral damage boost (exact 1.0 values unconfirmed), but that\'s still just neutral damage. Great if you want an unkillable tank. Not great if you want to kill things quickly.',
     partnerSkill: 'Holy Knight of the Firmament',
     partnerSkillDesc: 'Ride mount with triple jump; speed increases with condensation',
     passive: 'Celestial Emperor',
-    passiveDesc: '+20% Neutral damage (stacks with Legend for +40% total)',
+    passiveDesc: '+20% Neutral damage (per wiki.gg; 1.0 buff confirmed, exact value unlisted) — stacks with Legend',
     breedPower: 80,
     speedScore: '6/10',
     combatScore: '6/10',
@@ -132,7 +132,7 @@ const pals = [
     defense: 125,
     tier: 'B',
     tierReason: 'Glass cannon: 145 Attack but only 105 HP. Lunker passive is the strongest hybrid passive (+20% Water, +20% Ice, +20% Defense). Water mount with leap. Fragile and situational — dies fast if caught out.',
-    verdict: 'Neptilius is the wildcard legendary. Lunker is unquestionably the best hybrid passive in the game — it buffs two elements AND Defense simultaneously, giving +40% Water/Ice damage and +40% Defense when stacked with Legend. That 145 Attack combined with Lunker means its Water and Ice moves hit brutally hard. The catch: 105 HP. Neptilius is the glassiest of all legendaries. It folds under focused fire, and its Water typing is matchup-dependent. Added in 0.6.0, it\'s the newest legendary and hasn\'t displaced any of the established meta Pals. Sentinel of the Great Sea\'s water leap is nice for ocean traversal, but how often are you fighting in water?',
+    verdict: 'Neptilius is the wildcard legendary. Lunker is unquestionably the best hybrid passive in the game — it buffs two elements AND Defense simultaneously, and it stacks with Legend for a 40% total Defense boost. That 145 Attack combined with Lunker means its Water and Ice moves hit brutally hard. The catch: 105 HP. Neptilius is the glassiest of all legendaries. It folds under focused fire, and its Water typing is matchup-dependent. Added in 0.6.0, it\'s the newest legendary and hasn\'t displaced any of the established meta Pals. Sentinel of the Great Sea\'s water leap is nice for ocean traversal, but how often are you fighting in water?',
     partnerSkill: 'Sentinel of the Great Sea',
     partnerSkillDesc: 'Water mount with high leap; follows up attacks with spear strikes',
     passive: 'Lunker',
@@ -148,7 +148,7 @@ const pals = [
 const faqItems = [
   {
     question: 'Which legendary Pal is the best in Palworld 1.0?',
-    answer: 'Jetragon is the best legendary Pal overall. It has the fastest sprint speed in the game (3300), the Aerial Missile partner skill that fires homing missiles while mounted, and the Divine Dragon passive that stacks with Legend for +40% Dragon damage. It\'s the only S-tier legendary and the first one you should prioritize catching.'
+    answer: 'Jetragon is the best legendary Pal overall. It has the fastest sprint speed in the game (3300), the Aerial Missile partner skill that fires homing missiles while mounted, and the Divine Dragon passive that stacks with Legend for a significant combined Dragon damage boost. It\'s the only S-tier legendary and the first one you should prioritize catching.'
   },
   {
     question: 'What makes Jetragon S-tier above all other legendaries?',
@@ -181,8 +181,8 @@ const scoreBar = (score: string, isHigh: boolean, tier: string) => {
 ---
 
 <BaseLayout
-  title="Palworld Legendary Pals Tier List: All 6 Ranked (1.0)"
-  description="Which legendary Pal is the best? Compare Jetragon, Frostallion, Necromus, Paladius, Neptilius & Frostallion Noct side-by-side with stats, combat rankings, speed tiers & utility scores."
+  title="Best & Strongest Legendary Pals in Palworld — Tier List (1.0)"
+  description="Who is the best legendary Pal in Palworld 1.0? Jetragon, Frostallion, Necromus, Paladius, Neptilius & Frostallion Noct ranked: stats, speed, combat tier list, and verdicts."
   ogImage="/images/jetragon.webp"
   faqItems={faqItems}
 >
@@ -550,6 +550,48 @@ const scoreBar = (score: string, isHigh: boolean, tier: string) => {
         </tbody>
       </table>
     </div>
+  </section>
+
+  <!-- LEGENDARY PAL LOCATIONS: APPROACH TIPS -->
+  <section class="mb-12">
+    <h2 class="text-xl font-normal text-[#fafafa] mb-5 tracking-tight">How to Reach Each Legendary</h2>
+    <p class="text-sm text-[#898989] mb-5 leading-relaxed">
+      Coordinates and levels are in the table above. Here is what to pack and watch for at each spawn.
+    </p>
+
+    <div class="space-y-4">
+      <!-- Jetragon -->
+      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+        <p class="text-sm font-semibold text-[#fafafa] mb-2">Jetragon — Sunreach</p>
+        <p class="text-xs text-[#b4b4b4] leading-relaxed">The highest-level legendary encounter in the game, in the Sunreach volcanic zone. Bring heat-resistant armor and Ice-type Pals (Frostallion with Blizzard Spike is ideal) for 2× damage. Jetragon is aggressive and fast — approach with a strong flying mount. Legendary Spheres strongly recommended.</p>
+      </div>
+
+      <!-- Frostallion -->
+      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+        <p class="text-sm font-semibold text-[#fafafa] mb-2">Frostallion — Astral Mountains</p>
+        <p class="text-xs text-[#b4b4b4] leading-relaxed">Cold-resistant armor is mandatory — temperatures drop well below freezing. Frostallion is Ice-type and weak to Fire (2×), so Faleris or Blazamut make an easy fight. It charges aggressively on the open frozen plateau — use the terrain for cover.</p>
+      </div>
+
+      <!-- Frostallion Noct -->
+      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+        <p class="text-sm font-semibold text-[#fafafa] mb-2">Frostallion Noct — No. 3 Wildlife Sanctuary</p>
+        <p class="text-xs text-[#b4b4b4] leading-relaxed">Reaching the northeastern sanctuary requires a flying or swimming mount, and PIDF soldiers there attack on sight. As a Dark-type, Frostallion Noct is weak to Dragon (2×) — bring Jetragon or any Dragon-type Pal. It does not sleep and stays aggressive 24/7.</p>
+      </div>
+
+      <!-- Necromus + Paladius (paired) -->
+      <div class="bg-[#0d0d0d] border-l-2 border-[#facc15] rounded-r-lg p-5">
+        <p class="text-sm font-semibold text-[#fafafa] mb-2">Necromus & Paladius — Desiccated Desert (Paired Spawn)</p>
+        <p class="text-xs text-[#b4b4b4] leading-relaxed">The two bosses share a spawn point and patrol together — engaging one often pulls both. Bring heat-resistant armor for the desert heat. Necromus is weak to Dragon (2×) while Paladius is weak to Dark (2×), so a mixed team of Dragon and Dark Pals covers both. Try to separate them or take Necromus down first, since Paladius has the highest base Defense (145) in the game.</p>
+      </div>
+
+      <!-- Neptilius -->
+      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+        <p class="text-sm font-semibold text-[#fafafa] mb-2">Neptilius — Isle of the Glacial Core</p>
+        <p class="text-xs text-[#b4b4b4] leading-relaxed">You need cold-resistant gear for the freezing island temperatures. Neptilius fights in the water — bring a flying mount to avoid being caught swimming. As a Water-type it is weak to Electric (2×); Grizzbolt or Jolthog are strong counters. Its 105 HP is low for a legendary, so it goes down fast once you land hits.</p>
+      </div>
+    </div>
+
+    <p class="text-[10px] text-[#4d4d4d] mt-4">All legendary Pals respawn after several in-game days if killed or captured. Coordinates and levels verified against Palworld 1.0 wiki data.</p>
   </section>
 
   <!-- SHARE -->

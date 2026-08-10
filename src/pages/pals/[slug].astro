@@ -21,7 +21,7 @@ const faqData: Record<string, Array<{ question: string; answer: string }>> = {
   'jetragon': [
     {
       question: 'What is Jetragon weak to?',
-      answer: 'Jetragon is a Dragon-type Pal, making it weak to Ice-type attacks. Ice attacks deal 2× damage to Jetragon, while Ice Pals take only 0.5× damage from Dragon attacks in return. The best counter Pals are Frostallion, Reindrix, and Chillet. Avoid bringing Fire, Water, Electric, or Grass Pals — Dragon resists all four at 0.5× damage.'
+      answer: 'Jetragon is a Dragon-type Pal, making it weak to Ice-type attacks. Ice attacks deal 2× damage to Jetragon, while Dragon attacks deal only 0.5× damage to Ice Pals in return. The best counter Pals are Frostallion, Reindrix, and Chillet. Avoid bringing Dark Pals — Dragon resists Dark at 0.5× damage. Fire, Water, Electric, and Grass all deal neutral 1× (not resisted, not super-effective).'
     },
     {
       question: 'Where does Jetragon spawn?',
@@ -31,7 +31,7 @@ const faqData: Record<string, Array<{ question: string; answer: string }>> = {
   'frostallion': [
     {
       question: 'What is Frostallion weak to?',
-      answer: 'Frostallion is an Ice-type Pal, making it weak to Fire-type attacks. Fire attacks deal 2× damage to Frostallion, and Fire Pals take only 0.5× damage from Ice attacks. The best counter Pals are Jormuntide Ignis, Blazamut, and Suzaku. Avoid bringing Ice Pals — Ice resists Ice at 0.5× damage.'
+      answer: 'Frostallion is an Ice-type Pal, making it weak to Fire-type attacks. Fire attacks deal 2× damage to Frostallion, and Ice attacks deal only 0.5× damage to Fire Pals in return. The best counter Pals are Faleris, Blazamut, and Suzaku. Avoid bringing Ice Pals — Ice vs Ice deals 1× (no same-element bonus or penalty), so the fight drags on. Fire is the only 2× option.'
     },
     {
       question: 'Where does Frostallion spawn?',
@@ -41,7 +41,7 @@ const faqData: Record<string, Array<{ question: string; answer: string }>> = {
   'frostallion-noct': [
     {
       question: 'What is Frostallion Noct weak to?',
-      answer: 'Frostallion Noct is a Dark-type Pal, making it weak to Dragon-type attacks. Dragon attacks deal 2× damage to Frostallion Noct, and Dragon Pals take only 0.5× damage from Dark attacks. The best counter Pals are Jetragon, Quivern, and Relaxaurus. Avoid bringing Normal or Dark Pals — Dark resists both at 0.5× damage.'
+      answer: 'Frostallion Noct is a Dark-type Pal, making it weak to Dragon-type attacks. Dragon attacks deal 2× damage to Frostallion Noct, and Dark attacks deal only 0.5× damage to Dragon Pals in return. The best counter Pals are Jetragon, Quivern, and Relaxaurus. Avoid bringing Normal Pals (their attacks hit Dark at 0.5×) or Dark Pals (Dark vs Dark deals 1× — no same-element bonus). Dragon is the only 2× option.'
     },
     {
       question: 'Where does Frostallion Noct spawn?',
@@ -51,7 +51,7 @@ const faqData: Record<string, Array<{ question: string; answer: string }>> = {
   'necromus': [
     {
       question: 'What is Necromus weak to?',
-      answer: 'Necromus is a Dark-type Pal, making it weak to Dragon-type attacks. Dragon attacks deal 2× damage to Necromus, and Dragon Pals take only 0.5× damage from Dark attacks. The best counter Pals are Jetragon, Quivern, and Relaxaurus. Avoid bringing Normal or Dark Pals — Dark resists both at 0.5×. Be careful: Necromus spawns alongside Paladius, so you may fight both at once.'
+      answer: 'Necromus is a Dark-type Pal, making it weak to Dragon-type attacks. Dragon attacks deal 2× damage to Necromus, and Dark attacks deal only 0.5× damage to Dragon Pals in return. The best counter Pals are Jetragon, Quivern, and Relaxaurus. Avoid bringing Normal Pals (their attacks hit Dark at 0.5×) or Dark Pals (Dark vs Dark deals 1× — no same-element bonus). Be careful: Necromus spawns alongside Paladius, so you may fight both at once.'
     },
     {
       question: 'Where does Necromus spawn?',
@@ -61,7 +61,7 @@ const faqData: Record<string, Array<{ question: string; answer: string }>> = {
   'paladius': [
     {
       question: 'What is Paladius weak to?',
-      answer: 'Paladius is a Neutral-type Pal and has no elemental weaknesses — no type deals extra damage against it. All attacks hit for the standard 1× damage. The best strategy is to bring your highest Attack Pals like Jetragon, Jormuntide Ignis, or Blazamut and focus on raw damage output. Avoid bringing low-level or under-geared Pals — this is a stat-check fight against Paladius\'s 145 base Defense.'
+      answer: 'Paladius is a Neutral-type Pal, making it weak to Dark-type attacks. Dark moves deal 2× damage to Paladius — no other type deals extra damage, and Neutral has no offensive strengths of its own. The best counter Pals are Frostallion Noct and Necromus, both Dark-type with the Lord of the Underworld passive. Avoid bringing low-level or under-geared Pals — the 145 base Defense of Paladius makes this a long fight.'
     },
     {
       question: 'Where does Paladius spawn?',
@@ -71,7 +71,7 @@ const faqData: Record<string, Array<{ question: string; answer: string }>> = {
   'neptilius': [
     {
       question: 'What is Neptilius weak to?',
-      answer: 'Neptilius is a Water-type Pal, making it weak to Electric and Grass-type attacks. Both types deal 2× damage to Neptilius, and Electric/Grass Pals take only 0.5× damage from Water attacks. The best counter Pals are Grizzbolt (Electric), Verdash (Grass), and Jolthog (Electric). Avoid bringing Fire or Water Pals — Water resists both at 0.5× damage.'
+      answer: 'Neptilius is a Water-type Pal, making it weak to Electric-type attacks. Electric deals 2× damage to Neptilius, and Water attacks deal only 0.5× damage to Electric Pals in return. Grass deals neutral 1× (its 2× is only vs Ground). The best counter Pals are Grizzbolt (Electric), Univolt (Electric), and Jolthog (Electric). Avoid bringing Fire Pals (Water resists Fire at 0.5×) or Water Pals (Water vs Water deals 1× — no same-element bonus).'
     },
     {
       question: 'Where does Neptilius spawn?',
@@ -84,13 +84,19 @@ const faqItems = faqData[pal.slug] || [];
 ---
 
 <BaseLayout
-  title={`${pal.data.name} Location & Capture Guide — Palworld 1.0 (Map & Coordinates)`}
+  title={(() => {
+    const titles: Record<string, string> = {
+      'necromus': 'Necromus Location, Respawn Time & Weakness — Palworld 1.0',
+      'jetragon': 'Jetragon Spawn Location & Respawn — Palworld 1.0 Coordinates',
+    };
+    return titles[pal.slug] || `${pal.data.name} Location & Capture Guide — Palworld 1.0 (Map & Coordinates)`;
+  })()}
   description={(() => {
     const descs = {
-      'jetragon': "Find and capture Jetragon, the legendary Dragon-type Pal, at Sunreach (-553, -1332) in Palworld 1.0. Complete location guide with stats, drops, breeding tips, and the best strategy to catch this fast flying mount.",
+      'jetragon': "Where is Jetragon in Palworld 1.0? Sunreach (-553, -1332), Level 70 Alpha. Jetragon spawn location, respawn, Dragon weakness (Ice 2x), drops, and capture strategy.",
       'frostallion': "Locate and capture Frostallion in the Astral Mountains (-357, 509) in Palworld 1.0. Full guide to the legendary Ice-type Pal: spawn location, catch strategy, base stats, drops, partner skill, and breeding tips.",
       'frostallion-noct': "Where to find Frostallion Noct at No. 3 Wildlife Sanctuary (689, 648) or Sealed Realm in Palworld 1.0. The only legendary Dark-type Pal — catch guide, stats, breed combo with Helzephyr, and strategy.",
-      'necromus': "How to find and catch Necromus in the Desiccated Desert (447, 679) in Palworld 1.0. Full guide to this legendary Dark-type ground mount with stats, drops, partner skill, and capture strategy.",
+      'necromus': "Where to find Necromus in Palworld 1.0: Desiccated Desert (447, 679), respawn time (~1 hour), Dark-type weakness (Dragon 2x), drops, and the best way to catch this legendary mount.",
       'paladius': "Locate and capture Paladius in the Desiccated Desert (447, 679) in Palworld 1.0. Complete guide to the legendary Neutral-type tank Pal: stats, Pal Metal Ingot drops, partner skill, and catch tips.",
       'neptilius': "Where to find Neptilius on the Isle of the Glacial Core (139, 651) in Palworld 1.0. Guide to catching the legendary Water-type: spawn location, stats, drops, weakness, and capture strategy.",
     };

@@ -48,7 +48,7 @@ Frostallion is an Ice-type Pal, making it weak to Fire-type attacks. Fire attack
 
 | Type | Why |
 |------|-----|
-| **Ice** | Ice attacks deal only **0.5× damage** to Ice Pals. Bringing your own Frostallion or other Ice types turns the fight into a slow, painful war of attrition. |
+| **Ice** | Ice vs Ice deals **1× damage** — same-element matchups have no bonus or penalty. Bringing your own Frostallion or other Ice types turns the fight into a slow, painful war of attrition. Fire's 2× is the only real edge. |
 | **Water** | While Water deals neutral damage to Ice, Frostallion's Ice attacks hit Water for neutral too — meaning Water Pals take full damage without any advantage. Stick to Fire. |
 
 ## Frostallion Drops
@@ -83,8 +83,8 @@ Frostallion is species-locked for breeding. Pair two Frostallions together and y
 
 ## Passive Skills
 
-- **Legend** — Attack +20%, Defense +20%, Movement Speed +15%. Core combat steroid every legendary gets.
-- **Ice Emperor** — 20% increase to Ice attack damage. Stacks with Legend for a total 40% Attack on Ice moves. Exclusive to Frostallion.
+- **Legend** — Attack +20% (per wiki.gg; the 1.0 changelog confirms Legend was enhanced but doesn't publish exact new values), Defense +20%, Movement Speed +15%. Core combat steroid every legendary gets.
+- **Ice Emperor** — Ice damage +20% (per wiki.gg; 1.0 notes confirm Emperor passives were increased but exact values unlisted). Stacks with Legend for a significant combined boost — exact 1.0 total unconfirmed. Exclusive to Frostallion.
 
 Both passives are guaranteed on every wild-caught Frostallion. If you're breeding for combat, keep Ice Emperor — it's the whole reason Frostallion hits as hard as it does with Blizzard Spike and Crystal Wing.
 
@@ -94,3 +94,7 @@ Both passives are guaranteed on every wild-caught Frostallion. If you're breedin
 - Cooling work suitability increased from 4 → 7
 
 → [View full 1.0 Update notes →](/1.0-update/)
+
+## Frequently Asked Questions
+
+**Is Frostallion legendary?** Yes. Frostallion is one of the 6 legendary Pals in Palworld 1.0. It holds Paldeck No. 200, has the exclusive Ice Emperor passive skill, and spawns only as a Level 60 Alpha Pal in the Astral Mountains. As a legendary, it follows same-species breeding rules (Frostallion + Frostallion = Frostallion) and carries the guaranteed Legend passive.

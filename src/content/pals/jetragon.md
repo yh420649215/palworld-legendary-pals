@@ -40,7 +40,7 @@ Jetragon is a Dragon-type Pal, making it weak to Ice-type attacks. Ice attacks d
 
 | Pal | Type | Why |
 |-----|------|-----|
-| **Frostallion** | Ice | The best Ice Pal in the game. Legend + Ice Emperor passives stack for +40% Ice damage. Its high bulk lets it tank Jetragon's hard-hitting Dragon moves while dealing massive Ice damage back. |
+| **Frostallion** | Ice | The best Ice Pal in the game. Legend + Ice Emperor passives stack for a significant combined Ice damage boost (exact 1.0 values unconfirmed). Its high bulk lets it tank Jetragon's hard-hitting Dragon moves while dealing massive Ice damage back. |
 | **Reindrix** | Ice | Pure Ice-type with solid stats and easy to catch early. Its Ice active skills (Icicle Cutter, Crystal Wing) hit Jetragon for 2× damage, and it resists Dragon attacks at 0.5×. |
 | **Chillet** | Ice/Dragon | A dual Ice-Dragon type that's accessible even in mid-game. While it takes neutral damage from Dragon moves (since Dragon hits Dragon for 1×), its Ice attacks still deal the full 2× multiplier against Jetragon. Great budget option. |
 
@@ -48,10 +48,8 @@ Jetragon is a Dragon-type Pal, making it weak to Ice-type attacks. Ice attacks d
 
 | Type | Why |
 |------|-----|
-| **Fire** | Dragon resists Fire at **0.5× damage**. Your Fire Pals will tickle Jetragon. |
-| **Water** | Dragon resists Water at **0.5× damage**. Same problem — low damage output drags out the fight. |
-| **Electric** | Dragon resists Electric at **0.5× damage**. Leave your Grizzbolts at home. |
-| **Grass** | Dragon resists Grass at **0.5× damage**. Verdash and other Grass types are dead weight here. |
+| **Dark** | Dragon resists Dark at **0.5× damage** — Dark is the only element Dragon shrugs off. Leave your shadow Pals at home. |
+| **Fire / Water / Electric / Grass** | All four deal neutral **1× damage** to Dragon — not resisted, but not super-effective either. They'll work in a pinch, but Ice's 2× is the only real advantage. |
 
 ## Jetragon Drops
 
@@ -88,8 +86,8 @@ Jetragon sits at the top of the breeding chain. You can't crossbreed it with any
 
 ## Passive Skills
 
-- **Legend** — Attack +20%, Defense +20%, Movement Speed +15%. Every legendary Pal gets this. It's the best all-around combat passive in the game.
-- **Divine Dragon** — 20% increase to Dragon attack damage. Stacks with Legend for a total 40% Attack boost on Dragon-type moves. Exclusive to Jetragon.
+- **Legend** — Attack +20% (per wiki.gg; the 1.0 changelog confirms Legend was enhanced but doesn't publish exact new values), Defense +20%, Movement Speed +15%. Every legendary Pal gets this. It's the best all-around combat passive in the game.
+- **Divine Dragon** — Dragon damage +20% (per wiki.gg; 1.0 notes confirm Emperor passives were increased but exact values unlisted). Stacks with Legend for a significant combined boost — exact 1.0 total unconfirmed. Exclusive to Jetragon.
 
 Both passives come guaranteed on every wild-caught Jetragon. You can breed to replace them with other passives like Ferocious or Musclehead, but you'd lose the unique Dragon damage bonus.
 

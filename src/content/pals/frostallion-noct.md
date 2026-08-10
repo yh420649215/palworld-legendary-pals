@@ -30,22 +30,22 @@ It has high Attack and HP with solid Defense. You'll want to invest in attack-fo
 
 ## Frostallion Noct Weakness
 
-Frostallion Noct is a Dark-type Pal, making it weak to Dragon-type attacks. Dragon attacks deal **2× damage** to Dark Pals. Crucially, Dark attacks only deal **0.5× damage** to Dragon Pals, so your Dragon counters take heavily reduced damage while dishing out double.
+Frostallion Noct is a Dark-type Pal, making it weak to Dragon-type attacks. Dragon attacks deal **2× damage** to Dark Pals, and Dark attacks deal only **0.5× damage** to Dragon Pals in return — so your Dragon counters take half damage while dishing out double. At level 65 with 140 base Attack, this Alpha hits harder than most field bosses, so bring your strongest Dragon team and end the fight before Black Steed's boosted Dark moves wear you down.
 
 ### Best Counters
 
 | Pal | Type | Why |
 |-----|------|-----|
-| **Jetragon** | Dragon | The strongest Dragon Pal with 140 base Attack and Divine Dragon passive (+20% Dragon damage). Its Dragon active skills (Dragon Burst, Dragon Meteor) shred Frostallion Noct for 2× damage, and it takes only 0.5× from Dark moves. |
-| **Quivern** | Dragon | Pure Dragon-type that's much easier to obtain than Jetragon. Solid stats and Dragon-element active skills deal reliable 2× damage. It resists Dark attacks, giving it survivability throughout the fight. |
-| **Relaxaurus** | Dragon/Water | A tanky Dragon/Water hybrid accessible early. While its Water typing means it takes neutral damage from Dark moves (Water doesn't resist Dark), its Dragon attacks still hit for the full 2× multiplier. Good budget option before you catch Jetragon. |
+| **Jetragon** | Dragon | The strongest Dragon Pal with 140 base Attack and Divine Dragon passive (+20% Dragon damage per wiki.gg; exact 1.0 value unlisted). Its Dragon active skills (Dragon Burst, Dragon Meteor) shred Frostallion Noct for 2× damage, and it takes only 0.5× from Dark moves. Its 3,300 sprint speed also makes it the fastest way to reach the No. 3 Wildlife Sanctuary spawn. |
+| **Quivern** | Dragon | Pure Dragon-type that's much easier to obtain than Jetragon. Solid stats and Dragon-element active skills deal reliable 2× damage. It resists Dark attacks at 0.5×, and its bulk covers the sanctuary's PIDF guards while you fight. |
+| **Relaxaurus** | Dragon/Water | A tanky Dragon/Water hybrid accessible early. While its Water typing means it takes neutral damage from Dark moves (Water vs Dark is 1×), its Dragon attacks still hit for the full 2× multiplier. Good budget option before you catch Jetragon. |
 
 ### What to Avoid
 
 | Type | Why |
 |------|-----|
 | **Normal** | Dark Pals resist Normal attacks at **0.5× damage**. Your Normal-type Pals will hit like wet noodles. |
-| **Dark** | Dark resists Dark at **0.5× damage**. Mirror matches are slow and inefficient — use Dragon instead. |
+| **Dark** | Dark vs Dark deals **1× damage** — same-element matchups have no bonus or penalty. Mirror matches are slow and inefficient — use Dragon instead. |
 
 ## Frostallion Noct Drops
 
@@ -80,8 +80,8 @@ Frostallion Noct breaks the usual legendary rule. You need a regular Frostallion
 
 ## Passive Skills
 
-- **Legend** — Attack +20%, Defense +20%, Movement Speed +15%. Standard legendary passive.
-- **Lord of the Underworld** — 20% increase to Dark attack damage. Stacks with Legend for 40% total Attack on Dark moves. Shared with Necromus.
+- **Legend** — Attack +20% (per wiki.gg; the 1.0 changelog confirms Legend was enhanced but doesn't publish exact new values), Defense +20%, Movement Speed +15%. Standard legendary passive.
+- **Lord of the Underworld** — Dark damage +20% (per wiki.gg; 1.0 notes confirm Emperor passives were increased but exact values unlisted). Stacks with Legend for a significant combined boost — exact 1.0 total unconfirmed. Shared with Necromus — and on Frostallion Noct it's the only way to pair a Dark damage boost with the Lucky passive, inherited from the Helzephyr parent.
 
 Both passives come guaranteed on wild-caught Alpha Frostallion Nocts. Through breeding, you can also inherit Lucky from the Helzephyr parent — a unique trait no other legendary can get naturally.
 

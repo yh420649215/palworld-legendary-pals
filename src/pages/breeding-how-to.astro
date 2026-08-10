@@ -6,7 +6,7 @@ const speedPassives = [
   { passive: 'Swift', boost: '+30%', rank: '4', wiki: '30% increase to movement speed. Rank 4.' },
   { passive: 'Runner', boost: '+20%', rank: '3', wiki: '20% increase to movement speed. Rank 3.' },
   { passive: 'Nimble', boost: '+10%', rank: '1', wiki: '10% increase to movement speed. Rank 1.' },
-  { passive: 'Legend', boost: '+15%', rank: '4', wiki: 'Attack +20%, Defense +20%, Movement Speed +15%. Rank 4.' },
+  { passive: 'Legend', boost: '+15%', rank: '4', wiki: 'Attack +20% (per wiki.gg; 1.0 buff confirmed, exact value unlisted), Defense +20%, Movement Speed +15%. Rank 4.' },
 ];
 
 const speedStacks = [
@@ -60,6 +60,14 @@ const legendaryBuilds = [
 
 const faqItems = [
   {
+    q: 'Which Pal speeds up breeding?',
+    a: 'Pals with the Philanthropist passive skill speed up breeding. Each parent with Philanthropist doubles Breeding Farm egg production speed (100% boost), and two Philanthropist parents stack for 4x output. No other passive affects breeding speed — work speed does nothing. Legendary eggs still take ~2 hours to hatch on default settings.',
+  },
+  {
+    q: 'Does work speed affect breeding?',
+    a: 'No. Work speed does not affect breeding in Palworld 1.0. Egg production time is fixed, and incubation is a flat ~2 hours for legendary (Huge) eggs on default settings. The only thing that speeds up breeding is the Philanthropist passive — 100% per parent, stacking to 4x with two.',
+  },
+  {
     q: 'Can I breed two different legendary Pals together?',
     a: 'No — except Frostallion Noct. All other legendaries (Jetragon, Frostallion, Necromus, Paladius, Neptilius) require two of the same species to produce an egg. Drop two Jetragons in the Breeding Farm and you\'ll get a Jetragon egg. Drop a Jetragon and a Frostallion and nothing happens. Frostallion Noct is the only exception — it\'s bred from Frostallion + Helzephyr, not two Nocts.',
   },
@@ -75,12 +83,25 @@ const faqItems = [
     q: 'What are "Rainbow Passives" and should I use them for speed?',
     a: 'Rainbow passives are the highest-tier (Rank 4) passives including Legend, Swift, and the elemental Emperor/Lord skills. For speed builds, only Legend and Swift matter from the rainbow tier. The elemental passives like Divine Dragon or Ice Emperor boost type-specific damage — they do nothing for movement speed. You want all four slots occupied by speed-related passives on a pure speed build.',
   },
+  {
+    q: 'Does Philanthropist stack with two parents?',
+    a: 'Yes. Each parent with Philanthropist provides a 100% boost to egg production speed in the Breeding Farm. Two Philanthropist parents together produce eggs at 4x the normal rate. The boost applies only to how fast eggs are produced — it does not reduce egg incubation (hatching) time.',
+  },
+  {
+    q: 'What Pals have Philanthropist naturally?',
+    a: 'Philanthropist is a random passive that can appear on any wild Pal. It is most common on low-level Pals around the starting area like Lamball, Chikipi, and Cattiva — you will usually find one within 20-30 catches. It is also available through the Palworld 1.0 passive skill modification NPC.',
+  },
+  {
+    q: 'Can I put Philanthropist on a legendary Pal?',
+    a: 'Yes, but it requires chain-breeding. Standard legendaries (Jetragon, Frostallion, Necromus, Paladius, Neptilius) can only breed with same-species partners, so Philanthropist must be bred in from a non-legendary parent. Frostallion Noct is the exception — since it breeds from Frostallion + Helzephyr, a Helzephyr parent with Philanthropist can pass it directly to the offspring.',
+  },
 ];
 ---
 
 <BaseLayout
-  title="Speed Breeding Guide: Fastest Legendary Pals — Palworld"
-  description="Learn how to breed the fastest Pals in Palworld 1.0. Complete speed breeding guide covering passive skill inheritance, Philanthropist strategy, and step-by-step legendary breeding paths."
+  title="Which Pal Speeds Up Breeding? Breeding Speed Guide — Palworld 1.0"
+  description="Does work speed affect breeding in Palworld 1.0? Which Pal speeds up breeding? Complete breeding speed guide: passives, Philanthropist, egg hatch times, and legendary combos."
+  faqItems={faqItems}
 >
   <!-- HEADER / HERO -->
   <section class="mb-10">
@@ -287,7 +308,7 @@ const faqItems = [
       </div>
 
       <p>
-        <strong class="text-[#fafafa]">Legend</strong> is the sleeper here. Most players think of it as a combat passive because of the +20% Attack and +20% Defense, but the +15% movement speed is what makes it mandatory for speed builds. Every legendary Pal spawns with Legend guaranteed — you can't lose it unless you deliberately breed it out. That means every speed build starts with a free 15% speed boost right out of the box.
+        <strong class="text-[#fafafa]">Legend</strong> is the sleeper here. Most players think of it as a combat passive because of the +20% Attack (per wiki.gg) and +20% Defense, but the +15% movement speed is what makes it mandatory for speed builds. Every legendary Pal spawns with Legend guaranteed — you can't lose it unless you deliberately breed it out. That means every speed build starts with a free 15% speed boost right out of the box.
       </p>
       <p>
         <strong class="text-[#fafafa]">Swift</strong> at 30% is the biggest single speed injection you can get. If you only have time to breed one passive onto your legendary, make it Swift. The difference between a default legendary and a Swift legendary is immediately obvious — you'll notice it the second you mount up.
@@ -470,6 +491,8 @@ const faqItems = [
 
   <!-- RELATED LINKS -->
   <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+
+
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <a href="/breeding-cheat-sheet/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
         <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
