@@ -1,0 +1,356 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// NOTE (audit 2026-12-08): faqItems are rendered visibly below but NOT passed to
+// BaseLayout on purpose — Google removed the FAQ rich result on 2026-05-07, so
+// FAQPage schema buys nothing. Keep the visible FAQ, skip the schema.
+const faqItems = [
+  {
+    question: 'When does Palworld 1.1 Side by Side launch?',
+    answer: 'December 15, 2026, on PC, PS5, and Xbox. Pocketpair announced the date on December 3, 2026, alongside the update announcement trailer.'
+  },
+  {
+    question: 'Which tower bosses can you recruit in 1.1?',
+    answer: 'Pocketpair confirmed all tower bosses become recruitable allies. The nine human tower bosses are Zoe, Lily, Axel, Marcus, Victor, Saya, Bjorn, Auri, and Zenara. Note: Zenara did not appear in the reveal trailer, so her recruitment is the one name to treat as unconfirmed until the patch notes land.'
+  },
+  {
+    question: 'How do you recruit a tower boss?',
+    answer: 'Pocketpair has not revealed the exact mechanic yet — no quest steps, costs, or requirements have been published as of December 8. The trailer shows bosses fighting alongside the player and helping at base. We will update this page the moment the patch notes or a pre-launch reveal explains how it works.'
+  },
+  {
+    question: 'Do recruited tower bosses replace your Pals?',
+    answer: 'No. Recruited bosses fight alongside you and help at base in addition to your Pals — they are extra allies, not a replacement for your party.'
+  },
+  {
+    question: 'Is Zoe already recruitable before 1.1?',
+    answer: 'Yes — Zoe is the one exception. After beating her at the Rayne Syndicate Tower, she moves to the Desolate Church, where a short questline recruits her as the rideable Zoe & Grizzbolt duo — or you can catch solo Zoe there with a Pal Sphere. Every other tower boss has to wait for 1.1 on December 15.'
+  },
+  {
+    question: 'Does 1.1 raise the level cap or add a new area?',
+    answer: 'No. Pocketpair publishing lead John "Bucky" Buckley confirmed there is no level-cap raise past 80, no new continent, and no underwater exploration in this update. Side by Side is a smaller, focused update built around tower-boss recruitment.'
+  }
+];
+---
+
+<BaseLayout
+  title="Palworld 1.1 Side by Side: Recruit Tower Bosses (Dec 15)"
+  description="Palworld 1.1 Side by Side launches Dec 15, 2026: recruit tower bosses Zoe, Lily, Axel and more as allies. Confirmed details, the full boss list, and what is NOT in the update."
+  ogImage="/images/jetragon.webp"
+>
+  <!-- Article schema --><script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    'headline': 'Palworld 1.1 Side by Side: Recruit Tower Bosses (Dec 15)',
+    'description': 'Palworld 1.1 Side by Side launches Dec 15, 2026: recruit tower bosses Zoe, Lily, Axel and more as allies. Confirmed details, the full boss list, and what is NOT in the update.',
+    'image': new URL('/images/jetragon.webp', Astro.site || Astro.url).href,
+    'url': Astro.url.href,
+    'datePublished': '2026-12-08',
+    'dateModified': '2026-12-08',
+    'author': {
+      '@type': 'Organization',
+      'name': 'Palworld Legendary Pals'
+    },
+    'publisher': {
+      '@type': 'Organization',
+      'name': 'Palworld Legendary Pals',
+      'url': Astro.site ? Astro.site.href : 'https://palworldlegends.com'
+    },
+    'mainEntityOfPage': {
+      '@type': 'WebPage',
+      '@id': Astro.url.href
+    }
+  })}></script>
+
+  <!-- BreadcrumbList --><script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      {
+        '@type': 'ListItem',
+        'position': 1,
+        'name': 'Home',
+        'item': Astro.site ? Astro.site.href + '/' : 'https://palworldlegends.com/'
+      },
+      {
+        '@type': 'ListItem',
+        'position': 2,
+        'name': 'Palworld 1.1 Side by Side Update',
+        'item': Astro.url.href
+      }
+    ]
+  })}></script>
+
+  <!-- ===== HERO ===== -->
+  <section class="mb-8">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        Palworld 1.1 <span class="text-[#3ecf8e]">Side by Side</span>: Recruit Tower Bosses as Allies
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Launches Dec 15, 2026</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">~5 min read</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      The bosses you spent the whole game beating are about to switch sides. Pocketpair announced on December 3 that Palworld's v1.1 update, <strong class="text-[#fafafa]">Side by Side</strong>, launches <strong class="text-[#fafafa]">December 15, 2026</strong> — and its headline feature is recruiting the tower bosses as allies who fight beside you and help at base. Here is everything actually confirmed so far, the full boss list, and what Pocketpair has said is <em>not</em> in this update.
+    </p>
+  </section>
+
+  <!-- ===== TL;DR ===== -->
+  <div class="bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5 mb-10">
+    <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR — Palworld 1.1 Side by Side</p>
+    <ul class="text-xs text-[#898989] leading-relaxed space-y-1.5 list-disc list-inside">
+      <li><strong class="text-[#b4b4b4]">Launch date: December 15, 2026</strong> (PC, PS5, Xbox). Announced December 3 with an official trailer.</li>
+      <li><strong class="text-[#b4b4b4]">Headline feature: recruit tower bosses as allies</strong> — they fight alongside you and help at base.</li>
+      <li><strong class="text-[#b4b4b4]">All nine human tower bosses are in scope</strong> — Zoe, Lily, Axel, Marcus, Victor, Saya, Bjorn, Auri, and Zenara (Zenara unconfirmed — she was not in the trailer).</li>
+      <li><strong class="text-[#b4b4b4]">Not in this update:</strong> no level-cap raise past 80, no new continent, no underwater exploration.</li>
+      <li><strong class="text-[#b4b4b4]">How recruitment works is still unrevealed</strong> — no quest steps or requirements published yet. This page will be updated when the patch notes land.</li>
+    </ul>
+  </div>
+
+  <!-- ===== WHAT IS CONFIRMED ===== -->
+  <section id="confirmed" class="mb-12 scroll-mt-24">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      What Is Confirmed for 1.1
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      Pocketpair's official announcement is short on specifics — the trailer and the Steam post confirm the date and the headline feature, and promise more reveals before launch. Everything in this section comes from Pocketpair's own announcement or from reporting of it. Anything beyond it is marked as unconfirmed below.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-4">
+        <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">Tower Boss Recruitment</h3>
+        <p class="text-xs text-[#b4b4b4] leading-relaxed">
+          The bosses become allies. Pocketpair's own words: "you'll finally be able to recruit the tower bosses as allies!" The trailer shows Zoe and other familiar faces fighting alongside the player, wielding weapons in battle and racing alongside Pals.
+        </p>
+      </div>
+
+      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-4">
+        <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">Allies Fight and Work</h3>
+        <p class="text-xs text-[#b4b4b4] leading-relaxed">
+          Recruited bosses fight alongside you and help out at base. They are additional companions on top of your Pals — not a replacement for your party.
+        </p>
+      </div>
+
+      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-4">
+        <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">Launch Date: Dec 15, 2026</h3>
+        <p class="text-xs text-[#b4b4b4] leading-relaxed">
+          Version 1.1 arrives December 15, 2026, on PC, PS5, and Xbox. The announcement trailer is on Pocketpair's YouTube channel. More details are promised in the days before launch.
+        </p>
+      </div>
+
+      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-4">
+        <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">30% Off Steam Sale</h3>
+        <p class="text-xs text-[#b4b4b4] leading-relaxed">
+          To mark the update, Palworld is 30% off on Steam — $29.99 down to $20.99, the lowest Steam price so far. The Steam store lists the sale ending December 17. A new Steam bundle pairs Palworld with Truckful, and Truckful owners get an extra 10% off the sale price.
+        </p>
+      </div>
+
+      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-4">
+        <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">More to Come</h3>
+        <p class="text-xs text-[#b4b4b4] leading-relaxed">
+          Pocketpair says there is "more to discover in Side by Side" beyond boss recruitment. Full patch notes have not been published yet — expect more reveals before launch, and a patch-notes breakdown here on launch day.
+        </p>
+      </div>
+
+      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-4">
+        <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">Watch the Trailer</h3>
+        <p class="text-xs text-[#b4b4b4] leading-relaxed">
+          The official update announcement trailer features Zoe and other familiar faces:
+          <a href="https://youtu.be/3VTO804zopM" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Palworld: Side by Side — Update Announcement Trailer →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BOSS TABLE ===== -->
+  <section id="bosses" class="mb-12 scroll-mt-24">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Every Tower Boss You Can Recruit
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      Pocketpair confirmed that <strong class="text-[#fafafa]">all tower bosses</strong> will become recruitable companions. The nine human tower bosses, with the partner Pal each fights beside:
+    </p>
+
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a]">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#141414] border-b border-[#2e2e2e]">
+            <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">Tower Boss</th>
+            <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">Partner Pal</th>
+            <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">Tower</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717] hover:bg-amber-900/10 transition-colors">
+            <td class="px-4 py-3 text-[#fafafa] font-medium">Zoe Rayne</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Grizzbolt</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Rayne Syndicate Tower</td>
+          </tr>
+          <tr class="bg-[#1a1a1a] hover:bg-amber-900/10 transition-colors">
+            <td class="px-4 py-3 text-[#fafafa] font-medium">Lily Everhart</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Lyleen</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Free Pal Alliance Tower</td>
+          </tr>
+          <tr class="bg-[#171717] hover:bg-amber-900/10 transition-colors">
+            <td class="px-4 py-3 text-[#fafafa] font-medium">Axel Travers</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Orserk</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Brothers of the Eternal Pyre Tower</td>
+          </tr>
+          <tr class="bg-[#1a1a1a] hover:bg-amber-900/10 transition-colors">
+            <td class="px-4 py-3 text-[#fafafa] font-medium">Marcus Dryden</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Faleris</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">PIDF Tower</td>
+          </tr>
+          <tr class="bg-[#171717] hover:bg-amber-900/10 transition-colors">
+            <td class="px-4 py-3 text-[#fafafa] font-medium">Victor Ashford</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Shadowbeak</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">PAL Genetic Research Unit Tower</td>
+          </tr>
+          <tr class="bg-[#1a1a1a] hover:bg-amber-900/10 transition-colors">
+            <td class="px-4 py-3 text-[#fafafa] font-medium">Saya Kurosaki</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Selyne</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Moonflower Tower</td>
+          </tr>
+          <tr class="bg-[#171717] hover:bg-amber-900/10 transition-colors">
+            <td class="px-4 py-3 text-[#fafafa] font-medium">Bjorn Seligsson</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Bastigor</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Feybreak Tower</td>
+          </tr>
+          <tr class="bg-[#1a1a1a] hover:bg-amber-900/10 transition-colors">
+            <td class="px-4 py-3 text-[#fafafa] font-medium">Auri</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Shaolong</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Sunreach Tower</td>
+          </tr>
+          <tr class="bg-[#171717] hover:bg-amber-900/10 transition-colors">
+            <td class="px-4 py-3 text-[#fafafa] font-medium">Zenara <span class="ml-1.5 text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full px-2 py-0.5 font-semibold align-middle whitespace-nowrap">UNCONFIRMED</span></td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Astralym</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">World Tree</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-4 mt-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">One name to watch: Zenara</p>
+      <p class="text-xs text-[#898989] leading-relaxed">
+        Zenara, the final boss at the World Tree with Astralym, did not appear in the reveal trailer — so her recruitment is the one name in this table that is not yet confirmed. Pocketpair said "all tower bosses," but until the patch notes confirm it, treat Zenara as likely, not certain.
+      </p>
+    </div>
+
+    <div class="bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-4 mt-3">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">Zoe is already recruitable — today</p>
+      <p class="text-xs text-[#898989] leading-relaxed">
+        Zoe is the one exception to the December 15 wait. After beating her at the Rayne Syndicate Tower, she moves to the Desolate Church, where a short questline recruits her as the rideable Zoe & Grizzbolt duo — or you can catch solo Zoe there with a Pal Sphere. Every other boss has to wait for 1.1.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== WHAT WE DON'T KNOW ===== -->
+  <section id="unknown" class="mb-12 scroll-mt-24">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      What We Still Don't Know
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      Pocketpair has confirmed the feature, not the mechanics. Be skeptical of any guide that already tells you exact quest steps, costs, or requirements — none of that has been published. As of December 8, these are open questions:
+    </p>
+    <ul class="list-disc list-inside space-y-2 text-sm text-[#b4b4b4] max-w-3xl">
+      <li><strong class="text-[#fafafa]">How recruitment works:</strong> quest chain, item cost, or a catch mechanic? Nothing published yet.</li>
+      <li><strong class="text-[#fafafa]">Do you need to beat a boss first?</strong> Almost certainly yes for most bosses, but Pocketpair has not said so.</li>
+      <li><strong class="text-[#fafafa]">How many allies at once?</strong> Party limits, base-work assignments, and whether bosses level up are all unrevealed.</li>
+      <li><strong class="text-[#fafafa]">What else is in 1.1?</strong> Pocketpair says there is "more to discover" — balance changes, fixes, and smaller features are expected in the full patch notes.</li>
+      <li><strong class="text-[#fafafa]">Zenara:</strong> final-boss recruitment is unconfirmed (see above).</li>
+    </ul>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mt-5 max-w-3xl">
+      This page will be updated the moment Pocketpair publishes the patch notes or a pre-launch reveal answers these questions — check back before December 15.
+    </p>
+  </section>
+
+  <!-- ===== WHAT IS NOT IN 1.1 ===== -->
+  <section id="not-included" class="mb-12 scroll-mt-24">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      What Is NOT in Side by Side
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      Just as useful as what is in it: Pocketpair publishing lead John "Bucky" Buckley confirmed this is a smaller, focused update. Don't expect:
+    </p>
+    <ul class="list-disc list-inside space-y-2 text-sm text-[#b4b4b4] max-w-3xl">
+      <li><strong class="text-[#fafafa]">No level-cap raise</strong> past 80.</li>
+      <li><strong class="text-[#fafafa]">No new continent.</strong></li>
+      <li><strong class="text-[#fafafa]">No underwater exploration.</strong></li>
+    </ul>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mt-5 max-w-3xl">
+      If you are waiting for the next big content drop, that is a later update — 1.1 is about the boss-recruitment system and the smaller features around it.
+    </p>
+  </section>
+
+  <!-- ===== BEFORE LAUNCH ===== -->
+  <section id="prep" class="mb-12 scroll-mt-24">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      What to Do Before December 15
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      Recruitment mechanics are unrevealed, so don't grind for a specific item or currency yet — but the obvious preparation is clearing the towers, since beating a boss is the most likely recruitment requirement:
+    </p>
+    <ul class="list-disc list-inside space-y-2 text-sm text-[#b4b4b4] max-w-3xl">
+      <li><strong class="text-[#fafafa]">Clear all 8 towers</strong> if you haven't — Zoe, Lily, Axel, Marcus, Victor, Saya, Bjorn, and Auri. You will want them all beaten before launch day either way.</li>
+      <li><strong class="text-[#fafafa]">Finish the Sunreach and World Tree quest lines</strong> — Auri's tower and the Panthalus quest gate the late-game bosses.</li>
+      <li><strong class="text-[#fafafa]">Recruit Zoe now</strong> — she is already available, so you can learn the ally system early while waiting for the other eight.</li>
+      <li><strong class="text-[#fafafa]">Don't spend your Steam sale window</strong> — the Steam store lists the 30% discount ending December 17, two days after launch.</li>
+    </ul>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="mb-12 scroll-mt-24">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      FAQ — Palworld 1.1 Side by Side
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ===== SOURCES ===== -->
+  <section id="sources" class="mb-12 scroll-mt-24">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Sources
+    </h2>
+    <ul class="space-y-2 text-sm text-[#b4b4b4] max-w-3xl">
+      <li><a href="https://www.pocketpair.jp/en/game-news/palworld-side-by-side-arrives-december-15/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Pocketpair — Palworld: Side by Side Arrives December 15!</a> (official announcement, Dec 3, 2026)</li>
+      <li><a href="https://www.gematsu.com/2026/12/palworld-version-1-1-update-side-by-side-launches-december-15" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Gematsu — Palworld version 1.1 update 'Side by Side' launches December 15</a></li>
+      <li><a href="https://www.siliconera.com/palworld-side-by-side-update-adds-human-tower-boss-recruitment/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Siliconera — Palworld Side by Side Update Adds Human Tower Boss Recruitment</a> (full boss list)</li>
+      <li><a href="https://gamerant.com/palworld-side-by-side-update-release-date-sale/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Game Rant — Palworld Side By Side Update Gets Release Date and Huge Discount</a> (sale ends Dec 17; Zoe already recruitable)</li>
+      <li><a href="https://www.bisecthosting.com/blog/palworld-1-1-side-by-side-update-release-date-patch-notes-new-content-predictions-recruitable-tower-bosses" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">BisectHosting — Palworld 1.1 (Side by Side Update)</a> (Zenara trailer absence noted)</li>
+    </ul>
+    <p class="text-xs text-[#898989] leading-relaxed mt-4 max-w-3xl">
+      Published December 8, 2026. This is a fan-made guide, not affiliated with Pocketpair. Details will change as Pocketpair reveals more — this page will be updated when the full patch notes land on December 15.
+    </p>
+  </section>
+
+  <!-- ===== FOOTER CTAs ===== -->
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+      <a href="/pals/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Browse All Legendary Pal Guides →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Individual location guides, full stats, drops, breeding combinations, and optimal builds for every legendary Pal.
+        </p>
+      </a>
+      <a href="/1.0-update/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Palworld 1.0: Every Legendary Pal Change →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Jetragon moved to Sunreach, Frostallion Noct now spawns wild, buffed passives, and the full 1.0 changelog for legendaries.
+        </p>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
