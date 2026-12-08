@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import ShareButtons from '../../modules/seo/ShareButtons.astro';
-import AdSlot from '../../modules/ads/AdSlot.astro';
 
 export async function getStaticPaths() {
   const pals = await getCollection('pals');
