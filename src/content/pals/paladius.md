@@ -70,7 +70,7 @@ Paladius's Partner Skill is **Holy Knight of the Firmament**. While riding, you 
 
 ## Breeding
 
-- Breed Power: 80
+- Breed Power: 180
 - Legendary rule: can ONLY breed with same species. Paladius + Paladius = Paladius. No crossbreeding.
 - Exclusive passives: Legend, Celestial Emperor
 - Average breeding time: ~2 hours per egg (Huge Common Egg)
