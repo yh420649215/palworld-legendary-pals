@@ -3,9 +3,9 @@ name: Jetragon
 type: Dragon
 level: 70
 no: "202"
-hp: 110
+hp: 115
 attack: 140
-defense: 110
+defense: 120
 ---
 
 ## Location & Spawn
@@ -22,9 +22,9 @@ Weaken Jetragon to low HP without killing it. Use status effects like freeze or 
 
 ## Stats
 
-- HP: 110
+- HP: 115
 - Attack: 140
-- Defense: 110
+- Defense: 120
 
 Jetragon hits hard and can take a beating. Its Attack stat is stand-out, making it a top-tier damage dealer.
 
@@ -74,7 +74,7 @@ Jetragon's Partner Skill is **Aerial Missile**. While riding Jetragon, you can l
 
 ## Breeding
 
-- Breed Power: 90
+- Breed Power: 70
 - Legendary rule: can ONLY breed with same species. Jetragon + Jetragon = Jetragon. No other combination works.
 - Exclusive passives: Legend, Divine Dragon
 - Average breeding time: ~2 hours per egg (Huge Dragon Egg)
