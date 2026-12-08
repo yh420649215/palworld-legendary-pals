@@ -6,9 +6,11 @@ export interface Props {
   description: string;
   ogImage?: string;
   faqItems?: Array<{ question: string; answer: string }>;
+  datePublished?: string;
+  dateModified?: string;
 }
 
-const { title, description, ogImage = '/images/jetragon.webp', faqItems } = Astro.props;
+const { title, description, ogImage = '/images/jetragon.webp', faqItems, datePublished = '2026-06-30', dateModified = '2026-07-24' } = Astro.props;
 const fullOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, Astro.site || Astro.url).href;
 ---
 
@@ -51,8 +53,8 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, Astr
       'description': description,
       'image': fullOgImage,
       'url': Astro.url.href,
-      'datePublished': '2026-06-30',
-      'dateModified': '2026-07-24',
+      'datePublished': datePublished,
+      'dateModified': dateModified,
       'author': {
         '@type': 'Organization',
         'name': 'Palworld Legendary Pals'
@@ -100,6 +102,7 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, Astr
           <a href="/breeding-cheat-sheet/" class="hover:text-[#fafafa] transition-colors">Cheat Sheet</a>
           <a href="/breeding-how-to/" class="hover:text-[#3ecf8e] transition-colors">Breeding Guide</a>
           <a href="/1.0-update/" class="hover:text-[#3ecf8e] transition-colors">1.0 Update</a>
+          <a href="/1.1-update/" class="hover:text-[#3ecf8e] transition-colors">1.1 Update</a>
         </div>
         <!-- Hamburger: visible only below 600px -->
         <button id="mobile-menu-toggle" class="min-[601px]:hidden text-[#b4b4b4] hover:text-[#fafafa] transition-colors p-1 -mr-1" aria-label="Toggle menu" type="button">
@@ -116,6 +119,7 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, Astr
           <a href="/breeding-cheat-sheet/" class="py-2 hover:text-[#fafafa] transition-colors">Cheat Sheet</a>
           <a href="/breeding-how-to/" class="py-2 hover:text-[#3ecf8e] transition-colors">Breeding Guide</a>
           <a href="/1.0-update/" class="py-2 hover:text-[#3ecf8e] transition-colors">1.0 Update</a>
+          <a href="/1.1-update/" class="py-2 hover:text-[#3ecf8e] transition-colors">1.1 Update</a>
         </div>
       </div>
     </header>
