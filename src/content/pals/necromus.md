@@ -72,16 +72,16 @@ Necromus's Partner Skill is **Dark Knight of the Abyss**. While riding, you can 
 - Use a shield. Necromus's charge attack can one-shot you if you're not wearing at least a Legendary Shield.
 - Build a base near the Desiccated Desert spawn point. Having a fast travel point right there makes farming much faster.
 - If you're struggling to catch it, try using a Ring of Mercy to guarantee you don't accidentally kill it.
-- Necromus is worth breeding if you want a Dark-type mount. Cross it with a Frostallion to get a Necromus with Ice moves — nasty combo.
+- Necromus is worth breeding if you want a Dark-type mount. It only breeds with its own species, so catch two and pair them — bred offspring can inherit combat passives like Ferocious or Musclehead.
 
 ## Breeding
 
-- Breed Power: 70
+- Breed Power: 190
 - Legendary rule: can ONLY breed with same species. Necromus + Necromus = Necromus. No other combo produces it.
 - Exclusive passives: Legend, Lord of the Underworld
 - Average breeding time: ~2 hours per egg (Huge Dark Egg)
 
-Necromus follows the standard legendary breeding restriction: same species pairs only. It produces a Huge Dark Egg. Necromus has the lowest breed power among the legendaries. That only matters for breeding calculations though, not combat performance.
+Necromus follows the standard legendary breeding restriction: same species pairs only. It produces a Huge Dark Egg. Necromus has the highest breed power (190) among the legendaries. That only matters for breeding calculations though, not combat performance.
 
 
 → [View full Breeding Cheat Sheet →](/breeding-cheat-sheet/)
