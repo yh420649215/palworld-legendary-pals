@@ -72,12 +72,12 @@ Neptilius's Partner Skill is **Sentinel of the Great Sea**. While fighting toget
 
 ## Breeding
 
-- Breed Power: 90
+- Breed Power: 160
 - Legendary rule: can ONLY breed with same species. Neptilius + Neptilius = Neptilius. No crossbreeding works.
 - Exclusive passives: Legend, Lunker
 - Average breeding time: ~2 hours per egg (Huge Damp Egg)
 
-Neptilius follows standard legendary breeding: same species only. It produces a Huge Damp Egg. It was added in 0.6.0 and its breed power ties with Jetragon at 90, putting it among the higher-tier legendaries for breeding calculations.
+Neptilius follows standard legendary breeding: same species only. It produces a Huge Damp Egg. It was added in 0.6.0. Its breed power is 160 — well above Jetragon's 70 — which only matters for breeding calculations, not combat.
 
 
 → [View full Breeding Cheat Sheet →](/breeding-cheat-sheet/)
