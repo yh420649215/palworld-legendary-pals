@@ -15,7 +15,7 @@ const pals = [
     name: 'Jetragon',
     slug: 'jetragon',
     type: 'Dragon',
-    breedPower: 90,
+    breedPower: 70,
     breedingRule: 'Jetragon + Jetragon',
     exclusivePassives: 'Legend, Divine Dragon',
     partnerSkill: 'Aerial Missile',
@@ -25,7 +25,7 @@ const pals = [
     name: 'Frostallion',
     slug: 'frostallion',
     type: 'Ice',
-    breedPower: 120,
+    breedPower: 150,
     breedingRule: 'Frostallion + Frostallion',
     exclusivePassives: 'Legend, Ice Emperor',
     partnerSkill: 'Ice Steed',
@@ -35,8 +35,8 @@ const pals = [
     name: 'Frostallion Noct',
     slug: 'frostallion-noct',
     type: 'Dark',
-    breedPower: 100,
-    breedingRule: 'Frostallion + Helzephyr',
+    breedPower: 110,
+    breedingRule: 'Frostallion + Helzephyr, or FN + FN',
     exclusivePassives: 'Legend, Lord of the Underworld',
     partnerSkill: 'Black Steed',
     hatchTime: '~2h (Huge Dark Egg)',
@@ -45,7 +45,7 @@ const pals = [
     name: 'Necromus',
     slug: 'necromus',
     type: 'Dark',
-    breedPower: 70,
+    breedPower: 190,
     breedingRule: 'Necromus + Necromus',
     exclusivePassives: 'Legend, Lord of the Underworld',
     partnerSkill: 'Dark Knight of the Abyss',
@@ -55,7 +55,7 @@ const pals = [
     name: 'Paladius',
     slug: 'paladius',
     type: 'Neutral',
-    breedPower: 80,
+    breedPower: 180,
     breedingRule: 'Paladius + Paladius',
     exclusivePassives: 'Legend, Celestial Emperor',
     partnerSkill: 'Holy Knight of the Firmament',
@@ -65,7 +65,7 @@ const pals = [
     name: 'Neptilius',
     slug: 'neptilius',
     type: 'Water',
-    breedPower: 90,
+    breedPower: 160,
     breedingRule: 'Neptilius + Neptilius',
     exclusivePassives: 'Legend, Lunker',
     partnerSkill: 'Sentinel of the Great Sea',
@@ -163,7 +163,7 @@ const pals = [
       <p class="text-xs text-[#b4b4b4] leading-relaxed">
         Every other legendary requires two of the same Pal to breed. Frostallion Noct is unique — you must pair a
         <span class="text-[#7dd3fc]">Frostallion</span> with a
-        <span class="text-[#a78bfa]">Helzephyr</span> to produce it. Two Frostallion Nocts cannot breed together.
+        <span class="text-[#a78bfa]">Helzephyr</span> to produce it. Once you have one, two Frostallion Nocts can also breed together.
         This also means Frostallion Noct can inherit the <span class="text-[#3ecf8e]">Lucky</span> passive from the Helzephyr parent — the only legendary that can hatch with Lucky naturally.
       </p>
     </div>
@@ -200,7 +200,7 @@ const pals = [
         Understanding the core breeding mechanics helps you plan your legendary Pal breeding strategy. Here is how the key systems work in Palworld 1.0.
       </p>
       <p>
-        <strong class="text-[#fafafa]">Breed Power:</strong> Each Pal has a hidden breed power value. When two different Pals breed, the game averages their breed power values to determine the offspring species. This is why Frostallion (breed power 120) is harder to produce through chain-breeding than Necromus (breed power 70). For legendary Pals, same-species breeding bypasses the breed power calculation entirely.
+        <strong class="text-[#fafafa]">Breed Power:</strong> Each Pal has a hidden breed power value. When two different Pals breed, the game averages their breed power values to determine the offspring species. Lower breed power means a rarer Pal: Jetragon (70) is the rarest of the six, Necromus (190) the least rare. For legendary Pals, same-species breeding bypasses the breed power calculation entirely.
       </p>
       <p>
         <strong class="text-[#fafafa]">Egg Types:</strong> The egg type is determined by the offspring Pal's element. Huge Dragon Egg for Jetragon, Huge Frozen Egg for Frostallion, Huge Dark Egg for Frostallion Noct and Necromus, Huge Common Egg for Paladius, and Huge Damp Egg for Neptilius. All legendary eggs take approximately 2 hours to hatch on default incubation settings.
@@ -210,7 +210,7 @@ const pals = [
 
   <!-- QUICK REFERENCE -->
   <div class="mt-8 bg-[#0d0d0d] border border-[#2e2e2e] rounded-lg p-4">
-    <p class="text-sm font-semibold text-[#fafafa] mb-1">5 of 6 are same-species only</p>
-    <p class="text-xs text-[#898989] leading-relaxed">All eggs hatch in ~2 hours. Highest breed power: Frostallion (120). All share the <span class="text-[#3ecf8e]">Legend</span> passive. The one exception — Frostallion Noct (Frostallion + Helzephyr) — is covered in the note above.</p>
+    <p class="text-sm font-semibold text-[#fafafa] mb-1">All 6 breed same-species</p>
+    <p class="text-xs text-[#898989] leading-relaxed">All eggs hatch in ~2 hours. Highest breed power: Necromus (190). All share the <span class="text-[#3ecf8e]">Legend</span> passive. Frostallion Noct also has a cross-species recipe (Frostallion + Helzephyr) — covered in the note above.</p>
   </div>
 </BaseLayout>
