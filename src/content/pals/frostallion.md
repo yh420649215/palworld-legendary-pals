@@ -71,7 +71,7 @@ Frostallion's Partner Skill is **Ice Steed**. While riding Frostallion, your att
 
 ## Breeding
 
-- Breed Power: 120
+- Breed Power: 150
 - Legendary rule: can ONLY breed with same species. Frostallion + Frostallion = Frostallion. No crossbreeding allowed.
 - Exclusive passives: Legend, Ice Emperor
 - Average breeding time: ~2 hours per egg (Huge Frozen Egg)
