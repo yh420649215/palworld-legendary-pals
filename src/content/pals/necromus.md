@@ -103,4 +103,4 @@ Both passives are guaranteed on wild-caught Alpha Necromus. Its 145 base Attack 
 
 ## Frequently Asked Questions
 
-**Is Necromus a legendary Pal?** Yes. Necromus is one of the 6 legendary Pals in Palworld 1.0 (Paldeck No. 199). It carries the exclusive Lord of the Underworld passive and the guaranteed Legend passive. It spawns only as an Alpha Pal and follows same-species breeding restrictions.
+**Is Necromus a legendary Pal?** Yes. Necromus is one of the 7 legendary Pals in Palworld 1.0 (Paldeck No. 199). It carries the exclusive Lord of the Underworld passive and the guaranteed Legend passive. It spawns only as an Alpha Pal and follows same-species breeding restrictions.
