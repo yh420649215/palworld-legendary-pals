@@ -97,4 +97,4 @@ Both passives are guaranteed on wild Alpha catches. Paladius has the highest bas
 
 ## Frequently Asked Questions
 
-**Is Paladius a legendary Pal in Palworld 1.0?** Yes. Paladius is one of the 6 legendary Pals, holding Paldeck No. 198 and spawning as a Level 60 Alpha in the Desiccated Desert. It carries the exclusive Celestial Emperor passive and the guaranteed Legend passive. As a legendary, it can only be bred with another Paladius.
+**Is Paladius a legendary Pal in Palworld 1.0?** Yes. Paladius is one of the 7 legendary Pals, holding Paldeck No. 198 and spawning as a Level 60 Alpha in the Desiccated Desert. It carries the exclusive Celestial Emperor passive and the guaranteed Legend passive. As a legendary, it can only be bred with another Paladius.
