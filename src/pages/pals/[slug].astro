@@ -76,10 +76,30 @@ const faqData: Record<string, Array<{ question: string; answer: string }>> = {
       question: 'Where does Neptilius spawn?',
       answer: 'Neptilius spawns as a Level 60 Alpha Pal on the Isle of the Glacial Core at coordinates (139, 651) in the northern waters of Palworld 1.0. It was added in version 0.6.0. You\'ll need cold-resistant gear and high-level Pals — this is a late-game area with freezing temperatures.'
     }
+  ],
+  'panthalus': [
+    {
+      question: 'What is Panthalus weak to?',
+      answer: 'Panthalus is a Water-type Pal, making it weak to Electric-type attacks. Electric deals 2× damage to Panthalus, and Water attacks deal only 0.5× damage to Electric Pals in return. The best counter Pals are Orserk, Grizzbolt, and Beakon. Avoid bringing Fire Pals (Water resists Fire at 0.5×) or Water Pals (Water vs Water deals 0.5×). The fight is a 10-minute timed capture: weaken Panthalus to minimum HP, then any Pal Sphere works — the capture is guaranteed.'
+    },
+    {
+      question: 'How do you get Panthalus in Palworld?',
+      answer: 'Panthalus does not spawn in the wild. Defeat Auri and Shaolong at the Sunreach tower, then talk to the Ancient Civilization Researcher on the Deserted Islet (-170, 33). Collect four Echobones from giant whale skeletons, craft the Echoing Flute at any workbench, and use it at the shrine stone to summon the Level 70 boss. Catching Panthalus unlocks the World Tree.'
+    }
   ]
 };
 
 const faqItems = faqData[pal.slug] || [];
+
+// Per-page modified dates (new pages carry their publish date)
+const modifiedDates: Record<string, string> = {
+  'panthalus': '2026-12-10',
+};
+
+// Per-page published dates (BaseLayout defaults to 2026-06-30; new pages override)
+const publishedDates: Record<string, string> = {
+  'panthalus': '2026-12-10',
+};
 ---
 
 <BaseLayout
@@ -87,6 +107,7 @@ const faqItems = faqData[pal.slug] || [];
     const titles: Record<string, string> = {
       'necromus': 'Necromus Location, Respawn Time & Weakness — Palworld 1.0',
       'jetragon': 'Jetragon Spawn Location & Respawn — Palworld 1.0 Coordinates',
+      'panthalus': 'How to Get Panthalus in Palworld 1.0',
     };
     return titles[pal.slug] || `${pal.data.name} Location & Capture Guide — Palworld 1.0 (Map & Coordinates)`;
   })()}
@@ -98,12 +119,14 @@ const faqItems = faqData[pal.slug] || [];
       'necromus': "Where to find Necromus in Palworld 1.0: Desiccated Desert (447, 679), respawn time (~1 hour), Dark-type weakness (Dragon 2x), drops, and the best way to catch this legendary mount.",
       'paladius': "Locate and capture Paladius in the Desiccated Desert (447, 679) in Palworld 1.0. Complete guide to the legendary Neutral-type tank Pal: stats, Pal Metal Ingot drops, partner skill, and catch tips.",
       'neptilius': "Where to find Neptilius on the Isle of the Glacial Core (139, 651) in Palworld 1.0. Guide to catching the legendary Water-type: spawn location, stats, drops, weakness, and capture strategy.",
+      'panthalus': "How to get Panthalus in Palworld 1.0: the Echoing Flute quest, all 4 Echobone locations, the Level 70 fight, and the World Tree unlock.",
     };
     return descs[pal.slug] || `Where to find ${pal.data.name} in Palworld 1.0. Legendary ${pal.data.type} Pal location, capture strategy, stats, drops, and partner skill.`
   })()}
   ogImage={`/images/${pal.slug}.webp`}
   faqItems={faqItems}
-  dateModified="2026-12-08"
+  datePublished={publishedDates[pal.slug] || "2026-06-30"}
+  dateModified={modifiedDates[pal.slug] || "2026-12-08"}
 >
   <article class="max-w-3xl mx-auto">
     <div class="flex items-center gap-3 mb-8">
