@@ -67,6 +67,17 @@ const comparisonRows = [
     keyBuff: 'Lunker passive, Palpedia renumbered',
     workChange: 'Watering 4 → 7',
     isBiggest: false
+  },
+  {
+    pal: 'Panthalus',
+    slug: 'panthalus',
+    oldLocation: 'Did not exist',
+    newLocation: 'Deserted Islet (-170, 33) — quest summon',
+    oldLevel: '—',
+    newLevel: 70,
+    keyBuff: 'NEW in 1.0 — 7th legendary, gates the World Tree',
+    workChange: 'No work suitability',
+    isBiggest: false
   }
 ];
 
@@ -95,16 +106,16 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Palworld 1.0 Legendary Pals: All 6 Changes & Buffs Explained"
-  description="Every legendary Pal change in Palworld 1.0: Jetragon moved to Sunreach, Frostallion Noct now wild-spawns, buffed passives, higher levels. Quick-summary table for all 6."
+  title="Palworld 1.0 Legendary Pals: All 7 Changes & Buffs Explained"
+  description="Every legendary Pal change in Palworld 1.0: Jetragon moved, Frostallion Noct now wild-spawns, Panthalus is new, buffed passives. Summary table for all 7."
   ogImage="/images/jetragon.webp"
   faqItems={faqItems}
 >
   <!-- Article schema --><script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Article',
-    'headline': 'Palworld 1.0 Legendary Pals: All 6 Changes & Buffs Explained',
-    'description': 'Every legendary Pal change in Palworld 1.0: Jetragon moved to Sunreach, Frostallion Noct now wild-spawns, buffed passives, higher levels. Quick-summary table for all 6.',
+    'headline': 'Palworld 1.0 Legendary Pals: All 7 Changes & Buffs Explained',
+    'description': 'Every legendary Pal change in Palworld 1.0: Jetragon moved, Frostallion Noct now wild-spawns, Panthalus is new, buffed passives. Summary table for all 7.',
     'image': new URL('/images/jetragon.webp', Astro.site || Astro.url).href,
     'url': Astro.url.href,
     'datePublished': '2026-07-27',
@@ -151,7 +162,7 @@ const faqItems = [
       </h1>
       <div class="flex items-center gap-2 text-xs font-medium">
         <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Updated July 2026</span>
-        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">6 Pals • ~10 min read</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">7 Pals • ~10 min read</span>
       </div>
     </div>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
@@ -163,7 +174,7 @@ const faqItems = [
   <div class="bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5 mb-10">
     <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR — Legendary Pals in 1.0</p>
     <ul class="text-xs text-[#898989] leading-relaxed space-y-1.5 list-disc list-inside">
-      <li><strong class="text-[#b4b4b4]">All 6 legendary Pals changed.</strong> Jetragon moved to Sunreach (-553, -1332) at Level 70; Frostallion Noct now spawns wild at No. 3 Wildlife Sanctuary (689, 648).</li>
+      <li><strong class="text-[#b4b4b4]">All 7 legendary Pals changed.</strong> Jetragon moved to Sunreach (-553, -1332) at Level 70; Frostallion Noct now spawns wild at No. 3 Wildlife Sanctuary (689, 648); Panthalus is new in 1.0 — a Level 70 quest summon that gates the World Tree.</li>
       <li><strong class="text-[#b4b4b4]">Buffed across the board.</strong> Legend passive enhanced (exact value unlisted; wiki.gg lists +20% ATK), Emperor passives increased (exact values unlisted), work suitabilities re-scaled to the new 10-level system.</li>
       <li><strong class="text-[#b4b4b4]">Biggest change:</strong> Frostallion Noct went from breed-only to a catchable Level 65 Alpha. Full before/after table below ↓</li>
     </ul>
@@ -181,6 +192,7 @@ const faqItems = [
       <li><a href="#necromus" class="hover:text-[#fafafa] transition-colors">Necromus</a></li>
       <li><a href="#paladius" class="hover:text-[#fafafa] transition-colors">Paladius</a></li>
       <li><a href="#neptilius" class="hover:text-[#fafafa] transition-colors">Neptilius</a></li>
+      <li><a href="#panthalus" class="hover:text-[#fafafa] transition-colors">Panthalus</a></li>
       <li><a href="#meta" class="hover:text-[#fafafa] transition-colors">Meta Implications</a></li>
       <li><a href="#faq" class="hover:text-[#fafafa] transition-colors">FAQ</a></li>
     </ul>
@@ -653,7 +665,7 @@ const faqItems = [
       </div>
       <div class="flex-1 space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
         <p>
-          Neptilius is the <strong class="text-[#fafafa]">first new legendary Pal</strong> added to the game since the Early Access launch. Introduced in patch 0.6.0 and carried into the 1.0 release, it's the newest face in the legendary lineup — and the best aquatic mount period. With 1,800 swim speed and 2,000 dash speed, it outruns every other Pal in water.
+          Neptilius is the <strong class="text-[#fafafa]">first new legendary Pal</strong> added to the game since the Early Access launch. Introduced in patch 0.6.0 and carried into the 1.0 release, it was the newest face in the legendary lineup until 1.0 added Panthalus — and the best aquatic mount period. With 1,800 swim speed and 2,000 dash speed, it outruns every other Pal in water.
         </p>
 
         <h3 class="text-[16px] font-normal text-[#fafafa] mt-5">Location & Level</h3>
@@ -682,6 +694,63 @@ const faqItems = [
 
         <p class="text-sm mt-3">
           <a href="/pals/neptilius/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">Full Neptilius location & capture guide →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: PANTHALUS ===== -->
+  <section id="panthalus" class="mb-12 scroll-mt-24">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Panthalus — The Seventh Legendary, New in 1.0
+    </h2>
+    <div class="flex flex-col lg:flex-row gap-6 mb-6">
+      <div class="lg:w-48 flex-shrink-0">
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-4 text-center">
+          <img
+            src="/images/panthalus.webp"
+            alt="Panthalus — Legendary Water Pal, added in Palworld 1.0"
+            width="128" height="128"
+            class="w-32 h-32 object-contain mx-auto mb-3 rounded bg-[#141414]"
+            loading="lazy"
+          />
+          <p class="text-xs text-[#3ecf8e] font-semibold mb-1">Water</p>
+          <p class="text-xs text-[#898989]">Lv. 70 (new)</p>
+          <p class="text-xs text-[#898989]">Palpedia: — → <span class="text-amber-400">203</span></p>
+          <span class="inline-block mt-2 text-[10px] bg-[#3ecf8e]/20 text-[#3ecf8e] border border-[#3ecf8e]/30 rounded-full px-2 py-0.5 font-semibold">NEW IN 1.0</span>
+        </div>
+      </div>
+      <div class="flex-1 space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+        <p>
+          Panthalus is the <strong class="text-[#fafafa]">seventh legendary Pal</strong>, added in 1.0 — and the only one you cannot find in the wild. It is a Level 70 story boss summoned with the <strong class="text-[#fafafa]">Echoing Flute</strong>, and catching it is what unlocks the World Tree. It also has the highest stat total of any legendary (500) and the highest Defense in the game (200).
+        </p>
+
+        <h3 class="text-[16px] font-normal text-[#fafafa] mt-5">How to Get It</h3>
+        <p>
+          Beat Auri and Shaolong at the Sunreach tower, then talk to the Ancient Civilization Researcher on the <strong class="text-[#fafafa]">Deserted Islet (-170, 33)</strong>. Collect four Echobones from giant whale skeletons, craft the Echoing Flute at any workbench, and use it at the shrine stone to summon the Level 70 boss. The fight runs on a 10-minute timer and the capture is guaranteed at minimum HP — any sphere works.
+        </p>
+
+        <h3 class="text-[16px] font-normal text-[#fafafa] mt-5">Stat & Skill Changes</h3>
+        <ul class="list-disc list-inside space-y-1 text-sm">
+          <li><strong class="text-[#fafafa]">Base Stats:</strong> HP 180, ATK 120, DEF 200 — total 500, the highest of any legendary. Defense 200 is #1 in the full Paldeck; HP 180 is #2</li>
+          <li><strong class="text-[#fafafa]">No Legend passive:</strong> Panthalus is the only legendary born without the passive named Legend — and it has no exclusive Emperor passive either. Its passives come from rolls and breeding</li>
+          <li><strong class="text-[#fafafa]">Resonant Guardian:</strong> Partner skill makes it a flying mount with no saddle and no stamina cost (3,000 ride sprint, second only to Jetragon), and a base-defense patrol that bombards intruders from the sky</li>
+        </ul>
+
+        <h3 class="text-[16px] font-normal text-[#fafafa] mt-5">Work Suitability</h3>
+        <p>
+          <strong>None.</strong> Panthalus does no base work at all — its value is combat, transport, and base defense through its partner skill.
+        </p>
+
+        <div class="bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-4 mt-3">
+          <p class="text-sm text-[#fafafa] font-semibold mb-1">The gate to the World Tree</p>
+          <p class="text-xs text-[#898989] leading-relaxed">
+            After the capture, return to the researcher to receive the To the World Tree quest, then interact with the terminal in front of the barrier with Panthalus in your active party. The barrier drops permanently. The quest gives you exactly one Panthalus — a second one only comes from breeding (Panthalus + Panthalus, breed power 20).
+          </p>
+        </div>
+
+        <p class="text-sm mt-3">
+          <a href="/pals/panthalus/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">Full Panthalus quest & capture guide →</a>
         </p>
       </div>
     </div>
@@ -763,7 +832,7 @@ const faqItems = [
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
       <a href="/pals/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
         <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
-          Browse All 6 Legendary Pal Guides →
+          Browse All 7 Legendary Pal Guides →
         </p>
         <p class="text-xs text-[#898989] leading-relaxed">
           Individual location guides, full stats, drops, breeding combinations, and optimal builds for every legendary Pal.
