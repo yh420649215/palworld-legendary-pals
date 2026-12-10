@@ -97,4 +97,4 @@ Both passives are guaranteed on every wild-caught Frostallion. If you're breedin
 
 ## Frequently Asked Questions
 
-**Is Frostallion legendary?** Yes. Frostallion is one of the 6 legendary Pals in Palworld 1.0. It holds Paldeck No. 200, has the exclusive Ice Emperor passive skill, and spawns only as a Level 60 Alpha Pal in the Astral Mountains. As a legendary, it follows same-species breeding rules (Frostallion + Frostallion = Frostallion) and carries the guaranteed Legend passive.
+**Is Frostallion legendary?** Yes. Frostallion is one of the 7 legendary Pals in Palworld 1.0. It holds Paldeck No. 200, has the exclusive Ice Emperor passive skill, and spawns only as a Level 60 Alpha Pal in the Astral Mountains. As a legendary, it follows same-species breeding rules (Frostallion + Frostallion = Frostallion) and carries the guaranteed Legend passive.
