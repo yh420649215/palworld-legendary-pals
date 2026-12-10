@@ -124,5 +124,26 @@
     "drops_section": "",
     "partner_skill_section": "",
     "raw_length": 2741
+  },
+  {
+    "name": "Panthalus",
+    "slug": "panthalus",
+    "no": "203",
+    "elements": [
+      "Water"
+    ],
+    "drops_raw": "1 {{i|Diamond, 1 {{i|Giant Pal Soul",
+    "partner_skill": "Resonant Guardian",
+    "ride_speed": "3000",
+    "stamina": "100",
+    "food": "9",
+    "breed_power": 20,
+    "hp": "180",
+    "attack": "120",
+    "defense": "200",
+    "availability": "=== Quest Summon ===\nNo wild spawn. Summoned at the Deserted Islet shrine (-170, 33) with the Echoing Flute, after beating Auri & Shaolong (Sunreach tower) and collecting 4 Echobones. Level 70 story boss, one-time encounter.",
+    "drops_section": "",
+    "partner_skill_section": "",
+    "raw_length": 0
   }
 ]
