@@ -1,0 +1,272 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareButtons from '../modules/seo/ShareButtons.astro';
+
+const faqItems = [
+  {
+    question: 'How long do legendary Pals take to respawn in Palworld?',
+    answer: 'Field legendaries are back by the next in-game day, which works out to about an hour of play at most. Sleeping to dawn cycles them in about 5 real minutes. Panthalus is the exception: it is a one-time quest summon and never respawns.',
+  },
+  {
+    question: 'Does it matter if I kill or capture a legendary Pal?',
+    answer: 'No. Killing and capturing start the same respawn wait. Pick whichever gives you what you came for: the Pal itself, or just the drops.',
+  },
+  {
+    question: 'Can I sleep to respawn a legendary Pal?',
+    answer: 'Yes. Sleep past 10 PM in game and return at dawn. Field Alphas reset with the day change, so one night of sleep brings the legendary back. Sleeping also skips the 1-hour timer on Sealed Realm Alphas.',
+  },
+  {
+    question: 'Does the respawn timer run while the game is closed?',
+    answer: 'In single player, no. The world clock stops when the game closes, so the wait only advances while you play. On an always-on dedicated server the world keeps running, and respawns finish while you are offline.',
+  },
+  {
+    question: 'Do legendary Pals respawn at a higher level?',
+    answer: 'No. Spawn level is fixed: Jetragon at 70, Frostallion Noct at 65, and Frostallion, Necromus, Paladius, and Neptilius at 60. IVs and passives reroll on every capture, and the Legend passive stays guaranteed on all six field legendaries.',
+  },
+  {
+    question: 'Does Panthalus respawn?',
+    answer: 'No. Panthalus is a one-time story summon at the Deserted Islet. After you capture it, the only route to a second one is breeding Panthalus with Panthalus.',
+  },
+  {
+    question: 'Why do some guides say 1 hour and others say next day?',
+    answer: 'Pocketpair has never published the timer, and the game files list no respawn value for Alpha spawners. A full in-game day takes 32 real minutes at default settings, so both answers describe waits players actually see. Sleeping to dawn works under the day-change model, and planning around the day change never leaves you waiting longer than an hour.',
+  },
+];
+---
+
+<BaseLayout
+  title="Palworld Legendary Respawn Time: How Long to Wait"
+  description="Field legendaries return by the next in-game day, and sleeping to dawn cycles them in minutes. Sealed Realms show a 1-hour timer. Panthalus never respawns."
+  faqItems={faqItems}
+  datePublished="2026-12-12"
+  dateModified="2026-12-12"
+>
+  <!-- HEADER / HERO -->
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        Palworld Legendary <span class="text-[#3ecf8e]">Respawn Time</span>
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Palworld 1.0</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">Farming</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      You can catch Jetragon, sleep one night, and catch a second one before your base Pals finish breakfast. Every guide repeats the same "one hour" answer for legendary respawns. That number is close enough to sound right and loose enough to waste your time, because the fastest way to bring a legendary back takes about five minutes.
+    </p>
+    <p class="text-[15px] text-[#fafafa] leading-relaxed max-w-3xl mt-3"><strong>How long do legendary Pals take to respawn?</strong> Field legendaries return by the next in-game day. Sleep to dawn and the wait collapses to minutes. <span class="text-[#3ecf8e]">Panthalus never respawns.</span></p>
+    <div class="w-full h-64 bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden mt-6">
+      <img
+        src="/images/jetragon.webp"
+        alt="Jetragon, the Level 70 legendary Alpha Pal in Sunreach"
+        class="w-full h-full object-contain"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <!-- ===== SECTION 1: QUICK ANSWER ===== -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      1. Respawn times at a glance
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Respawn</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Fastest cycle</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa]">Field legendary (Jetragon, Frostallion, Frostallion Noct, Necromus, Paladius, Neptilius)</td><td class="px-4 py-2.5">Back by the next in-game day, about an hour of play at most</td><td class="px-4 py-2.5 text-[#898989]">Sleep to dawn, about 5 real minutes</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa]">Sealed Realm Alpha</td><td class="px-4 py-2.5">1 hour, countdown shown at the entrance</td><td class="px-4 py-2.5 text-[#898989]">Sleep; it skips the timer</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa]">Cave dungeon boss</td><td class="px-4 py-2.5">Resets with the dungeon rotation; the entrance stays open about 5 hours</td><td class="px-4 py-2.5 text-[#898989]">Leave the boss room to reroll the Alpha</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa]">Panthalus</td><td class="px-4 py-2.5">Never. One-time quest summon</td><td class="px-4 py-2.5 text-[#898989]">Breed Panthalus + Panthalus for a second</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+      Killing and capturing start the same wait in every case above. There is no bonus for letting the Pal live, and no penalty for taking it home.
+    </p>
+  </section>
+
+  <!-- ===== SECTION 2: WHY GUIDES DISAGREE ===== -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      2. Why guides disagree: one hour or next day?
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Pocketpair has never published a respawn timer, and the game files do not contain one either. Alpha spawner data lists the Pal, its level, and its location. The cooldown itself is nowhere in the extract, so every number in every guide comes from players timing the wait by hand.
+      </p>
+      <p>
+        Two answers came out of that timing. Game8 and several 1.0 guides put field Alphas at one hour of real time after a kill or capture. The Palworld wiki and the 1.0 schematic-farming guides say overworld Alphas respawn on the next in-game day, and they cycle legendaries by sleeping past 10 PM and returning at dawn.
+      </p>
+      <p>
+        Both camps are describing waits players really see. A full day and night cycle at default settings takes 32 real minutes, so "next day" means anything from a few minutes to about half an hour depending on when you finish the fight. Kill a legendary in the morning, check back an hour later, and it is standing there under either model. That overlap is how both answers survived for two years.
+      </p>
+      <p>
+        Sleeping separates the two models. A fixed 60-minute cooldown would keep running while you sleep, and the Alpha would still be gone at dawn. Farming guides report the opposite: sleep, wake, and the legendary is back, in about five real minutes of bed-skipping. Plan around the day change and the wait never exceeds the one-hour figure anyway.
+      </p>
+    </div>
+
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">The practical rule</p>
+      <p class="text-xs text-[#898989] leading-relaxed">
+        Finish the fight, sleep to dawn, go back. If you would rather keep playing, the legendary returns within about an hour either way. The only wait worth avoiding is standing at the spawn point watching an empty field.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: THE SIX THAT COME BACK ===== -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      3. The six legendaries that come back
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Six of the seven legendaries are field Alphas with fixed spawn points and fixed levels. The respawn puts the same Pal back in the same place at the same level, every time.
+      </p>
+    </div>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Pal</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Level</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Spawn</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5"><a href="/pals/jetragon/" class="text-[#fafafa] hover:text-[#3ecf8e] transition-colors">Jetragon</a></td><td class="px-4 py-2.5">70</td><td class="px-4 py-2.5 text-[#898989]">Sunreach (-553, -1332)</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5"><a href="/pals/frostallion-noct/" class="text-[#fafafa] hover:text-[#3ecf8e] transition-colors">Frostallion Noct</a></td><td class="px-4 py-2.5">65</td><td class="px-4 py-2.5 text-[#898989]">No. 3 Wildlife Sanctuary (689, 648)</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5"><a href="/pals/frostallion/" class="text-[#fafafa] hover:text-[#3ecf8e] transition-colors">Frostallion</a></td><td class="px-4 py-2.5">60</td><td class="px-4 py-2.5 text-[#898989]">Astral Mountains (-357, 509)</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5"><a href="/pals/necromus/" class="text-[#fafafa] hover:text-[#3ecf8e] transition-colors">Necromus</a></td><td class="px-4 py-2.5">60</td><td class="px-4 py-2.5 text-[#898989]">Desiccated Desert (447, 679)</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5"><a href="/pals/paladius/" class="text-[#fafafa] hover:text-[#3ecf8e] transition-colors">Paladius</a></td><td class="px-4 py-2.5">60</td><td class="px-4 py-2.5 text-[#898989]">Desiccated Desert (447, 679)</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5"><a href="/pals/neptilius/" class="text-[#fafafa] hover:text-[#3ecf8e] transition-colors">Neptilius</a></td><td class="px-4 py-2.5">60</td><td class="px-4 py-2.5 text-[#898989]">Isle of the Glacial Core (139, 651)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Necromus and Paladius share the desert spawn and wander it together, so farming one usually means fighting around the other. Frostallion Noct sits inside the No. 3 Wildlife Sanctuary, where patrol drones treat you as a poacher. Budget for the wanted level on every cycle.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: FARMING ===== -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      4. Farming the same legendary
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Respawn farming is how most players get a breeding pair, a better IV roll, or a stack of schematics. IVs and passives reroll on every capture. The Legend passive comes guaranteed on all six field legendaries, so each cycle is a fresh roll on the other three slots and on IVs. Ability Glasses let you read the IVs before you spend spheres on a mediocre roll.
+      </p>
+      <p>
+        The Ancient Technology Point pays out on the first clear only. Drops repeat every cycle, schematics included, and the map icon keeps its check mark from the first clear onward. 1.0 farming guides also report that capturing an Alpha and then butchering it rolls the drop table twice, once for the capture and once for the butcher. That one is community-reported, so treat it as a bonus when it works rather than a plan.
+      </p>
+      <p>
+        Leaving the area changes nothing. The wait runs the same whether you stand at the spawn or fast travel across the map. Mid-fight is different: run too far and the Alpha walks back to its spot and heals to full, and you start the fight over.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: SEALED REALMS AND DUNGEONS ===== -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      5. Sealed Realms and cave dungeons
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Sealed Realm Alphas run on the one timer the game actually shows you. Clear the arena and the entrance displays a one-hour countdown. Sleeping fast-forwards it, the same trick as the field legendaries. If you trust one number on this page, trust this one, because the game prints it on the door.
+      </p>
+      <p>
+        Cave dungeon bosses follow the dungeon instead of a clock. The boss is drawn from a pool when you enter, and the entrance stays open for about 299 minutes before it closes and relocates elsewhere on the map. You rarely need to wait for that rotation. Leave the boss room until the Alpha despawns, walk back in, and the game rolls a fresh boss from the pool. Tower bosses skip the whole question: they accept a rematch immediately, with no cooldown at all.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: PANTHALUS ===== -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      6. Panthalus, the exception
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Panthalus breaks the pattern the other six follow. It has no wild spawn and no respawn. The Echoing Flute quest summons it once at the Deserted Islet, and after you capture it, the tablet stays quiet for good. A second Panthalus has to come from the breeding ranch, Panthalus plus Panthalus.
+      </p>
+      <p>
+        Failing the fight is recoverable. The arena gives you 10 minutes, and if the timer runs out Panthalus retreats and the encounter resets. Summon it again at the tablet and retry with a better team. The full quest chain, Echobone coordinates, and fight plan are in the <a href="/pals/panthalus/" class="text-[#3ecf8e] hover:underline">Panthalus guide</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 7: MULTIPLAYER AND SETTINGS ===== -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      7. Multiplayer, servers, and settings
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Respawn state belongs to the world, so in co-op and on servers the wait is shared. Whoever kills or captures the legendary starts the clock for everyone, and the next player to arrive finds an empty spawn until the day turns.
+      </p>
+      <p>
+        Restarting a server brings field Alphas back immediately. Multiple 1.0 guides report this, and it explains most "it respawned in ten minutes" stories from server players. Single player runs the other way: closing the game pauses the world clock, and the wait only advances while you play. Leaving the game shut overnight buys you nothing.
+      </p>
+      <p>
+        No server setting controls boss respawn. The documented parameters include DayTimeSpeedRate and NightTimeSpeedRate, which change how fast days pass and therefore how long the day-change wait feels. CollectionObjectRespawnSpeedRate covers gatherable objects only. Any guide promising a boss respawn slider in the settings file is selling something the game does not have.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 8: FAQ ===== -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      8. FAQ
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- RELATED LINKS -->
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/best-legendary-pals/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Best Legendary Pals Tier List →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          All 7 legendaries ranked by overall value, with the stats behind every placement.
+        </p>
+      </a>
+      <a href="/breeding-cheat-sheet/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Legendary Pal Breeding Cheat Sheet →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Breed power, exclusive passives, and breeding rules for all 7 legendaries, including the Panthalus pair.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- SHARE SECTION -->
+  <div class="mt-10 bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-8 text-center">
+    <h2 class="text-lg font-normal mb-2">Found this respawn guide useful?</h2>
+    <p class="text-sm text-[#898989] mb-5">Share it with your guild. Save someone an hour of staring at an empty spawn point.</p>
+    <div class="flex justify-center">
+      <ShareButtons title="Palworld Legendary Respawn Time: How Long to Wait" />
+    </div>
+    <p class="text-[10px] text-[#4d4d4d] mt-4">Bookmark this page. Send it to your farming partner. They'll thank you.</p>
+  </div>
+</BaseLayout>
