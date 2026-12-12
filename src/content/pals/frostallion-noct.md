@@ -73,7 +73,7 @@ Frostallion Noct's Partner Skill is **Black Steed**. While riding, your attacks 
 - Exclusive passives: Legend, Lord of the Underworld
 - Average breeding time: ~2 hours per egg (Huge Dark Egg)
 
-Frostallion Noct breaks the usual legendary rule. You need a regular Frostallion and a Helzephyr in the breeding ranch to get your first one — after that, two Frostallion Nocts can breed together. One upside: Helzephyr can pass down the Lucky passive, which gives +15% Attack and +15% Work Speed. That means Frostallion Noct is the only legendary that can hatch with Lucky without trait modification.
+Frostallion Noct breaks the usual legendary rule. Your first one can come from the wild Alpha at the No. 3 Wildlife Sanctuary, or from breeding a regular Frostallion with a Helzephyr. After that, two Frostallion Nocts can breed together. One upside: Helzephyr can pass down the Lucky passive, which gives +15% Attack and +15% Work Speed. That means Frostallion Noct is the only legendary that can hatch with Lucky without trait modification.
 
 
 → [View full Breeding Cheat Sheet →](/breeding-cheat-sheet/)
