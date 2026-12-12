@@ -67,7 +67,7 @@ Neptilius's Partner Skill is **Sentinel of the Great Sea**. While fighting toget
 - Bring an Electric weapon or Pal to deal extra damage. Water takes double damage from Electric in Palworld (Grass is neutral).
 - Use a grappling hook to dodge its water jet attack. The boss telegraphs the attack with a charge-up animation.
 - Don't bother breeding Neptilius if you just want one—the boss spawn is easier to farm.
-- If you're farming Pure Quartz or Carbon Fiber, kill the boss, fast travel away, come back. The respawn timer is about 15 minutes in-game.
+- If you're farming Pure Quartz or Carbon Fiber, kill the boss, sleep to dawn, and come back. Field legendaries reset with the day change, so one night of sleep cycles the respawn. Details in the [legendary respawn time guide](/legendary-respawn-time/).
 - Neptilius is weak to status effects. Poison or burn it to speed up the fight.
 
 ## Breeding
