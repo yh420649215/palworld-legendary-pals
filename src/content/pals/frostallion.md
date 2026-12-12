@@ -12,7 +12,7 @@ defense: 120
 
 Frostallion is a Level 60 Alpha Pal found in the wild at a single, fixed location. Head to the Astral Mountains region in the northwest of the map. You'll find it roaming around the frozen area at coordinates **-357, 509**. This is a 1.0 spawn point, not a dungeon or tower fight.
 
-It only spawns as an Alpha Pal. There are no wild non-Alpha Frostallions running around. The Alpha respawns after a few in-game days if you kill or capture it.
+It only spawns as an Alpha Pal. There are no wild non-Alpha Frostallions running around. The Alpha respawns by the next in-game day if you kill or capture it. Sleeping to dawn is the fastest way to bring it back; see the [legendary respawn time guide](/legendary-respawn-time/) for the full breakdown.
 
 ## How to Catch
 
