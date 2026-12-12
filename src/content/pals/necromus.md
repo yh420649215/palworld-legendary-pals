@@ -12,7 +12,7 @@ defense: 120
 
 Necromus spawns in the Desiccated Desert area, in the northeastern part of the map. You'll find it roaming the desert alongside Paladius, roughly at coordinates (447, 679). It's a field boss, not a dungeon spawn, so it's always out in the open. Necromus is a level 60 boss, so don't wander up there unless you're ready.
 
-It spawns during both day and night, no special weather conditions needed. If you kill or capture it, it respawns after about an hour of real time.
+It spawns during both day and night, no special weather conditions needed. If you kill or capture it, it respawns by the next in-game day. Sleeping to dawn cycles it fastest; see the [legendary respawn time guide](/legendary-respawn-time/).
 
 ## How to Catch
 
