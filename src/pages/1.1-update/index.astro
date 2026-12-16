@@ -30,6 +30,10 @@ const faqItems = [
     answer: 'No. Pocketpair said in the release announcement that the level cap stays where it is. The update focuses on tower boss recruitment, new high difficulty battles, Pal skins, and quality of life changes.'
   },
   {
+    question: 'Why is my tower boss recruitment mission missing?',
+    answer: 'The chain starts when you complete the main mission tied to that tower boss, and winning the fight alone may not finish it. Open your mission list, find the tower main mission, and report back to whoever gave it to you. On old saves where every tower is already cleared, several chains can arrive together after updating.'
+  },
+  {
     question: 'Can Zenara be recruited?',
     answer: 'No. Launch-day guides that finished the Astralym mission report Zenara does not join as a companion. Her mission gives you the Astralym Egg, and that is the reward. The patch notes themselves never named her as a recruit.'
   }
@@ -103,17 +107,51 @@ const faqItems = [
   </section>
 
   <!-- ===== TL;DR ===== -->
-  <div class="bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5 mb-10">
-    <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR, Palworld 1.1 Side by Side</p>
-    <ul class="text-xs text-[#898989] leading-relaxed space-y-1.5 list-disc list-inside">
-      <li>Recruit tower bosses: beat a boss, get a side mission chain automatically, finish it to recruit them. Zoe was already recruitable, so the new missions cover the other bosses.</li>
-      <li>Stronger boss versions unlock once you reach the World Tree.</li>
-      <li>Astralym is obtainable: defeat the World Tree Boss, complete the new mission, receive an Astralym Egg.</li>
-      <li>Extreme difficulty arrives for Panthalus and the World Tree Boss, in that unlock order.</li>
-      <li>Radiant Mutated Eggs can rarely appear from Ancient Hatchery breeding and may hatch more powerful Pals.</li>
-      <li>22 new Pal skins, including Noble Frostallion, applied at the Pal Dressing Facility (Technology Level 2).</li>
-      <li>Level cap unchanged. Tower boss battle time limit is now 10 minutes.</li>
+  <div class="bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5 mb-8">
+    <p class="text-base text-[#fafafa] font-semibold mb-3">TL;DR, Palworld 1.1 Side by Side</p>
+    <ul class="text-sm text-[#b4b4b4] leading-relaxed space-y-2 list-disc list-inside">
+      <li><strong class="text-[#fafafa]">Every tower boss is recruitable.</strong> Beat a boss, get a side mission chain automatically, finish it and they join you. Zoe was already recruitable, so the new chains cover the other seven.</li>
+      <li><strong class="text-[#fafafa]">Stronger versions at the World Tree.</strong> A second mission set recruits level 80 versions for 25 Radiant Gems each.</li>
+      <li><strong class="text-[#fafafa]">Astralym is obtainable.</strong> Defeat the World Tree Boss, complete the new mission, receive an Astralym Egg. Zenara herself does not join you.</li>
+      <li><strong class="text-[#fafafa]">Extreme difficulty</strong> arrives for Panthalus and the World Tree Boss, unlocked in that order.</li>
+      <li><strong class="text-[#fafafa]">Radiant Mutated Eggs</strong> can rarely appear from Ancient Hatchery breeding and may hatch more powerful Pals.</li>
+      <li><strong class="text-[#fafafa]">22 new Pal skins</strong>, including Noble Frostallion, applied at the Pal Dressing Facility (Technology Level 2).</li>
+      <li><strong class="text-[#fafafa]">Production Queue</strong> lets crafting facilities queue items before you own all the materials.</li>
+      <li><strong class="text-[#fafafa]">Level cap unchanged.</strong> Tower boss battle time limit is now 10 minutes.</li>
     </ul>
+  </div>
+
+  <!-- ===== TRAILER ===== -->
+  <div class="mb-12">
+    <div id="trailer-facade" class="relative aspect-video w-full rounded-xl overflow-hidden border border-[#2e2e2e] bg-[#141414] cursor-pointer group" role="button" tabindex="0" aria-label="Play the official Palworld Side by Side launch trailer">
+      <img src="https://i.ytimg.com/vi/AgfkK5vccRA/maxresdefault.jpg" alt="Palworld: Side by Side official launch trailer" class="w-full h-full object-cover" loading="lazy" />
+      <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/20 transition-colors">
+        <div class="w-16 h-16 rounded-full bg-[#3ecf8e] flex items-center justify-center">
+          <svg class="w-7 h-7 text-[#0d0d0d] ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </div>
+    <p class="text-xs text-[#898989] mt-2">Official launch trailer, Pocketpair. <a href="https://www.youtube.com/watch?v=AgfkK5vccRA" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Watch on YouTube</a> if the player does not load.</p>
+    <script is:inline>
+      (function () {
+        var facade = document.getElementById('trailer-facade');
+        function play() {
+          var iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube-nocookie.com/embed/AgfkK5vccRA?autoplay=1&rel=0';
+          iframe.title = 'Palworld: Side by Side - Update Launch Trailer';
+          iframe.className = 'absolute inset-0 w-full h-full';
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          iframe.allowFullscreen = true;
+          facade.innerHTML = '';
+          facade.appendChild(iframe);
+          facade.classList.remove('cursor-pointer');
+        }
+        facade.addEventListener('click', play);
+        facade.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); }
+        });
+      })();
+    </script>
   </div>
 
   <!-- ===== TOWER BOSSES ===== -->
@@ -125,66 +163,79 @@ const faqItems = [
       The recruitment loop is simple on paper. Complete the main mission tied to defeating a tower boss and a chain of side missions arrives automatically. Finish the chain and the boss joins you as a companion, with each chain adding background on that boss. If you cleared the towers months ago, check your mission list after updating, because the chains are granted on main mission completion.
     </p>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
-      A second, harder set of recruitment missions opens once you reach the World Tree. Those recruit special, significantly more powerful versions of the tower bosses, in Pocketpair's words. The patch notes give no stats for either version, so anyone quoting recruit damage or work levels on day one is guessing.
+      A second, harder set of recruitment missions opens once you reach the World Tree. Those recruit special, significantly more powerful versions of the tower bosses, in Pocketpair's words. Launch-day walkthroughs agree on the price: 25 Radiant Gems of a set element per boss, and the upgraded boss joins at level 80 with a Rank 2 partner skill. You need the ordinary version first. The element table is below the mission table, and Saya is the trap: her partner Selyne looks like a Dark gem case, and she wants Neutral.
     </p>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
       Three smaller changes ride along. Defeating a tower boss now grants that boss's outfit, worn through the Antique Dresser without changing your armour stats. The Pals used by the tower bosses can now hatch from Pal Eggs. And Zoe, the one boss who was already recruitable before 1.1, gained Kindling Work Suitability. Her aim improved too, which Pocketpair credits to her tireless efforts.
     </p>
 
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      Pocketpair's notes stop at the loop and never name the missions. Launch-day walkthroughs agree on the seven chains below, so plan your errands before you start: Saya's chain is the shortest if your chests already hold an Ice Organ, and Victor's costs you a Shadowbeak for good, so catch a spare at the No. 3 Wildlife Sanctuary instead of handing over one you trained.
+    </p>
     <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a]">
       <table class="w-full text-sm text-left border-collapse">
         <thead>
           <tr class="bg-[#141414] border-b border-[#2e2e2e]">
             <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">Tower Boss</th>
             <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">Partner Pal</th>
-            <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">Tower</th>
+            <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">Recruitment mission</th>
+            <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">What it asks for</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-[#2e2e2e]">
           <tr class="bg-[#171717] hover:bg-amber-900/10 transition-colors">
             <td class="px-4 py-3 text-[#fafafa] font-medium">Zoe Rayne</td>
             <td class="px-4 py-3 text-[#b4b4b4] text-xs">Grizzbolt</td>
-            <td class="px-4 py-3 text-[#898989] text-xs">Rayne Syndicate Tower</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Already recruitable before 1.1</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Gains Kindling work suitability in 1.1</td>
           </tr>
           <tr class="bg-[#1a1a1a] hover:bg-amber-900/10 transition-colors">
             <td class="px-4 py-3 text-[#fafafa] font-medium">Lily Everhart</td>
             <td class="px-4 py-3 text-[#b4b4b4] text-xs">Lyleen</td>
-            <td class="px-4 py-3 text-[#898989] text-xs">Free Pal Alliance Tower</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Thou Shalt Not Deceive Thyself</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Track Lyleen, win a fight at Investigator's Fork</td>
           </tr>
           <tr class="bg-[#171717] hover:bg-amber-900/10 transition-colors">
             <td class="px-4 py-3 text-[#fafafa] font-medium">Axel Travers</td>
             <td class="px-4 py-3 text-[#b4b4b4] text-xs">Orserk</td>
-            <td class="px-4 py-3 text-[#898989] text-xs">Brothers of the Eternal Pyre Tower</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Rekindling a Burnt-Out Soul</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Follow Orserk to a Predator Blazamut, then a tower rematch</td>
           </tr>
           <tr class="bg-[#1a1a1a] hover:bg-amber-900/10 transition-colors">
             <td class="px-4 py-3 text-[#fafafa] font-medium">Marcus Dryden</td>
             <td class="px-4 py-3 text-[#b4b4b4] text-xs">Faleris</td>
-            <td class="px-4 py-3 text-[#898989] text-xs">PIDF Tower</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Incarcerated Ruler</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Visit Marcus in prison, Cell 107, beat five corrupt PIDF officers</td>
           </tr>
           <tr class="bg-[#171717] hover:bg-amber-900/10 transition-colors">
             <td class="px-4 py-3 text-[#fafafa] font-medium">Victor Ashford</td>
             <td class="px-4 py-3 text-[#b4b4b4] text-xs">Shadowbeak</td>
-            <td class="px-4 py-3 text-[#898989] text-xs">PAL Genetic Research Unit Tower</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Subject Under Observation</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Hand over a caught Shadowbeak (not returned), then a tower rematch</td>
           </tr>
           <tr class="bg-[#1a1a1a] hover:bg-amber-900/10 transition-colors">
             <td class="px-4 py-3 text-[#fafafa] font-medium">Saya Kurosaki</td>
             <td class="px-4 py-3 text-[#b4b4b4] text-xs">Selyne</td>
-            <td class="px-4 py-3 text-[#898989] text-xs">Moonflower Tower</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">Drunk on Freedom</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Bring 1 Ice Organ and 1 Cotton Candy, Caramel works too</td>
           </tr>
           <tr class="bg-[#171717] hover:bg-amber-900/10 transition-colors">
             <td class="px-4 py-3 text-[#fafafa] font-medium">Bjorn Seligsson</td>
             <td class="px-4 py-3 text-[#b4b4b4] text-xs">Bastigor</td>
-            <td class="px-4 py-3 text-[#898989] text-xs">Feybreak Tower</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">The True Jarl</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Three fights against Predator and rampaging Pals</td>
           </tr>
           <tr class="bg-[#1a1a1a] hover:bg-amber-900/10 transition-colors">
             <td class="px-4 py-3 text-[#fafafa] font-medium">Auri</td>
             <td class="px-4 py-3 text-[#b4b4b4] text-xs">Shaolong</td>
-            <td class="px-4 py-3 text-[#898989] text-xs">Sunreach Tower</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">After a Thousand Autumns, Spring</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Find Auri twice in Sunreach, retrieve a letter near Sunreach Watchtower</td>
           </tr>
           <tr class="bg-[#171717] hover:bg-amber-900/10 transition-colors">
             <td class="px-4 py-3 text-[#fafafa] font-medium">Zenara <span class="ml-1.5 text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full px-2 py-0.5 font-semibold align-middle whitespace-nowrap">NOT RECRUITABLE</span></td>
             <td class="px-4 py-3 text-[#b4b4b4] text-xs">Astralym</td>
-            <td class="px-4 py-3 text-[#898989] text-xs">World Tree</td>
+            <td class="px-4 py-3 text-[#b4b4b4] text-xs">The End of the World</td>
+            <td class="px-4 py-3 text-[#898989] text-xs">Defeat the World Tree Boss; the reward is an Astralym Egg</td>
           </tr>
         </tbody>
       </table>
@@ -193,9 +244,34 @@ const faqItems = [
     <div class="bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-4 mt-5">
       <p class="text-sm text-[#fafafa] font-semibold mb-1">Zenara does not join you</p>
       <p class="text-xs text-[#898989] leading-relaxed">
-        Pocketpair says you can recruit every tower boss, and the patch notes confirm a mission that gives you Astralym after the World Tree Boss falls. Zenara herself is the exception players found on launch day: guides that finished her mission report she never joins as a companion. The reward from her chain is the Astralym Egg.
+        Pocketpair says you can recruit every tower boss, and the patch notes confirm a mission that gives you Astralym after the World Tree Boss falls. Zenara herself is the exception players found on launch day: guides that finished her mission report she never joins as a companion. The reward from her chain is the Astralym Egg, and her repeat mission Rebirth trades 100 Paloxite Ingots for another one.
       </p>
     </div>
+
+    <h3 class="text-[16px] font-normal text-[#fafafa] mt-8 mb-3">Stronger versions: 25 Radiant Gems each</h3>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] max-w-xl">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#141414] border-b border-[#2e2e2e]">
+            <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">Boss</th>
+            <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">25 Radiant Gems of this element</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Zoe</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Electric</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Lily</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Grass</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Axel</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Dragon</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Marcus</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Fire</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Victor</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Dark</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Saya</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Neutral</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Bjorn</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Ice</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Auri</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Water</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mt-5 max-w-3xl">
+      Recruited bosses also carry passive skills ordinary Pals cannot have, and two stand out in the game data walkthroughs pulled on launch day. Victor's DNA Modification speeds base research by 30% and adds 2 percentage points to mutation odds while he works at your base, which stacks with the new Radiant Mutated Eggs. Marcus's Above the Law cuts merchant prices by 25%, and crimes committed while he fights beside you never trigger a wanted level. Full passive lists for the other bosses are still being compiled from game data.
+    </p>
   </section>
 
   <!-- ===== ENDGAME ===== -->
@@ -204,13 +280,30 @@ const faqItems = [
       Astralym, Extreme difficulty, and the Forbidden Laboratory
     </h2>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
-      Spoilers for the late game from here. Defeating the World Tree Boss now triggers a new mission automatically. A fallen foe appears at the beach behind the starting area, and helping them retrace their steps ends with an Astralym Egg. Hatch it and Astralym is yours as a regular Pal. Pocketpair has published no stats, breeding value, or partner skill details for the hatched version yet, so we will add those once game file data or in-game testing confirms them.
+      <strong class="text-[#fafafa]">Spoiler warning:</strong> this section covers the end of the story, so skip it if you have not beaten the World Tree Boss. Defeating that boss now triggers a new mission automatically. A fallen foe appears at the beach behind the starting area, and helping them retrace their steps ends with an Astralym Egg. Hatch it and Astralym is yours as a regular Pal. Pocketpair has published no stats, breeding value, or partner skill details for the hatched version yet, so we will add those once game file data or in-game testing confirms them.
     </p>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
-      Extreme difficulty sits above Hard for two fights, with a strict unlock order. Defeat the World Tree Boss on Hard to unlock <a href="/pals/panthalus/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">Panthalus</a> Extreme. Defeat Panthalus Extreme to unlock World Tree Boss Extreme. If Panthalus is still on your catch list, our <a href="/legendary-respawn-time/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">legendary respawn guide</a> covers how its summon and the other legendary timers work, and the <a href="/best-legendary-pals/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">legendary tier list</a> shows which Pals are worth bringing to a fight this hard.
+      Extreme difficulty sits above Hard for two fights, with a strict unlock order:
+    </p>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] max-w-xl mb-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#141414] border-b border-[#2e2e2e]">
+            <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">Fight</th>
+            <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">How to unlock Extreme</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Panthalus</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Defeat the World Tree Boss on Hard</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">World Tree Boss</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Defeat Panthalus on Extreme</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      If Panthalus is still on your catch list, our <a href="/legendary-respawn-time/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">legendary respawn guide</a> covers how its summon and the other legendary timers work, and the <a href="/best-legendary-pals/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">legendary tier list</a> shows which Pals are worth bringing to a fight this hard. The <a href="/pals/panthalus/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">Panthalus guide</a> has the full summon quest and stat line.
     </p>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
-      The Forbidden Laboratory is a new expedition destination. It unlocks after you defeat Astralym on Normal difficulty, and Pocketpair names two rewards there: Training Manual (XL) and Training Crystal. The Play Log also moves into the Options menu, viewable any time after your first World Tree Boss clear, with new entries such as your most frequently captured Pal.
+      The Forbidden Laboratory is a new expedition destination. It unlocks after you defeat Astralym on Normal difficulty, runs 60 minutes, and asks for about 851,000 expedition power, with Training Manual (XL) and Training Crystal among the rewards. The Play Log also moves into the Options menu, viewable any time after your first World Tree Boss clear, with new entries such as your most frequently captured Pal.
     </p>
   </section>
 
@@ -222,9 +315,21 @@ const faqItems = [
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
       Breeding in the Ancient Hatchery now has a rare extra outcome: the Radiant Mutated Egg. More powerful individuals of various species may hatch from these eggs. Pocketpair published no rate and no list of eligible species, so the honest summary is that endgame breeding got a jackpot outcome with unknown odds. Our <a href="/breeding-cheat-sheet/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">breeding cheat sheet</a> still holds the confirmed legendary combinations while the Radiant numbers get tested.
     </p>
+    <figure class="mb-5 max-w-3xl">
+      <img src="/images/1.1-egg.webp" alt="A glowing egg in an incubator in Palworld 1.1" class="w-full rounded-xl border border-[#2e2e2e]" loading="lazy" />
+      <figcaption class="text-xs text-[#898989] mt-2">The Radiant Mutated Egg outcome in the Ancient Hatchery. Image: Pocketpair.</figcaption>
+    </figure>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
-      The 22 new skins are applied at the Pal Dressing Facility, unlocked at Technology Level 2, with a side mission at the Small Settlement to introduce it. Legendary players get one directly: Noble Frostallion. The rest of the list runs from Power Fusion Dualith and Punk Rock Tarantriss to Wage Slave Depresso and Kindergarten Cattiva. Skins change appearance only, so your <a href="/pals/frostallion/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">Frostallion</a> keeps its stats under the new coat.
+      The 22 new skins are applied at the Pal Dressing Facility, unlocked at Technology Level 2, with a side mission at the Small Settlement to introduce it. Legendary players get one directly: Noble Frostallion. Skins change appearance only, so your <a href="/pals/frostallion/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">Frostallion</a> keeps its stats under the new coat. The full list from the official notes:
     </p>
+    <figure class="mb-5 max-w-3xl">
+      <img src="/images/1.1-skins.webp" alt="All 22 new Pal skins in Palworld 1.1 Side by Side, including Noble Frostallion" class="w-full rounded-xl border border-[#2e2e2e]" loading="lazy" />
+      <figcaption class="text-xs text-[#898989] mt-2">Every new skin in 1.1, lined up by Pocketpair. Image: Pocketpair.</figcaption>
+    </figure>
+    <ul class="list-disc list-inside space-y-2 text-sm text-[#b4b4b4] max-w-3xl mb-5">
+      <li><strong class="text-[#fafafa]">Single Pals:</strong> Dapper Lamball, Kindergarten Cattiva, Wage Slave Depresso, Sparkling Daedream, Ronin Pupperai, Rescue Squad Herbil, Kung Fu Leafan, Sweet Dreams Wispaw, Fly! Fly! Dynamoff, Punk Rock Tarantriss, Dupin in Wonderland, Dancer Sekhmet, Cyber Lunaris, Overcharged Orserk, Teatime Lyleen, Noble Frostallion</li>
+      <li><strong class="text-[#fafafa]">Matching pairs:</strong> Power Fusion Dualith and Dark Fusion Dualith Noct, Commander Knocklem and Marshal Knocklem Ignis, Azure-Winged Skyrunner Eidrolon and Crimson-Winged Nightlord Eidrolon Ignis</li>
+    </ul>
   </section>
 
   <!-- ===== BASE AND QOL ===== -->
@@ -255,7 +360,28 @@ const faqItems = [
       Arena Challenge Mode lets you fight same-rank opponents back to back without leaving, victory sequences can be skipped, and win points were adjusted. Equipment repair costs dropped significantly. Human NPCs can be stored in the Global Palbox. Nine new achievements tie to certain side missions, and AMD FSR with FSR Frame Generation is now supported.
     </p>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
-      Balance changes are short. Celesdir Noct's Partner Skill now works only while the summoned Pal is in combat, with reduced HP loss, while Celesdir's HP recovery effect is always active. Beating Axel on Hard now awards the Ancient Helm Schematic 4. The Ancient Material Synthesizer correction caps Wood and Hardwood workers at one Pal, down from three. The rest of the patch is bug fixes, including a freeze when returning an incapacitated Pal to the Palbox and Panthalus attacking incapacitated Pals while assigned to a base.
+      Balance changes are short, and Pocketpair published no exact numbers for most of them:
+    </p>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] max-w-3xl mb-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#141414] border-b border-[#2e2e2e]">
+            <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">Change</th>
+            <th class="px-4 py-3 text-xs font-medium text-[#898989] uppercase tracking-wider">What is different in 1.1</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Tower boss time limit</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">10 minutes for every tower fight</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Celesdir Noct partner skill</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Works only while the summoned Pal is in combat, with reduced HP loss</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Celesdir partner skill</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">HP recovery effect is always active</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Axel on Hard</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Now awards the Ancient Helm Schematic 4</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Ancient Material Synthesizer</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Wood and Hardwood workers capped at one Pal, down from three</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] font-medium">Equipment repair</td><td class="px-4 py-2.5 text-[#b4b4b4] text-xs">Repair costs dropped significantly</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      The rest of the patch is bug fixes, including a freeze when returning an incapacitated Pal to the Palbox and Panthalus attacking incapacitated Pals while assigned to a base.
     </p>
   </section>
 
@@ -265,15 +391,28 @@ const faqItems = [
       What the patch notes do not tell us yet
     </h2>
     <ul class="list-disc list-inside space-y-2 text-sm text-[#b4b4b4] max-w-3xl">
-      <li>Recruit stats, party limits, and work suitabilities for each tower boss, apart from Zoe gaining Kindling.</li>
+      <li>Full recruit stats, party limits, and work suitabilities for each tower boss. Victor and Marcus passives are confirmed from game data; the rest are still being compiled.</li>
       <li>The Radiant Mutated Egg rate and which species can hatch from it.</li>
       <li>Extreme difficulty rewards for Panthalus and the World Tree Boss.</li>
       <li>Astralym's stats, breeding value, and partner skill as a hatched Pal.</li>
       <li>Which tower boss Pals hatch from Pal Eggs, and at what rate.</li>
     </ul>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mt-5 max-w-3xl">
-      We will update this page as game file data and in-game testing confirm those numbers. Until then, the safe first session is checking your mission list for the new recruitment chains and, if the World Tree Boss is already down, starting the Astralym mission at the beach behind the starting area.
+      We will update this page as game file data and in-game testing confirm those numbers.
     </p>
+  </section>
+
+  <!-- ===== WHAT TO DO FIRST ===== -->
+  <section id="first-session" class="mb-12 scroll-mt-24">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      What to do first in 1.1
+    </h2>
+    <ol class="list-decimal list-inside space-y-2 text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      <li><strong class="text-[#fafafa]">Open your mission list.</strong> If you cleared towers long ago, several recruitment chains can arrive together. Saya's chain is the shortest first recruit.</li>
+      <li><strong class="text-[#fafafa]">Set up Production Queue and Palbox groups.</strong> Five minutes in the menus saves hours of restarting crafting jobs and swapping base crews by hand.</li>
+      <li><strong class="text-[#fafafa]">If the World Tree Boss is already down,</strong> start the Astralym mission at the beach behind the starting area, then farm Radiant Gems for the stronger boss versions.</li>
+      <li><strong class="text-[#fafafa]">Back up your world and clear out old mods</strong> before the first 1.1 launch. A black screen on first load usually means the game is still converting the save, so give it a minute before force-closing.</li>
+    </ol>
   </section>
 
   <!-- ===== FAQ ===== -->
@@ -300,6 +439,7 @@ const faqItems = [
       <li><a href="https://store.steampowered.com/news/app/1623730/view/674013973523203753" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Pocketpair on Steam, Palworld: Side by Side Is Out Now</a> (official announcement and full patch notes, Dec 15, 2026)</li>
       <li><a href="https://en.gamespark.jp/article/2026/12/15/3390.html" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Game*Spark, Palworld 1.1 Out</a> (independent report, Dec 15, 2026)</li>
       <li><a href="https://consolepcgaming.com/palworlds-side-by-side-update-is-live-with-tower-boss-allies/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Console PC Gaming, Palworld's Side by Side Update Is Live</a> (patch notes cross-check, Dec 15, 2026)</li>
+      <li><a href="https://powerupgaming.co.uk/2026/12/15/how-to-recruit-tower-bosses-in-palworld-side-by-side-update/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">PowerUpGaming, How to Recruit Tower Bosses</a> and <a href="https://cardnexus.app/palworld/game/tower-boss-allies" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">CardNexus tower boss allies</a> (mission names, Radiant Gem costs, and boss passives from launch-day walkthroughs and game data, Dec 15, 2026)</li>
     </ul>
     <p class="text-xs text-[#898989] leading-relaxed mt-4 max-w-3xl">
       First published December 8, 2026, updated December 15, 2026 with the official patch notes. This is a fan-made guide, not affiliated with Pocketpair.
