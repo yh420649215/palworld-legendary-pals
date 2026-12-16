@@ -2,52 +2,56 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 // NOTE (audit 2026-12-08): faqItems are rendered visibly below but NOT passed to
-// BaseLayout on purpose — Google removed the FAQ rich result on 2026-05-07, so
+// BaseLayout on purpose. Google removed the FAQ rich result on 2026-05-07, so
 // FAQPage schema buys nothing. Keep the visible FAQ, skip the schema.
 const faqItems = [
   {
-    question: 'When does Palworld 1.1 Side by Side launch?',
-    answer: 'December 15, 2026, on PC, PS5, and Xbox. Pocketpair announced the date on December 3, 2026, alongside the update announcement trailer.'
+    question: 'Is Palworld 1.1 Side by Side out now?',
+    answer: 'Yes. Pocketpair released v1.1 Side by Side on December 15, 2026, with full patch notes on Steam. It is the first major update since the full release of Palworld.'
   },
   {
-    question: 'Which tower bosses can you recruit in 1.1?',
-    answer: 'Pocketpair confirmed all tower bosses become recruitable allies. The nine human tower bosses are Zoe, Lily, Axel, Marcus, Victor, Saya, Bjorn, Auri, and Zenara. Note: Zenara did not appear in the reveal trailer, so her recruitment is the one name to treat as unconfirmed until the patch notes land.'
+    question: 'How do you recruit a tower boss in 1.1?',
+    answer: 'Beat the boss first. Completing the main mission for defeating a tower boss automatically adds a chain of side missions, and finishing that chain lets you recruit the boss as a companion. Reaching the World Tree unlocks a second set of missions for more powerful versions of the tower bosses.'
   },
   {
-    question: 'How do you recruit a tower boss?',
-    answer: 'Pocketpair has not revealed the exact mechanic yet — no quest steps, costs, or requirements have been published as of December 8. The trailer shows bosses fighting alongside the player and helping at base. We will update this page the moment the patch notes or a pre-launch reveal explains how it works.'
+    question: 'Can you get Astralym as a Pal in 1.1?',
+    answer: 'Yes. After you defeat the World Tree Boss, a new mission starts automatically. Completing it gives you an Astralym Egg, which hatches into Astralym as your own Pal.'
   },
   {
-    question: 'Do recruited tower bosses replace your Pals?',
-    answer: 'No. Recruited bosses fight alongside you and help at base in addition to your Pals — they are extra allies, not a replacement for your party.'
+    question: 'How do you unlock Panthalus Extreme?',
+    answer: 'Defeat the World Tree Boss on Hard difficulty. That unlocks Panthalus Extreme, and defeating Panthalus Extreme then unlocks World Tree Boss Extreme.'
   },
   {
-    question: 'Is Zoe already recruitable before 1.1?',
-    answer: 'Yes — Zoe is the one exception. After beating her at the Rayne Syndicate Tower, she moves to the Desolate Church, where a short questline recruits her as the rideable Zoe & Grizzbolt duo — or you can catch solo Zoe there with a Pal Sphere. Every other tower boss has to wait for 1.1 on December 15.'
+    question: 'What is the Radiant Mutated Egg?',
+    answer: 'A new egg type with a rare chance of appearing when you breed Pals in the Ancient Hatchery. More powerful individuals of various Pal species may hatch from it. Pocketpair has not published the exact rate.'
   },
   {
-    question: 'Does 1.1 raise the level cap or add a new area?',
-    answer: 'No. Pocketpair publishing lead John "Bucky" Buckley confirmed there is no level-cap raise past 80, no new continent, and no underwater exploration in this update. Side by Side is a smaller, focused update built around tower-boss recruitment.'
+    question: 'Does 1.1 raise the level cap?',
+    answer: 'No. Pocketpair said in the release announcement that the level cap stays where it is. The update focuses on tower boss recruitment, new high difficulty battles, Pal skins, and quality of life changes.'
+  },
+  {
+    question: 'Can Zenara be recruited?',
+    answer: 'No. Launch-day guides that finished the Astralym mission report Zenara does not join as a companion. Her mission gives you the Astralym Egg, and that is the reward. The patch notes themselves never named her as a recruit.'
   }
 ];
 ---
 
 <BaseLayout
-  title="Palworld 1.1 Side by Side: Recruit Tower Bosses (Dec 15)"
-  description="Palworld 1.1 Side by Side launches Dec 15, 2026: recruit tower bosses Zoe, Lily, Axel and more as allies. Confirmed details, the full boss list, and what is NOT in the update."
+  title="Palworld 1.1 Side by Side Patch Notes: What Is New"
+  description="Palworld 1.1 Side by Side is live: recruit tower bosses, hatch Astralym, unlock Panthalus Extreme, Radiant Mutated Eggs, 22 Pal skins, and base upgrades."
   ogImage="/images/jetragon.webp"
   datePublished="2026-12-08"
-  dateModified="2026-12-08"
+  dateModified="2026-12-15"
 >
   <!-- Article schema --><script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Article',
-    'headline': 'Palworld 1.1 Side by Side: Recruit Tower Bosses (Dec 15)',
-    'description': 'Palworld 1.1 Side by Side launches Dec 15, 2026: recruit tower bosses Zoe, Lily, Axel and more as allies. Confirmed details, the full boss list, and what is NOT in the update.',
+    'headline': 'Palworld 1.1 Side by Side Patch Notes: What Is New',
+    'description': 'Palworld 1.1 Side by Side is live: recruit tower bosses, hatch Astralym, unlock Panthalus Extreme, Radiant Mutated Eggs, 22 Pal skins, and base upgrades.',
     'image': new URL('/images/jetragon.webp', Astro.site || Astro.url).href,
     'url': Astro.url.href,
     'datePublished': '2026-12-08',
-    'dateModified': '2026-12-08',
+    'dateModified': '2026-12-15',
     'author': {
       '@type': 'Organization',
       'name': 'Palworld Legendary Pals'
@@ -86,92 +90,45 @@ const faqItems = [
   <section class="mb-8">
     <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
       <h1 class="text-[28px] font-normal tracking-tight leading-tight">
-        Palworld 1.1 <span class="text-[#3ecf8e]">Side by Side</span>: Recruit Tower Bosses as Allies
+        Palworld 1.1 <span class="text-[#3ecf8e]">Side by Side</span> Patch Notes: What Is New
       </h1>
       <div class="flex items-center gap-2 text-xs font-medium">
-        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Launches Dec 15, 2026</span>
-        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">~5 min read</span>
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Out now, Dec 15, 2026</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">~6 min read</span>
       </div>
     </div>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
-      The bosses you spent the whole game beating are about to switch sides. Pocketpair announced on December 3 that Palworld's v1.1 update, <strong class="text-[#fafafa]">Side by Side</strong>, launches <strong class="text-[#fafafa]">December 15, 2026</strong> — and its headline feature is recruiting the tower bosses as allies who fight beside you and help at base. Here is everything actually confirmed so far, the full boss list, and what Pocketpair has said is <em>not</em> in this update.
+      Astralym, the Pal that fights beside the World Tree Boss, can now hatch from an egg in your own incubator. That is the quiet headline inside Palworld v1.1 Side by Side, released December 15, 2026. The loud one is tower boss recruitment: every boss you beat in a tower can now join you as a companion. Pocketpair kept the level cap where it was and spent the update on recruitment missions, an Extreme difficulty tier, 22 Pal skins, and a long list of base upgrades. Here is what the official patch notes actually say, with the legendary and endgame parts first.
     </p>
   </section>
 
   <!-- ===== TL;DR ===== -->
   <div class="bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5 mb-10">
-    <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR — Palworld 1.1 Side by Side</p>
+    <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR, Palworld 1.1 Side by Side</p>
     <ul class="text-xs text-[#898989] leading-relaxed space-y-1.5 list-disc list-inside">
-      <li><strong class="text-[#b4b4b4]">Launch date: December 15, 2026</strong> (PC, PS5, Xbox). Announced December 3 with an official trailer.</li>
-      <li><strong class="text-[#b4b4b4]">Headline feature: recruit tower bosses as allies</strong> — they fight alongside you and help at base.</li>
-      <li><strong class="text-[#b4b4b4]">All nine human tower bosses are in scope</strong> — Zoe, Lily, Axel, Marcus, Victor, Saya, Bjorn, Auri, and Zenara (Zenara unconfirmed — she was not in the trailer).</li>
-      <li><strong class="text-[#b4b4b4]">Not in this update:</strong> no level-cap raise past 80, no new continent, no underwater exploration.</li>
-      <li><strong class="text-[#b4b4b4]">How recruitment works is still unrevealed</strong> — no quest steps or requirements published yet. This page will be updated when the patch notes land.</li>
+      <li>Recruit tower bosses: beat a boss, get a side mission chain automatically, finish it to recruit them. Zoe was already recruitable, so the new missions cover the other bosses.</li>
+      <li>Stronger boss versions unlock once you reach the World Tree.</li>
+      <li>Astralym is obtainable: defeat the World Tree Boss, complete the new mission, receive an Astralym Egg.</li>
+      <li>Extreme difficulty arrives for Panthalus and the World Tree Boss, in that unlock order.</li>
+      <li>Radiant Mutated Eggs can rarely appear from Ancient Hatchery breeding and may hatch more powerful Pals.</li>
+      <li>22 new Pal skins, including Noble Frostallion, applied at the Pal Dressing Facility (Technology Level 2).</li>
+      <li>Level cap unchanged. Tower boss battle time limit is now 10 minutes.</li>
     </ul>
   </div>
 
-  <!-- ===== WHAT IS CONFIRMED ===== -->
-  <section id="confirmed" class="mb-12 scroll-mt-24">
+  <!-- ===== TOWER BOSSES ===== -->
+  <section id="tower-bosses" class="mb-12 scroll-mt-24">
     <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
-      What Is Confirmed for 1.1
+      Recruiting the tower bosses
     </h2>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
-      Pocketpair's official announcement is short on specifics — the trailer and the Steam post confirm the date and the headline feature, and promise more reveals before launch. Everything in this section comes from Pocketpair's own announcement or from reporting of it. Anything beyond it is marked as unconfirmed below.
+      The recruitment loop is simple on paper. Complete the main mission tied to defeating a tower boss and a chain of side missions arrives automatically. Finish the chain and the boss joins you as a companion, with each chain adding background on that boss. If you cleared the towers months ago, check your mission list after updating, because the chains are granted on main mission completion.
     </p>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-4">
-        <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">Tower Boss Recruitment</h3>
-        <p class="text-xs text-[#b4b4b4] leading-relaxed">
-          The bosses become allies. Pocketpair's own words: "you'll finally be able to recruit the tower bosses as allies!" The trailer shows Zoe and other familiar faces fighting alongside the player, wielding weapons in battle and racing alongside Pals.
-        </p>
-      </div>
-
-      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-4">
-        <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">Allies Fight and Work</h3>
-        <p class="text-xs text-[#b4b4b4] leading-relaxed">
-          Recruited bosses fight alongside you and help out at base. They are additional companions on top of your Pals — not a replacement for your party.
-        </p>
-      </div>
-
-      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-4">
-        <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">Launch Date: Dec 15, 2026</h3>
-        <p class="text-xs text-[#b4b4b4] leading-relaxed">
-          Version 1.1 arrives December 15, 2026, on PC, PS5, and Xbox. The announcement trailer is on Pocketpair's YouTube channel. More details are promised in the days before launch.
-        </p>
-      </div>
-
-      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-4">
-        <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">30% Off Steam Sale</h3>
-        <p class="text-xs text-[#b4b4b4] leading-relaxed">
-          To mark the update, Palworld is 30% off on Steam — $29.99 down to $20.99, the lowest Steam price so far. The Steam store lists the sale ending December 17. A new Steam bundle pairs Palworld with Truckful, and Truckful owners get an extra 10% off the sale price.
-        </p>
-      </div>
-
-      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-4">
-        <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">More to Come</h3>
-        <p class="text-xs text-[#b4b4b4] leading-relaxed">
-          Pocketpair says there is "more to discover in Side by Side" beyond boss recruitment. Full patch notes have not been published yet — expect more reveals before launch, and a patch-notes breakdown here on launch day.
-        </p>
-      </div>
-
-      <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-4">
-        <h3 class="text-[15px] font-normal text-[#fafafa] mb-1">Watch the Trailer</h3>
-        <p class="text-xs text-[#b4b4b4] leading-relaxed">
-          The official update announcement trailer features Zoe and other familiar faces:
-          <a href="https://youtu.be/3VTO804zopM" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Palworld: Side by Side — Update Announcement Trailer →</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== BOSS TABLE ===== -->
-  <section id="bosses" class="mb-12 scroll-mt-24">
-    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
-      Every Tower Boss You Can Recruit
-    </h2>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
-      Pocketpair confirmed that <strong class="text-[#fafafa]">all tower bosses</strong> will become recruitable companions. The nine human tower bosses, with the partner Pal each fights beside:
+      A second, harder set of recruitment missions opens once you reach the World Tree. Those recruit special, significantly more powerful versions of the tower bosses, in Pocketpair's words. The patch notes give no stats for either version, so anyone quoting recruit damage or work levels on day one is guessing.
+    </p>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      Three smaller changes ride along. Defeating a tower boss now grants that boss's outfit, worn through the Antique Dresser without changing your armour stats. The Pals used by the tower bosses can now hatch from Pal Eggs. And Zoe, the one boss who was already recruitable before 1.1, gained Kindling Work Suitability. Her aim improved too, which Pocketpair credits to her tireless efforts.
     </p>
 
     <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a]">
@@ -225,7 +182,7 @@ const faqItems = [
             <td class="px-4 py-3 text-[#898989] text-xs">Sunreach Tower</td>
           </tr>
           <tr class="bg-[#171717] hover:bg-amber-900/10 transition-colors">
-            <td class="px-4 py-3 text-[#fafafa] font-medium">Zenara <span class="ml-1.5 text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full px-2 py-0.5 font-semibold align-middle whitespace-nowrap">UNCONFIRMED</span></td>
+            <td class="px-4 py-3 text-[#fafafa] font-medium">Zenara <span class="ml-1.5 text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full px-2 py-0.5 font-semibold align-middle whitespace-nowrap">NOT RECRUITABLE</span></td>
             <td class="px-4 py-3 text-[#b4b4b4] text-xs">Astralym</td>
             <td class="px-4 py-3 text-[#898989] text-xs">World Tree</td>
           </tr>
@@ -234,78 +191,95 @@ const faqItems = [
     </div>
 
     <div class="bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-4 mt-5">
-      <p class="text-sm text-[#fafafa] font-semibold mb-1">One name to watch: Zenara</p>
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">Zenara does not join you</p>
       <p class="text-xs text-[#898989] leading-relaxed">
-        Zenara, the final boss at the World Tree with Astralym, did not appear in the reveal trailer — so her recruitment is the one name in this table that is not yet confirmed. Pocketpair said "all tower bosses," but until the patch notes confirm it, treat Zenara as likely, not certain.
-      </p>
-    </div>
-
-    <div class="bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-4 mt-3">
-      <p class="text-sm text-[#fafafa] font-semibold mb-1">Zoe is already recruitable — today</p>
-      <p class="text-xs text-[#898989] leading-relaxed">
-        Zoe is the one exception to the December 15 wait. After beating her at the Rayne Syndicate Tower, she moves to the Desolate Church, where a short questline recruits her as the rideable Zoe & Grizzbolt duo — or you can catch solo Zoe there with a Pal Sphere. Every other boss has to wait for 1.1.
+        Pocketpair says you can recruit every tower boss, and the patch notes confirm a mission that gives you Astralym after the World Tree Boss falls. Zenara herself is the exception players found on launch day: guides that finished her mission report she never joins as a companion. The reward from her chain is the Astralym Egg.
       </p>
     </div>
   </section>
 
-  <!-- ===== WHAT WE DON'T KNOW ===== -->
-  <section id="unknown" class="mb-12 scroll-mt-24">
+  <!-- ===== ENDGAME ===== -->
+  <section id="endgame" class="mb-12 scroll-mt-24">
     <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
-      What We Still Don't Know
+      Astralym, Extreme difficulty, and the Forbidden Laboratory
     </h2>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
-      Pocketpair has confirmed the feature, not the mechanics. Be skeptical of any guide that already tells you exact quest steps, costs, or requirements — none of that has been published. As of December 8, these are open questions:
+      Spoilers for the late game from here. Defeating the World Tree Boss now triggers a new mission automatically. A fallen foe appears at the beach behind the starting area, and helping them retrace their steps ends with an Astralym Egg. Hatch it and Astralym is yours as a regular Pal. Pocketpair has published no stats, breeding value, or partner skill details for the hatched version yet, so we will add those once game file data or in-game testing confirms them.
     </p>
-    <ul class="list-disc list-inside space-y-2 text-sm text-[#b4b4b4] max-w-3xl">
-      <li><strong class="text-[#fafafa]">How recruitment works:</strong> quest chain, item cost, or a catch mechanic? Nothing published yet.</li>
-      <li><strong class="text-[#fafafa]">Do you need to beat a boss first?</strong> Almost certainly yes for most bosses, but Pocketpair has not said so.</li>
-      <li><strong class="text-[#fafafa]">How many allies at once?</strong> Party limits, base-work assignments, and whether bosses level up are all unrevealed.</li>
-      <li><strong class="text-[#fafafa]">What else is in 1.1?</strong> Pocketpair says there is "more to discover" — balance changes, fixes, and smaller features are expected in the full patch notes.</li>
-      <li><strong class="text-[#fafafa]">Zenara:</strong> final-boss recruitment is unconfirmed (see above).</li>
-    </ul>
-    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mt-5 max-w-3xl">
-      This page will be updated the moment Pocketpair publishes the patch notes or a pre-launch reveal answers these questions — check back before December 15.
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      Extreme difficulty sits above Hard for two fights, with a strict unlock order. Defeat the World Tree Boss on Hard to unlock <a href="/pals/panthalus/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">Panthalus</a> Extreme. Defeat Panthalus Extreme to unlock World Tree Boss Extreme. If Panthalus is still on your catch list, our <a href="/legendary-respawn-time/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">legendary respawn guide</a> covers how its summon and the other legendary timers work, and the <a href="/best-legendary-pals/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">legendary tier list</a> shows which Pals are worth bringing to a fight this hard.
+    </p>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      The Forbidden Laboratory is a new expedition destination. It unlocks after you defeat Astralym on Normal difficulty, and Pocketpair names two rewards there: Training Manual (XL) and Training Crystal. The Play Log also moves into the Options menu, viewable any time after your first World Tree Boss clear, with new entries such as your most frequently captured Pal.
     </p>
   </section>
 
-  <!-- ===== WHAT IS NOT IN 1.1 ===== -->
-  <section id="not-included" class="mb-12 scroll-mt-24">
+  <!-- ===== BREEDING AND SKINS ===== -->
+  <section id="breeding" class="mb-12 scroll-mt-24">
     <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
-      What Is NOT in Side by Side
+      Radiant Mutated Eggs and 22 Pal skins
     </h2>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
-      Just as useful as what is in it: Pocketpair publishing lead John "Bucky" Buckley confirmed this is a smaller, focused update. Don't expect:
+      Breeding in the Ancient Hatchery now has a rare extra outcome: the Radiant Mutated Egg. More powerful individuals of various species may hatch from these eggs. Pocketpair published no rate and no list of eligible species, so the honest summary is that endgame breeding got a jackpot outcome with unknown odds. Our <a href="/breeding-cheat-sheet/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">breeding cheat sheet</a> still holds the confirmed legendary combinations while the Radiant numbers get tested.
     </p>
-    <ul class="list-disc list-inside space-y-2 text-sm text-[#b4b4b4] max-w-3xl">
-      <li><strong class="text-[#fafafa]">No level-cap raise</strong> past 80.</li>
-      <li><strong class="text-[#fafafa]">No new continent.</strong></li>
-      <li><strong class="text-[#fafafa]">No underwater exploration.</strong></li>
-    </ul>
-    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mt-5 max-w-3xl">
-      If you are waiting for the next big content drop, that is a later update — 1.1 is about the boss-recruitment system and the smaller features around it.
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      The 22 new skins are applied at the Pal Dressing Facility, unlocked at Technology Level 2, with a side mission at the Small Settlement to introduce it. Legendary players get one directly: Noble Frostallion. The rest of the list runs from Power Fusion Dualith and Punk Rock Tarantriss to Wage Slave Depresso and Kindergarten Cattiva. Skins change appearance only, so your <a href="/pals/frostallion/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors">Frostallion</a> keeps its stats under the new coat.
     </p>
   </section>
 
-  <!-- ===== BEFORE LAUNCH ===== -->
-  <section id="prep" class="mb-12 scroll-mt-24">
+  <!-- ===== BASE AND QOL ===== -->
+  <section id="base" class="mb-12 scroll-mt-24">
     <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
-      What to Do Before December 15
+      Base upgrades that change daily play
     </h2>
     <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
-      Recruitment mechanics are unrevealed, so don't grind for a specific item or currency yet — but the obvious preparation is clearing the towers, since beating a boss is the most likely recruitment requirement:
+      Production Queue is the change you will feel first. Crafting facilities can now queue a set quantity of items even when you lack the materials, so a production line waits for ingredients instead of waiting for you to restart it. Batch Change Base Pals lets you register groups of base Pals and swap whole crews from the Palbox, which pairs well with switching between a gathering crew and a boss-prep crew. Storage chests gained individual item filters, and chest names now display from the same distance as crafting station information.
     </p>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      Training lost most of its menu friction. At your base you can use inventory items directly on Pals stored in the Palbox, pick Palbox Pals at the Pal Surgery Table and Statue of Power, and move eggs from base chests straight into incubators. Two new facilities join the build menu: the Pal Expedition Station (Transmission Type), a smaller version of the existing station, and the Coralum Quarry, an Ancient Technology facility that produces Coralum Ore at your base. Friendly NPCs such as merchants can also visit bases in places that previously had no visitor events.
+    </p>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      Building got diagonal fences, Weapon Mounts in flat and wall versions, new furniture, and continuous repair by holding the button. The Monitoring Stand now shows each Pal's Work Suitabilities and levels during assignment, and the Ancient Relic Recycler starts powered on, accepts relics straight from base chests, and holds more processed items.
+    </p>
+  </section>
+
+  <!-- ===== EXPLORATION AND BALANCE ===== -->
+  <section id="exploration" class="mb-12 scroll-mt-24">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Exploration, Arena, and balance changes
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      The Wing Pack only drains energy while boosting or redeploying mid-air, and it keeps gliding after the energy runs out. Regular swimming no longer consumes stamina, staying still in water restores it, and empty stamina in water no longer costs HP. Watchtowers were reworked to climb more easily. Treasure Maps now drop from treasure chests and salvage spots across various regions, with treasure hunting rewards adjusted.
+    </p>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      Arena Challenge Mode lets you fight same-rank opponents back to back without leaving, victory sequences can be skipped, and win points were adjusted. Equipment repair costs dropped significantly. Human NPCs can be stored in the Global Palbox. Nine new achievements tie to certain side missions, and AMD FSR with FSR Frame Generation is now supported.
+    </p>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mb-5 max-w-3xl">
+      Balance changes are short. Celesdir Noct's Partner Skill now works only while the summoned Pal is in combat, with reduced HP loss, while Celesdir's HP recovery effect is always active. Beating Axel on Hard now awards the Ancient Helm Schematic 4. The Ancient Material Synthesizer correction caps Wood and Hardwood workers at one Pal, down from three. The rest of the patch is bug fixes, including a freeze when returning an incapacitated Pal to the Palbox and Panthalus attacking incapacitated Pals while assigned to a base.
+    </p>
+  </section>
+
+  <!-- ===== UNCONFIRMED ===== -->
+  <section id="unconfirmed" class="mb-12 scroll-mt-24">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      What the patch notes do not tell us yet
+    </h2>
     <ul class="list-disc list-inside space-y-2 text-sm text-[#b4b4b4] max-w-3xl">
-      <li><strong class="text-[#fafafa]">Clear all 8 towers</strong> if you haven't — Zoe, Lily, Axel, Marcus, Victor, Saya, Bjorn, and Auri. You will want them all beaten before launch day either way.</li>
-      <li><strong class="text-[#fafafa]">Finish the Sunreach and World Tree quest lines</strong> — Auri's tower and the Panthalus quest gate the late-game bosses.</li>
-      <li><strong class="text-[#fafafa]">Recruit Zoe now</strong> — she is already available, so you can learn the ally system early while waiting for the other eight.</li>
-      <li><strong class="text-[#fafafa]">Don't spend your Steam sale window</strong> — the Steam store lists the 30% discount ending December 17, two days after launch.</li>
+      <li>Recruit stats, party limits, and work suitabilities for each tower boss, apart from Zoe gaining Kindling.</li>
+      <li>The Radiant Mutated Egg rate and which species can hatch from it.</li>
+      <li>Extreme difficulty rewards for Panthalus and the World Tree Boss.</li>
+      <li>Astralym's stats, breeding value, and partner skill as a hatched Pal.</li>
+      <li>Which tower boss Pals hatch from Pal Eggs, and at what rate.</li>
     </ul>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mt-5 max-w-3xl">
+      We will update this page as game file data and in-game testing confirm those numbers. Until then, the safe first session is checking your mission list for the new recruitment chains and, if the World Tree Boss is already down, starting the Astralym mission at the beach behind the starting area.
+    </p>
   </section>
 
   <!-- ===== FAQ ===== -->
   <section id="faq" class="mb-12 scroll-mt-24">
     <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
-      FAQ — Palworld 1.1 Side by Side
+      FAQ, Palworld 1.1 Side by Side
     </h2>
     <div class="space-y-3">
       {faqItems.map((item) => (
@@ -323,34 +297,32 @@ const faqItems = [
       Sources
     </h2>
     <ul class="space-y-2 text-sm text-[#b4b4b4] max-w-3xl">
-      <li><a href="https://www.pocketpair.jp/en/game-news/palworld-side-by-side-arrives-december-15/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Pocketpair — Palworld: Side by Side Arrives December 15!</a> (official announcement, Dec 3, 2026)</li>
-      <li><a href="https://www.gematsu.com/2026/12/palworld-version-1-1-update-side-by-side-launches-december-15" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Gematsu — Palworld version 1.1 update 'Side by Side' launches December 15</a></li>
-      <li><a href="https://www.siliconera.com/palworld-side-by-side-update-adds-human-tower-boss-recruitment/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Siliconera — Palworld Side by Side Update Adds Human Tower Boss Recruitment</a> (full boss list)</li>
-      <li><a href="https://gamerant.com/palworld-side-by-side-update-release-date-sale/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Game Rant — Palworld Side By Side Update Gets Release Date and Huge Discount</a> (sale ends Dec 17; Zoe already recruitable)</li>
-      <li><a href="https://www.bisecthosting.com/blog/palworld-1-1-side-by-side-update-release-date-patch-notes-new-content-predictions-recruitable-tower-bosses" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">BisectHosting — Palworld 1.1 (Side by Side Update)</a> (Zenara trailer absence noted)</li>
+      <li><a href="https://store.steampowered.com/news/app/1623730/view/674013973523203753" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Pocketpair on Steam, Palworld: Side by Side Is Out Now</a> (official announcement and full patch notes, Dec 15, 2026)</li>
+      <li><a href="https://en.gamespark.jp/article/2026/12/15/3390.html" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Game*Spark, Palworld 1.1 Out</a> (independent report, Dec 15, 2026)</li>
+      <li><a href="https://consolepcgaming.com/palworlds-side-by-side-update-is-live-with-tower-boss-allies/" class="text-[#3ecf8e] hover:text-[#00c573] transition-colors" target="_blank" rel="noopener">Console PC Gaming, Palworld's Side by Side Update Is Live</a> (patch notes cross-check, Dec 15, 2026)</li>
     </ul>
     <p class="text-xs text-[#898989] leading-relaxed mt-4 max-w-3xl">
-      Published December 8, 2026. This is a fan-made guide, not affiliated with Pocketpair. Details will change as Pocketpair reveals more — this page will be updated when the full patch notes land on December 15.
+      First published December 8, 2026, updated December 15, 2026 with the official patch notes. This is a fan-made guide, not affiliated with Pocketpair.
     </p>
   </section>
 
   <!-- ===== FOOTER CTAs ===== -->
   <section class="mt-10 border-t border-[#2e2e2e] pt-8">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-      <a href="/pals/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+      <a href="/pals/panthalus/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
         <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
-          Browse All Legendary Pal Guides →
+          Panthalus Guide: Summon, Stats, and Extreme Prep
         </p>
         <p class="text-xs text-[#898989] leading-relaxed">
-          Individual location guides, full stats, drops, breeding combinations, and optimal builds for every legendary Pal.
+          How to summon Panthalus, its full stat line, and what to bring before you try the new Extreme fight.
         </p>
       </a>
-      <a href="/1.0-update/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+      <a href="/best-legendary-pals/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
         <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
-          Palworld 1.0: Every Legendary Pal Change →
+          Best Legendary Pals Tier List
         </p>
         <p class="text-xs text-[#898989] leading-relaxed">
-          Jetragon moved to Sunreach, Frostallion Noct now spawns wild, buffed passives, and the full 1.0 changelog for legendaries.
+          All seven legendary Pals ranked, with the builds that hold up in endgame boss fights.
         </p>
       </a>
     </div>
