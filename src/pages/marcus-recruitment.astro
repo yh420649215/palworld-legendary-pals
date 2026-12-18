@@ -1,0 +1,332 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareButtons from '../modules/seo/ShareButtons.astro';
+
+const faqItems = [
+  {
+    question: 'How do you recruit Marcus in Palworld 1.1?',
+    answer: 'Beat Marcus and Faleris at the PIDF Tower and finish the main mission Ruler of the Sands. The side mission Incarcerated Ruler starts on its own. Talk to the desert villager outside the tower (553, 334), visit Marcus in Cell 107 by the Sandstone Plateau Watchtower (340, 407), investigate Duneshelter with him (342, 349), return to the cell, defeat the five corrupt PIDF officers in Duneshelter (350, 358), then report back at the prison and choose "Take him in". Marcus and Marcus & Faleris both join at level 45.',
+  },
+  {
+    question: 'Why is the Incarcerated Ruler mission not showing up?',
+    answer: 'The mission only appears after you finish Ruler of the Sands, the main mission tied to beating Marcus\'s tower, including reporting back in Duneshelter. Winning the tower fight alone is not enough. Hand in the main mission first, then look for the desert villager outside the PIDF Tower at (553, 334).',
+  },
+  {
+    question: 'Should I pick "Take him in" or "Decline" at the end?',
+    answer: 'Pick "Take him in". It is the choice that recruits Marcus. Walkthroughs warn that Decline is the highlighted option in the dialogue, so read the prompt before you click through it.',
+  },
+  {
+    question: 'What level does Marcus join at?',
+    answer: 'Both companions join at level 45: Marcus on his own and Marcus & Faleris as a pair. The World Tree version from Survival of the Fittest joins at level 80 with partner skill Rank 2.',
+  },
+  {
+    question: 'What does Above the Law do?',
+    answer: 'Above the Law is solo Marcus\'s passive. Merchant prices improve by 25%, and while he fights alongside you, actions that would normally count as crimes are legal, so they never trigger a wanted level. The merchant bonus does not stack with a second Marcus.',
+  },
+  {
+    question: 'Marcus or Marcus & Faleris: which one should I use?',
+    answer: 'Carry solo Marcus when you buy and sell, since the 25% merchant bonus sits on him. Carry the duo when you hunt bounty targets, since Lord of the Sands doubles Successful Bounty Token drops in your party. At a base the duo is the worker: Kindling 6 and Transporting 3.',
+  },
+  {
+    question: 'How do you get the level 80 Marcus?',
+    answer: 'Recruit Marcus first, reach the World Tree, then find him there at (-1953, 1318) and hand over 25 Fire Radiant Gems for Survival of the Fittest. You get the pair again at level 80. Fire Radiant Gems drop from level 80 Fire Pals at the World Tree, 10 to 20 at a 100% rate.',
+  },
+  {
+    question: 'Can you recruit Marcus more than once?',
+    answer: 'Yes. Marcus\'s Request is repeatable: hand him 50 Corrosive Solvent and he joins again. After you finish the World Tree mission, repeat copies come at level 80.',
+  },
+];
+---
+
+<BaseLayout
+  title="How to Recruit Marcus in Palworld 1.1"
+  description="Recruit Marcus and Faleris in Palworld 1.1: Incarcerated Ruler steps, Cell 107, the five corrupt officers, Above the Law, and the Lv 80 World Tree version."
+  datePublished="2026-12-17"
+  dateModified="2026-12-17"
+>
+  <!-- HEADER / HERO -->
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        How to Recruit <span class="text-[#3ecf8e]">Marcus</span> in Palworld 1.1
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Palworld 1.1</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">Recruitment</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Marcus is sitting in Cell 107, and breaking him out makes every merchant in Palpagos cheaper. His passive improves merchant prices by 25% and makes crimes legal while he fights beside you. The recruitment chain asks for no items and no rematch, only a prison visit, a walk through Duneshelter, and one fight against five corrupt PIDF officers.
+    </p>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR</p>
+      <ul class="space-y-1.5 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+        <li><strong class="text-[#fafafa]">Mission:</strong> Incarcerated Ruler, granted automatically after you beat Marcus's tower and finish Ruler of the Sands.</li>
+        <li><strong class="text-[#fafafa]">The chain:</strong> villager outside the PIDF Tower, Marcus in Cell 107, investigate Duneshelter, back to the cell, then defeat five corrupt PIDF officers with him.</li>
+        <li><strong class="text-[#fafafa]">Final choice:</strong> pick "Take him in" at the prison. Decline is the highlighted option, so do not click through.</li>
+        <li><strong class="text-[#fafafa]">Two recruits:</strong> solo Marcus carries Above the Law (merchant prices 25% better, crimes legal beside him); the Marcus &amp; Faleris duo carries Lord of the Sands (double Successful Bounty Tokens in party, same crime cover).</li>
+        <li><strong class="text-[#fafafa]">Level 80 version:</strong> 25 Fire Radiant Gems at the World Tree (-1953, 1318), partner skill Rank 2.</li>
+        <li><strong class="text-[#fafafa]">Repeat copies:</strong> Marcus's Request trades 50 Corrosive Solvent for another pair, as often as you like.</li>
+      </ul>
+    </div>
+    <div class="w-full bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden mt-6">
+      <img
+        src="/images/marcus-recruitment.webp"
+        alt="The recruitable tower bosses together in Palworld 1.1 Side by Side, Marcus at the back"
+        class="w-full h-auto"
+        loading="eager"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">Every tower boss can join you in 1.1. Marcus is the blond one at the back, third from the right. Image: Pocketpair.</p>
+  </section>
+
+  <!-- ===== SECTION 1: REQUIREMENTS ===== -->
+  <section class="mb-12">
+    <h2 id="requirements" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      1. What you need before the mission appears
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Recruitment in 1.1 follows one pattern for every tower boss. Beat the boss in their tower, finish the main mission tied to that tower, and the recruitment side mission lands in your mission list on its own. For Marcus that main mission is Ruler of the Sands, and finishing it means reporting back in Duneshelter after the tower fight. The desert villager outside the PIDF Tower has nothing for you until that hand-in is done.
+      </p>
+      <p>
+        Marcus sits fourth in the tower order, after Axel and before Victor, and his pair joins at level 45. The chain is one of the cheapest in the update: no item handovers, no tower rematch, and the only fight is five PIDF officers with Marcus and Faleris fighting on your side. Hard mode is optional for recruitment. The tower battle keeps its ten-minute limit either way.
+      </p>
+      <p>
+        One boss stays out of the system. Zenara has no recruitment chain; beating her starts a mission that pays out an Astralym Egg instead. The eight who do join are Zoe, Lily, Axel, Marcus, Victor, Saya, Bjorn, and Auri, each with their partner Pal. The full 1.1 picture is in our <a href="/1.1-update/" class="text-[#3ecf8e] hover:underline">Side by Side update guide</a>, and the boss after Marcus is covered in our <a href="/victor-recruitment/" class="text-[#3ecf8e] hover:underline">Victor recruitment guide</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: STEPS ===== -->
+  <section class="mb-12">
+    <h2 id="steps" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      2. Incarcerated Ruler, step by step
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Step</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">What happens</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1. Desert villager</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">PIDF Tower (553, 334)</td><td class="px-4 py-2.5 text-[#898989]">Talk to the villager next to the tower. He asks you to win Marcus over.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">2. Cell 107</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Sandstone Plateau Watchtower (340, 407)</td><td class="px-4 py-2.5 text-[#898989]">Marcus is locked in the prison north of Duneshelter. Talk to him and agree to investigate the town.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">3. Investigate</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Duneshelter (342, 349)</td><td class="px-4 py-2.5 text-[#898989]">Meet Marcus in town and follow the markers, then return to his cell and talk again.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">4. The sting</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Duneshelter (350, 358)</td><td class="px-4 py-2.5 text-[#898989]">Defeat or capture the five marked corrupt PIDF officers, with Marcus and Faleris beside you.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">5. Take him in</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Sandstone Plateau Watchtower (341, 406)</td><td class="px-4 py-2.5 text-[#898989]">Report back at the prison and choose "Take him in". Both companions join at level 45.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The prison guards are friendly. Walk past them to Cell 107 and leave them alone; they only turn hostile if you attack them first, and picking a fight inside the prison is the one way to make this chain harder than it is. The investigation leg is marker work in Duneshelter, and the officers at the end are a normal field fight with Marcus and Faleris helping, a step down from the tower battle you already won.
+      </p>
+      <p>
+        Watch the last dialogue. After the officers fall, Marcus promises no more complaining about the food and the game asks whether to take him in. Walkthroughs warn that Decline is the highlighted choice. Pick "Take him in" and both companions are yours on the spot.
+      </p>
+    </div>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">The mistake that wastes the trip</p>
+      <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+        Players beat the tower, fly to the prison, and find Marcus behind bars with no mission attached. The missing piece is Ruler of the Sands: the main mission has to be finished and reported in Duneshelter before Incarcerated Ruler exists. If the chain is missing, check your main missions before you check the map.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: WHAT YOU GET ===== -->
+  <section class="mb-12">
+    <h2 id="companions" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      3. What joins you: two companions, two passives
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Finishing the chain unlocks two separate companions. Both behave like Pals: each takes a party slot when summoned, lives in the Palbox, and can be assigned to a base. The human and the duo carry different passives, and both passives pay out in currency rather than damage.
+    </p>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Companion</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Joins at</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Passive</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Work suitability</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Marcus</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 45</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">Above the Law.</span> Merchant prices 25% better. While he fights beside you, criminal acts are legal. Does not stack.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Handiwork 3, Medicine Production 3, Transporting 1</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/faleris.webp" alt="Faleris" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Marcus &amp; Faleris</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 45</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">Lord of the Sands.</span> In your party: Successful Bounty Token drops doubled. While you fight together, criminal acts are legal.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Kindling 6, Transporting 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Keep the two passives straight, because they reward different trips. The merchant bonus sits on solo Marcus, so he is the one to bring on a buying run. The bounty bonus sits on the duo and only needs the duo in your party, so it rides along on bounty hunts. Both forms share the crime cover while fighting beside you, which matters in sanctuaries and around PIDF patrols: catches and fights that would normally raise a wanted level stay legal.
+      </p>
+      <p>
+        As workers the pair split cleanly. Solo Marcus is a spare pair of hands, Handiwork 3 and Medicine Production 3. The duo is a furnace engine: Kindling 6 is top-tier smelting speed, with Transporting 3 to haul the output. Riding the duo needs a Faleris Saddle, the same saddle a wild Faleris uses.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: WHY MARCUS MATTERS ===== -->
+  <section class="mb-12">
+    <h2 id="value" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      4. Why Marcus matters for your economy
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        A 25% merchant improvement is the largest price lever in the game. Every Pal you buy, every stack of materials you sell, and every expensive schematic on a merchant shelf gets repriced the moment Marcus is with you. Players who sell farmed goods in bulk feel it on every trip, and the bonus costs nothing beyond the party slot he occupies while you shop.
+      </p>
+      <p>
+        The duo turns bounty hunting into a stat farm. Successful Bounty Tokens drop from the 34 named human bounty targets, and a Vigilante Bounty Officer trades them for the items that raise a Pal permanently: Life, Power, and Stout Fruit at 25 tokens each, Ripe Starfruit at 50, implants at 15, and plain gold at 2,000 coins per token. Doubling every token drop halves the hunts between you and the next fruit, and the targets respawn, so the loop repeats. For an endgame legendary build, those fruit are Potential points no breeding roll can give you.
+      </p>
+      <p>
+        The crime cover is the quiet third benefit. Sanctuary catches, guard fights, and other acts that normally trigger a wanted response stay legal while Marcus or the duo fights beside you. Combined with the merchant bonus, Marcus is the companion who makes the whole map's economy and law enforcement cheaper to deal with.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: LEVEL 80 AND REPEATS ===== -->
+  <section class="mb-12">
+    <h2 id="level-80" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      5. The level 80 version and repeat copies
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Mission</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Hand in</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">You get</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Survival of the Fittest</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">25 Fire Radiant Gems</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">World Tree (-1953, 1318)</td><td class="px-4 py-2.5 text-[#898989]">Marcus and Marcus &amp; Faleris at level 80, partner skill Rank 2.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Marcus's Request (repeatable)</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">50 Corrosive Solvent</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Duneshelter (342, 349)</td><td class="px-4 py-2.5 text-[#898989]">Another pair. Level 45 before the World Tree mission, level 80 after it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The stronger pair waits at the World Tree. You need Marcus recruited and the World Tree reached, then 25 Fire Radiant Gems handed to Marcus at his World Tree spot. The gems drop from World Tree Pals in the Pal's own element: level 80 Fire Pals such as Blazamut, Pyrin, and Faleris drop 10 to 20 every time, so two or three kills cover the cost. The same gems feed Pal awakening, where a Fire Awakening Crystal takes 50, so budget 25 for Marcus before you spend the rest.
+      </p>
+      <p>
+        Order matters for repeat copies. Marcus's Request hands over another pair for 50 Corrosive Solvent, as often as you want, and after the World Tree mission those copies arrive at level 80. Finish Survival of the Fittest first, then farm solvent. A second duo at a second base is the practical use, since Kindling 6 at two furnace lines beats a spare Marcus in the Palbox, and the merchant bonus does not stack. Beating the tower on Normal also drops Marcus's outfit, wearable at the Antique Dresser without losing your armor stats.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: UNCONFIRMED ===== -->
+  <section class="mb-12">
+    <h2 id="unconfirmed" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      6. What is not confirmed
+    </h2>
+    <ul class="space-y-2 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+      <li><strong class="text-[#fafafa]">Exact merchant math:</strong> game data and walkthroughs agree on a 25% improvement. Whether that means 25% off buy prices and 25% more on sell prices in every shop, including black marketeers, is not documented shop by shop.</li>
+      <li><strong class="text-[#fafafa]">Declining at the end:</strong> walkthroughs warn that Decline is highlighted, but none checked whether declining locks the chain or lets you talk again. Choose "Take him in" and the question never comes up.</li>
+      <li><strong class="text-[#fafafa]">Full companion stats:</strong> join level, passives, and work levels are confirmed across game-file data and walkthroughs. Exact HP, Attack, and Defense for both companions are not settled in the sources checked.</li>
+      <li><strong class="text-[#fafafa]">Bounty exchange prices:</strong> current listings put stat fruit at 25 tokens and Ripe Starfruit at 50, while older tables list fruit at 70. Check the Bounty Officer's menu in your game before planning a farm around a price.</li>
+      <li><strong class="text-[#fafafa]">Multiplayer behavior:</strong> whether every player on a server gets their own mission chain and pair is not documented yet. Co-op reports suggest each player tracks their own objectives.</li>
+    </ul>
+  </section>
+
+  <!-- ===== SECTION 7: ACTION CLOSING ===== -->
+  <section class="mb-12">
+    <h2 id="first" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      7. What to do first
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        If you have beaten Marcus's tower already, check Ruler of the Sands in your main missions and report back in Duneshelter. That single step is what makes Incarcerated Ruler appear. Then the whole chain is one desert loop: tower villager, Cell 107, Duneshelter, cell, officers, cell.
+      </p>
+      <p>
+        If the mission is already active, finish it in one sitting and read the final choice before you click. Put solo Marcus in your party for the next merchant run, send the duo to your furnace base for Kindling 6, and take the duo on your next bounty circuit. Save 25 Fire Radiant Gems from your first World Tree runs for his level 80 pair.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 8: FAQ ===== -->
+  <section class="mb-12">
+    <h2 id="faq" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      8. FAQ
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Sources
+    </h2>
+    <ul class="space-y-2 text-sm text-[#898989] leading-relaxed list-disc pl-5">
+      <li><a href="https://www.palmods.gg/guides/allies/marcus" class="text-[#3ecf8e] hover:underline">PalMods, How to recruit Marcus &amp; Faleris</a> (updated 2026-12-15): mission steps, join level 45, both passives, 25 Fire Radiant Gems, 50 Corrosive Solvent, outfit drop, ten-minute tower limit.</li>
+      <li><a href="https://palpedia.com/guides/tower-boss-companions" class="text-[#3ecf8e] hover:underline">Palpedia, Tower Boss Companions</a>: game-file data for mission names, repeatable requests, and passive text.</li>
+      <li><a href="https://cardnexus.app/palworld/game/recruit-tower-bosses/marcus" class="text-[#3ecf8e] hover:underline">CardNexus, Marcus recruitment</a> and <a href="https://dailyrespawn.com/article/how-to-recruit-every-tower-boss-in-palworld-1-1-all-8-missions-locations-and-ite" class="text-[#3ecf8e] hover:underline">Daily Respawn, all 8 tower boss missions</a>: step coordinates (553, 334), (340, 407), (342, 349), (350, 358), Cell 107, friendly prison guards.</li>
+      <li><a href="https://palworldsidebyside.wiki/guides/palworld-side-by-side-tower-boss-companions-passives" class="text-[#3ecf8e] hover:underline">Palworld Side by Side Wiki, companion passives</a>: work suitability levels for both forms, World Tree upgrade name and cost.</li>
+      <li><a href="https://truecoopgames.com/blogs/palworld-recruit-tower-bosses-co-op" class="text-[#3ecf8e] hover:underline">TrueCoopGames, recruit tower bosses co-op</a> and <a href="https://cixgaming.com/articles/palworld-recruit-tower-bosses/" class="text-[#3ecf8e] hover:underline">CIX Gaming, recruit tower bosses</a>: the "Take him in" choice and its highlighted Decline option, World Tree spot (-1953, 1318).</li>
+      <li><a href="https://paldb.gg/where-to-get/fire-radiant-gem/" class="text-[#3ecf8e] hover:underline">paldb.gg, Fire Radiant Gem</a> and <a href="https://palworldcalc.com/bounty-tokens/" class="text-[#3ecf8e] hover:underline">PalworldCalc, bounty tokens</a>: gem drop rates by World Tree Pal level, bounty target count, Bounty Officer exchange prices. Faleris image from paldb.gg game-file renders.</li>
+    </ul>
+    <p class="text-xs text-[#898989] leading-relaxed mt-4">
+      First published 2026-12-17. Fan guide, not affiliated with Pocketpair. Numbers checked against the sources above on 2026-12-17.
+    </p>
+  </section>
+
+  <!-- RELATED LINKS -->
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/1.1-update/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Palworld 1.1 Side by Side Update →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          All eight recruitment missions, Radiant Gem costs, Extreme difficulty, and what Zenara gives instead.
+        </p>
+      </a>
+      <a href="/victor-recruitment/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Recruit Victor →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The next boss in the tower order, and the mutation bonus that makes breeding better.
+        </p>
+      </a>
+      <a href="/breeding-cheat-sheet/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Legendary Pal Breeding Cheat Sheet →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Breed power, exclusive passives, and breeding rules for all 7 legendaries in one table.
+        </p>
+      </a>
+      <a href="/best-legendary-pals/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Best Legendary Pals Tier List →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The legendaries worth spending Marcus's bounty fruit on, ranked by overall value.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- SHARE SECTION -->
+  <div class="mt-10 bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-8 text-center">
+    <h2 class="text-lg font-normal mb-2">Recruiting Marcus this week?</h2>
+    <p class="text-sm text-[#898989] mb-5">Share this with your guild before someone clicks Decline.</p>
+    <div class="flex justify-center">
+      <ShareButtons title="How to Recruit Marcus in Palworld 1.1" />
+    </div>
+    <p class="text-[10px] text-[#4d4d4d] mt-4">Bookmark this page. Cell 107 is north of Duneshelter.</p>
+  </div>
+</BaseLayout>
