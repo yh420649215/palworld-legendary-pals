@@ -1,0 +1,342 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareButtons from '../modules/seo/ShareButtons.astro';
+
+const faqItems = [
+  {
+    question: 'How do you recruit Zoe in Palworld 1.1?',
+    answer: 'Beat Zoe and Grizzbolt at the Rayne Syndicate Tower and finish the main mission The Girl and the Tower. Then find Zoe at the Desolate Church (65, -412) and work through her three side missions: show her a summoned Grizzbolt in Don\'t Get Cocky, defeat or capture five Free Pal Alliance members in I Still Don\'t Trust You, and return her Tattered Memento from the Fort Ruins (185, -381) in A Warm Memory. Zoe and Zoe & Grizzbolt both join at level 15.',
+  },
+  {
+    question: 'Why is the Don\'t Get Cocky mission not showing up?',
+    answer: 'The chain opens after you beat the tower and finish The Girl and the Tower, including the report-back conversation. Winning the fight alone is not enough. If the mission is missing, check your main missions first, then track Don\'t Get Cocky and look for Zoe inside the Desolate Church at (65, -412).',
+  },
+  {
+    question: 'Why does Zoe not react when I show her a Grizzbolt?',
+    answer: 'Grizzbolt has to be summoned beside you when you talk to her. A Grizzbolt sitting in your party or Palbox does not count. If the dialogue does not advance, resummon the Pal and talk to her again.',
+  },
+  {
+    question: 'Where do I catch a Grizzbolt to show Zoe?',
+    answer: 'The No. 1 Wildlife Sanctuary in the southwest is the early source. A level 30 Alpha Grizzbolt stands there, so bring strong spheres and a mount that can reach the island. You keep the Grizzbolt after showing it; Zoe only wants to see one.',
+  },
+  {
+    question: 'What changed for Zoe in 1.1?',
+    answer: 'Zoe was already recruitable before 1.1, and her mission chain is unchanged. The update gives her Kindling 3 work suitability, improves her aim in combat, and adds a level 80 World Tree version. Beating her tower on Normal now also drops her outfit.',
+  },
+  {
+    question: 'What does Gimme That! do?',
+    answer: 'Gimme That! is solo Zoe\'s passive. While she is in your party, defeated enemies drop 30% more items and have a 10% chance to drop Gold Coins. The duo\'s Get \'Em! boosts the pair\'s Attack and Defense by 50% while attacking with the Partner Skill, and the Gold Coin chance does not stack between the two forms.',
+  },
+  {
+    question: 'How do you get the level 80 Zoe?',
+    answer: 'Recruit Zoe first, reach the World Tree, then find her below the main path near the Verdant Rootpath at (-1485, 1373) and hand over 25 Electric Radiant Gems for the mission With You, Maybe. Both companions come back at level 80 with partner skill Rank 2.',
+  },
+  {
+    question: 'Can you recruit Zoe more than once?',
+    answer: 'Yes. The repeat request For Zoe\'s Sphere at the Desolate Church asks you to capture or defeat 30 Free Pal Alliance members, and finishing it gives you another copy. Guides differ on whether her Halloween outfit mission has to come first.',
+  },
+];
+---
+
+<BaseLayout
+  title="How to Recruit Zoe in Palworld 1.1"
+  description="Recruit Zoe and Grizzbolt in Palworld 1.1: Don't Get Cocky steps, her new Kindling 3, Gimme That! loot passive, and the Lv 80 World Tree version."
+  datePublished="2026-12-17"
+  dateModified="2026-12-17"
+>
+  <!-- HEADER / HERO -->
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        How to Recruit <span class="text-[#3ecf8e]">Zoe</span> in Palworld 1.1
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Palworld 1.1</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">Recruitment</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Zoe was recruitable before any other tower boss, and 1.1 quietly made her better: she gained Kindling 3, her aim improved, and a level 80 version now waits at the World Tree. Her chain is also the shortest of the eight. Show her a Grizzbolt, beat five Free Pal Alliance members, fetch her old blanket, and the first boss you ever fought joins at level 15 with a passive that makes every enemy drop 30% more loot.
+    </p>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR</p>
+      <ul class="space-y-1.5 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+        <li><strong class="text-[#fafafa]">Missions:</strong> Don't Get Cocky, I Still Don't Trust You, and A Warm Memory, starting at the Desolate Church (65, -412) after The Girl and the Tower.</li>
+        <li><strong class="text-[#fafafa]">The ask:</strong> summon a Grizzbolt beside her, defeat or capture five Free Pal Alliance members, and return her Tattered Memento from the Fort Ruins (185, -381).</li>
+        <li><strong class="text-[#fafafa]">Two recruits:</strong> solo Zoe carries Gimme That! (+30% item drops, 10% Gold Coin chance in party); the Zoe &amp; Grizzbolt duo carries Get 'Em! (+50% Attack and Defense during the Partner Skill).</li>
+        <li><strong class="text-[#fafafa]">New in 1.1:</strong> Kindling 3 work suitability and improved aim. Her mission chain itself is unchanged from 1.0.</li>
+        <li><strong class="text-[#fafafa]">Level 80 version:</strong> 25 Electric Radiant Gems at the World Tree (-1485, 1373), partner skill Rank 2.</li>
+        <li><strong class="text-[#fafafa]">Repeat copies:</strong> For Zoe's Sphere trades 30 Free Pal Alliance members for another pair.</li>
+      </ul>
+    </div>
+    <div class="w-full bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden mt-6">
+      <img
+        src="/images/zoe-recruitment.webp"
+        alt="Zoe and Saya back to back with rifles in Palworld 1.1 Side by Side"
+        class="w-full h-auto"
+        loading="eager"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">Zoe (left) with Saya. She is the first tower boss most players beat and the first one they can recruit. Image: Pocketpair.</p>
+  </section>
+
+  <!-- ===== SECTION 1: REQUIREMENTS ===== -->
+  <section class="mb-12">
+    <h2 id="requirements" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      1. What you need before the mission appears
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Zoe's chain predates the 1.1 recruitment system, and the update kept it as it was. Beat Zoe and Grizzbolt at the Rayne Syndicate Tower in the Windswept Hills, finish the main mission The Girl and the Tower including the report-back conversation, and the side mission Don't Get Cocky appears. Zoe then waits inside the Desolate Church at (65, -412), a short trip from the starting area. Talk to her before the tower is cleared and she tells you to get lost.
+      </p>
+      <p>
+        Her tower fight is level 10 on Normal, the lowest of the eight, and the pair joins at level 15. That makes Zoe the natural first recruit on a new save: you can finish her chain long before the other bosses are reachable. The one step that outlevels the rest is catching the Grizzbolt she wants to see, covered below.
+      </p>
+      <p>
+        One boss stays out of the system. Zenara has no recruitment chain; beating her starts a mission that pays out an Astralym Egg instead. The eight who do join are Zoe, Lily, Axel, Marcus, Victor, Saya, Bjorn, and Auri. The full 1.1 picture is in our <a href="/1.1-update/" class="text-[#3ecf8e] hover:underline">Side by Side update guide</a>, and the most valuable recruit of the eight is covered in our <a href="/victor-recruitment/" class="text-[#3ecf8e] hover:underline">Victor recruitment guide</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: STEPS ===== -->
+  <section class="mb-12">
+    <h2 id="steps" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      2. Don't Get Cocky, step by step
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Step</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">What happens</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1. Find Zoe</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Desolate Church (65, -412)</td><td class="px-4 py-2.5 text-[#898989]">Talk to Zoe inside the church to start Don't Get Cocky.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">2. Show a Grizzbolt</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Desolate Church (65, -412)</td><td class="px-4 py-2.5 text-[#898989]">Summon a Grizzbolt beside you and talk to her again. You keep the Grizzbolt.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">3. Five Alliance members</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Camps near the church</td><td class="px-4 py-2.5 text-[#898989]">I Still Don't Trust You: defeat or capture five Free Pal Alliance members, then report back.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">4. Her blanket</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Fort Ruins (185, -381)</td><td class="px-4 py-2.5 text-[#898989]">A Warm Memory: pick up Zoe's Tattered Memento at the ruins east of the church.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">5. Hand it back</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Desolate Church (65, -412)</td><td class="px-4 py-2.5 text-[#898989]">Return the memento and finish the conversation. Zoe and Zoe &amp; Grizzbolt join at level 15.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The Grizzbolt step stalls more players than the rest of the chain combined, for two reasons. First, the Pal has to be out of its sphere beside you when you talk to Zoe; a Grizzbolt in your party list does not register, and resummoning it fixes most stuck dialogues. Second, catching one early is a level 30 fight. The No. 1 Wildlife Sanctuary in the southwest holds an Alpha Grizzbolt at level 30, and the island has no fast travel point, so you need a flying or swimming mount and spheres strong enough for the catch. Sanctuary guards treat the catch as theft, so plan the exit before the throw. Any Grizzbolt works, including one you bred or caught later, and Zoe only looks at it. Unlike Victor's Shadowbeak, you keep this one.
+      </p>
+      <p>
+        The five Free Pal Alliance members are quick work. Camps sit around the church and on the nearby islands, and captures count the same as defeats. The blanket run is a short flight east to the Fort Ruins fast travel point; the Tattered Memento lies in the ruins at (185, -381). Hand it over and both companions join, going to your Palbox if your party is full.
+      </p>
+    </div>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">Old guides, one wrong detail</p>
+      <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+        Pre-1.1 guides describe recruiting Zoe as catching her with a sphere after the chain, or say the duo is the only reward. In 1.1 the chain itself grants both companions, solo Zoe and Zoe &amp; Grizzbolt, the same two-reward pattern as every other boss. If a guide tells you to sphere Zoe herself, it is describing the old workaround, and a sphered Zoe comes without Grizzbolt.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: WHAT YOU GET ===== -->
+  <section class="mb-12">
+    <h2 id="companions" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      3. What joins you: two companions, two passives
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Finishing the chain unlocks two separate companions. Both behave like Pals: each takes a party slot when summoned, lives in the Palbox, and can be assigned to a base. Solo Zoe is a loot farmer who can now work a furnace. The duo is a combat mount and a strong base worker.
+    </p>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Companion</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Joins at</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Passive</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Work suitability</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Zoe</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 15</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">Gimme That!</span> In your party, defeated enemies drop 30% more items and have a 10% chance to drop Gold Coins.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Kindling 3, Handiwork 3</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/grizzbolt.webp" alt="Grizzbolt" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Zoe &amp; Grizzbolt</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 15</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">Get 'Em!</span> Attacking with the Partner Skill boosts Attack and Defense by 50%. The 10% Gold Coin chance applies in party and does not stack with solo Zoe.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Generating Electricity 5, Transporting 5, Handiwork 4, Lumbering 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Gimme That! is the reason to keep solo Zoe in your party on farming runs. Thirty percent more items from every defeated enemy adds up over a long session of material runs, and the Gold Coin chance ticks along in the background. The duo trades the item bonus for combat power: Get 'Em! adds 50% Attack and Defense while you attack with the Partner Skill, a large swing in a boss fight or a raid defense.
+      </p>
+      <p>
+        At a base, the duo does the heavy lifting. Generating Electricity 5 and Transporting 5 make it a strong generator and hauler, with Handiwork 4 and Lumbering 3 on the side. Solo Zoe's new Kindling 3 pairs with her Handiwork 3, so she can cover cooking and smelting stations between farming trips. Before 1.1 she had no Kindling at all, which is the clearest sign Pocketpair wanted her used rather than collected.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: WHAT CHANGED IN 1.1 ===== -->
+  <section class="mb-12">
+    <h2 id="changes" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      4. What 1.1 changed for Zoe
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Change</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">What is different</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Kindling 3</td><td class="px-4 py-2.5 text-[#898989]">Solo Zoe gains Kindling work suitability, so she can run cooking and smelting stations at a base.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Aim improved</td><td class="px-4 py-2.5 text-[#898989]">Pocketpair's balance notes say her accuracy is better in combat. No exact numbers were published.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 80 version</td><td class="px-4 py-2.5 text-[#898989]">With You, Maybe at the World Tree trades 25 Electric Radiant Gems for both companions at level 80, partner skill Rank 2.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Outfit and hat</td><td class="px-4 py-2.5 text-[#898989]">Beating her tower on Normal drops Zoe's outfit; Hard drops her hat. Old clears before 1.1 do not count, so rematch on Normal if the outfit is missing.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Tower time limit</td><td class="px-4 py-2.5 text-[#898989]">Tower battles now allow 10 minutes instead of 5, which makes the outfit rematch forgiving.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        If you recruited Zoe in 1.0, your companions carry over and gain the 1.1 changes. Players report that a pre-1.1 Zoe keeps the passives she already had, and that talking to her lets you run the chain again for both new versions with their unique passives. The outfit is the one reward old clears miss: beat the tower again on Normal and wear it through the Antique Dresser without losing your armor stats. Hard clears drop the hat instead, so the difficulty you pick decides which piece you get.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: LEVEL 80 AND REPEATS ===== -->
+  <section class="mb-12">
+    <h2 id="level-80" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      5. The level 80 version and repeat copies
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Mission</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Hand in</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">You get</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">With You, Maybe</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">25 Electric Radiant Gems</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">World Tree (-1485, 1373)</td><td class="px-4 py-2.5 text-[#898989]">Zoe and Zoe &amp; Grizzbolt at level 80, partner skill Rank 2, work levels up by 1.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">For Zoe's Sphere (repeatable)</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">30 Free Pal Alliance members</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Desolate Church (65, -412)</td><td class="px-4 py-2.5 text-[#898989]">Another copy of the pair, as often as you run the request.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The stronger pair waits below the main path near the World Tree entrance, by the Verdant Rootpath. Drop down the ledge at (-1485, 1373) and hand Zoe 25 Electric Radiant Gems. The gems drop from World Tree Pals in the Pal's own element: level 70 Pals drop 1 to 3 at a 50% rate, and level 80 Pals drop 10 to 20 every time, so two or three level 80 Electric Pals cover the cost. The same gems feed Pal awakening, where an Electric Awakening Crystal takes 50, so budget Zoe's 25 first if she is part of your endgame party.
+      </p>
+      <p>
+        Repeat copies come from For Zoe's Sphere at the Desolate Church: capture or defeat 30 Free Pal Alliance members while the request is active. That is six times the first chain's count, so treat it as a farming route rather than an errand. A second duo at a second base is the practical use, since the Gold Coin chance does not stack and one Zoe covers your party. Guides disagree on whether her Halloween outfit mission must be finished before the repeat request opens; if the request is missing at the church, that mission is the first thing to check.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: UNCONFIRMED ===== -->
+  <section class="mb-12">
+    <h2 id="unconfirmed" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      6. What is not confirmed
+    </h2>
+    <ul class="space-y-2 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+      <li><strong class="text-[#fafafa]">Duo work levels:</strong> most 1.1 sources list Generating Electricity 5, Transporting 5, Handiwork 4, and Lumbering 3 for Zoe &amp; Grizzbolt. One game-file summary lists Electricity 6 and Transporting 4 before awakening instead. This guide prints the majority values; check the in-game Pal details screen if the exact levels matter to your base layout.</li>
+      <li><strong class="text-[#fafafa]">Pre-1.1 Zoe passives:</strong> players report that a Zoe recruited before 1.1 keeps her old passives and that rerunning the chain grants both new versions. No second source pins down exactly which passives carry over, so treat the rerun as the safe route.</li>
+      <li><strong class="text-[#fafafa]">Repeat request gate:</strong> one source says For Zoe's Sphere unlocks after her Halloween side mission; others list no gate. If the request does not appear at the church, finish the Halloween mission and check again.</li>
+      <li><strong class="text-[#fafafa]">Full companion stats:</strong> join level, passives, and work levels are confirmed across game-file data and walkthroughs. Exact HP, Attack, and Defense for both companions are not settled in the sources checked.</li>
+      <li><strong class="text-[#fafafa]">Aim improvement size:</strong> Pocketpair says Zoe's aim improved and published no numbers. How much better she shoots in practice is unmeasured.</li>
+    </ul>
+  </section>
+
+  <!-- ===== SECTION 7: ACTION CLOSING ===== -->
+  <section class="mb-12">
+    <h2 id="first" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      7. What to do first
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        On a new save, clear the Rayne Syndicate Tower, hand in The Girl and the Tower, and talk to Zoe at the Desolate Church. Your next goal is the Grizzbolt: level until the No. 1 Wildlife Sanctuary Alpha is a fair fight, catch it, and show it to her with the Pal summoned. Five Alliance members and the blanket run take one short session after that.
+      </p>
+      <p>
+        On an established save, check whether your Zoe predates 1.1. Rematch the tower on Normal for her outfit, rerun her chain if her passives look dated, and put solo Zoe in your party for the next material run to feel the 30% drop bonus. Save 25 Electric Radiant Gems from your first World Tree runs for her level 80 pair, then move on to <a href="/victor-recruitment/" class="text-[#3ecf8e] hover:underline">Victor</a>, whose passive does more for an endgame base than any other recruit.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 8: FAQ ===== -->
+  <section class="mb-12">
+    <h2 id="faq" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      8. FAQ
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Sources
+    </h2>
+    <ul class="space-y-2 text-sm text-[#898989] leading-relaxed list-disc pl-5">
+      <li><a href="https://palworldsidebyside.wiki/guides/palworld-side-by-side-zoe-grizzbolt" class="text-[#3ecf8e] hover:underline">Palworld Side by Side Wiki, Zoe and Grizzbolt guide</a> (2026-12-16): mission chain and coordinates, Kindling 3, both passives and work levels, With You, Maybe, For Zoe's Sphere, outfit and hat rewards.</li>
+      <li><a href="https://gamesomg.com/palworld-recruit-tower-bosses/" class="text-[#3ecf8e] hover:underline">GamesOMG, How to Recruit Tower Bosses</a> and <a href="https://cardnexus.app/palworld/game/recruit-tower-bosses" class="text-[#3ecf8e] hover:underline">CardNexus, all 8 tower bosses</a>: join level 15, step coordinates (65, -412) and (185, -381), World Tree spot (-1485, 1373), repeat cost of 30 Free Pal Alliance members.</li>
+      <li><a href="https://palbreedingtool.com/guides/palworld-1-1-side-by-side/" class="text-[#3ecf8e] hover:underline">Pal Breeding Tool, 1.1 tracker</a>: game-file data (DT_PalHumanParameter) for Zoe's Kindling 3 / Handiwork 3 and the Gimme That! effect.</li>
+      <li><a href="https://gamerofpassion.com/palworld-side-by-side-update/" class="text-[#3ecf8e] hover:underline">Gamer of Passion, Side by Side update</a> and <a href="https://timesaver.gg/blog/palworld-recruit-tower-bosses" class="text-[#3ecf8e] hover:underline">TimeSaver, all 8 recruit quests</a>: the unchanged 1.0 chain, resummon fix for the Grizzbolt dialogue, pre-1.1 Zoe passive reports, aim improvement note.</li>
+      <li><a href="https://palworldcenter.com/game/guides/recruit-tower-bosses" class="text-[#3ecf8e] hover:underline">Palworld Center, recruit tower bosses</a>: the conflicting duo work levels and the Halloween mission gate for the repeat request. Grizzbolt image from paldb.gg game-file renders.</li>
+    </ul>
+    <p class="text-xs text-[#898989] leading-relaxed mt-4">
+      First published 2026-12-17. Fan guide, not affiliated with Pocketpair. Numbers checked against the sources above on 2026-12-17.
+    </p>
+  </section>
+
+  <!-- RELATED LINKS -->
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/victor-recruitment/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Recruit Victor →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The recruit whose passive raises mutation odds and research speed at your base.
+        </p>
+      </a>
+      <a href="/1.1-update/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Palworld 1.1 Side by Side Update →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          All eight recruitment missions, Radiant Gem costs, Extreme difficulty, and what Zenara gives instead.
+        </p>
+      </a>
+      <a href="/frostallion-noct-breeding/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Breed Frostallion Noct →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Frostallion plus Helzephyr, the only Lucky legendary route, with egg timing and speed builds.
+        </p>
+      </a>
+      <a href="/breeding-cheat-sheet/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Legendary Pal Breeding Cheat Sheet →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Breed power, exclusive passives, and breeding rules for all 7 legendaries in one table.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- SHARE SECTION -->
+  <div class="mt-10 bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-8 text-center">
+    <h2 class="text-lg font-normal mb-2">Recruiting Zoe this week?</h2>
+    <p class="text-sm text-[#898989] mb-5">Share this with your guild before someone tries to sphere her.</p>
+    <div class="flex justify-center">
+      <ShareButtons title="How to Recruit Zoe in Palworld 1.1" />
+    </div>
+    <p class="text-[10px] text-[#4d4d4d] mt-4">Bookmark this page. Summon the Grizzbolt before you talk to her.</p>
+  </div>
+</BaseLayout>
