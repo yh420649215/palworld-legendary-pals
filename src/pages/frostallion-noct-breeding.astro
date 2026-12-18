@@ -1,0 +1,373 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareButtons from '../modules/seo/ShareButtons.astro';
+
+const faqItems = [
+  {
+    question: 'How do you breed Frostallion Noct in Palworld?',
+    answer: 'Pair a Frostallion with a Helzephyr, one male and one female, in a Breeding Farm with Cake in the chest. The pair always produces a Huge Dark Egg that hatches into Frostallion Noct. Two Frostallion Nocts also breed together once you own a pair.',
+  },
+  {
+    question: 'Can two Frostallion Nocts breed together?',
+    answer: 'Yes. Frostallion Noct plus Frostallion Noct always gives another Frostallion Noct. Older guides that say the first one must be bred, or that two Nocts cannot pair, are out of date: a level 65 Alpha now spawns wild at the No. 3 Wildlife Sanctuary, and same-species breeding works.',
+  },
+  {
+    question: 'Why did my breeding pair produce a different Pal?',
+    answer: 'Frostallion Noct only comes from the two pairs above. It is a special combination, so the normal breed power formula never produces it. Any other pair, even one whose breed powers average near 110, hatches something else.',
+  },
+  {
+    question: 'Why is my Breeding Farm not producing eggs?',
+    answer: 'Check three things: one parent is male and the other female, both parents are assigned to the Breeding Farm, and the farm chest holds Cake. Breeding does not start without Cake.',
+  },
+  {
+    question: 'How long does a Frostallion Noct egg take to hatch?',
+    answer: 'The Huge Dark Egg takes about 1 hour on a newly created Normal world before temperature bonuses, and about 2 hours on Hard. Worlds and servers carried over from before 1.0 can keep the old setting, where a Huge Egg takes 72 hours. Check your world settings if a hatch is taking days.',
+  },
+  {
+    question: 'Can a bred Frostallion Noct hatch with the Lucky passive?',
+    answer: 'Yes, and it is the only legendary that can. Catch a sparkling Lucky Helzephyr in the wild, breed it with a Frostallion, and the egg can inherit Lucky. No other legendary has a non-legendary parent that can carry the passive in.',
+  },
+  {
+    question: 'Does it matter which parent is male?',
+    answer: 'No. Frostallion plus Helzephyr works with either parent as the male. You only need one of each species and opposite genders.',
+  },
+  {
+    question: 'Where do I catch the parents?',
+    answer: 'Frostallion is the level 60 Alpha in the Astral Mountains at (-357, 509). Helzephyr spawns wild from level 24, mostly at night around the Moonless Shore and Verdant Brook, with stronger ones on Feybreak.',
+  },
+];
+---
+
+<BaseLayout
+  title="How to Breed Frostallion Noct in Palworld"
+  description="Frostallion plus Helzephyr always makes Frostallion Noct, and two Nocts breed together. Egg, hatch time, the Lucky passive route, and speed builds."
+  datePublished="2026-12-16"
+  dateModified="2026-12-17"
+>
+  <!-- HEADER / HERO -->
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        How to Breed <span class="text-[#3ecf8e]">Frostallion Noct</span>
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Palworld 1.1</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">Breeding</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Frostallion Noct is the only legendary Pal that can hatch with the Lucky passive, because one of its parents is an ordinary Pal you can catch sparkling in the wild. Every other legendary breeds only with itself, so its passive pool starts and ends with what the wild Alpha rolled. The Noct has a side door, and this guide is about using it well.
+    </p>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR</p>
+      <ul class="space-y-1.5 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+        <li><strong class="text-[#fafafa]">Two pairs work:</strong> Frostallion + Helzephyr, or Frostallion Noct + Frostallion Noct. Nothing else produces it.</li>
+        <li><strong class="text-[#fafafa]">The combo is guaranteed.</strong> It overrides the breed power formula, so gender order, levels, and passives never change the species in the egg.</li>
+        <li><strong class="text-[#fafafa]">Egg:</strong> a Huge Dark Egg, about 1 hour to hatch on a new Normal world before temperature bonuses.</li>
+        <li><strong class="text-[#fafafa]">Lucky route:</strong> breed a wild Lucky Helzephyr with a Frostallion and the Noct can inherit Lucky (+15% Attack, +15% Defense, +20% Work Speed).</li>
+        <li><strong class="text-[#fafafa]">Born with two passives:</strong> every Frostallion Noct carries Legend and Lord of the Underworld, wild or bred.</li>
+        <li><strong class="text-[#fafafa]">Wild shortcut:</strong> a level 65 Alpha waits at the No. 3 Wildlife Sanctuary (689, 648) if you would rather catch your first one.</li>
+      </ul>
+    </div>
+    <div class="w-full bg-[#141414] border border-[#2e2e2e] rounded-xl mt-6 px-4 py-6">
+      <div class="flex items-center justify-center gap-2 sm:gap-4">
+        <figure class="text-center">
+          <img src="/images/frostallion.webp" alt="Frostallion" class="h-28 sm:h-40 w-auto object-contain mx-auto" loading="eager" />
+          <figcaption class="text-xs text-[#898989] mt-2">Frostallion</figcaption>
+        </figure>
+        <span class="text-2xl text-[#3ecf8e] font-semibold">+</span>
+        <figure class="text-center">
+          <img src="/images/icons/helzephyr.webp" alt="Helzephyr" class="h-28 sm:h-40 w-auto object-contain mx-auto" loading="eager" />
+          <figcaption class="text-xs text-[#898989] mt-2">Helzephyr</figcaption>
+        </figure>
+        <span class="text-2xl text-[#3ecf8e] font-semibold">=</span>
+        <figure class="text-center">
+          <img src="/images/frostallion-noct.webp" alt="Frostallion Noct, the Dark-type legendary variant of Frostallion" class="h-28 sm:h-40 w-auto object-contain mx-auto" loading="eager" />
+          <figcaption class="text-xs text-[#fafafa] mt-2">Frostallion Noct</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="text-xs text-[#898989] mt-2">The special combination: Frostallion plus Helzephyr always hatches Frostallion Noct (#200B), whose Black Steed partner skill turns your mounted attacks Dark.</p>
+  </section>
+
+  <!-- ===== SECTION 1: THE TWO PAIRS ===== -->
+  <section class="mb-12">
+    <h2 id="pairs" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      1. The only two breeding pairs
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Parent 1</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Parent 2</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Result</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Use it for</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/frostallion.webp" alt="Frostallion" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Frostallion</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/helzephyr.webp" alt="Helzephyr" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Helzephyr</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/frostallion-noct.webp" alt="Frostallion Noct" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Frostallion Noct</td><td class="px-4 py-2.5 text-[#898989]">Your first Noct, and every passive project. Helzephyr brings Lucky, Swift, or Runner into the pool.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/frostallion-noct.webp" alt="Frostallion Noct" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Frostallion Noct</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/frostallion-noct.webp" alt="Frostallion Noct" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Frostallion Noct</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/frostallion-noct.webp" alt="Frostallion Noct" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Frostallion Noct</td><td class="px-4 py-2.5 text-[#898989]">Farming eggs once you own a pair: better IV rolls and condensation fodder.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Frostallion Noct has a breed power of 110, and that number misleads people. Ordinary breeding averages the parents' breed powers and picks the Pal nearest the result. Frostallion Noct ignores that math entirely. It is a special combination, checked against the full 1.0 pairing table by the game-file breeding databases, and only the two pairs above produce it. A pair averaging to 110 hatches whatever ordinary Pal sits at that value.
+      </p>
+      <p>
+        The same rule protects you once the pair is right. Frostallion (breed power 150) plus any Helzephyr always gives a Noct, whatever levels or passives the parents carry, and either parent can be the male. There is no percentage chance to beat and no wrong egg to throw away.
+      </p>
+    </div>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">The outdated claim to ignore</p>
+      <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+        Guides written before the wild Alpha existed say your first Frostallion Noct must be bred and that two Nocts cannot pair. Both halves expired. The level 65 Alpha at the No. 3 Wildlife Sanctuary (689, 648) gives you a wild first catch, and Frostallion Noct + Frostallion Noct is a confirmed pair in the 1.0 game files. A few databases still print "cannot be bred" or list only the Helzephyr recipe on the same page where their own pairing table shows both pairs. Trust the pairing tables.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: STEP BY STEP ===== -->
+  <section class="mb-12">
+    <h2 id="steps" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      2. Breeding Frostallion Noct, step by step
+    </h2>
+    <ol class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed list-decimal pl-5">
+      <li><strong class="text-[#fafafa]">Catch a Frostallion.</strong> The level 60 Alpha stands in the Astral Mountains at (-357, 509). It is Ice-type, so bring Fire damage. Frostallion only breeds with another Frostallion, which means your first one always comes from this fight. Full fight plan: <a href="/pals/frostallion/" class="text-[#3ecf8e] hover:underline">Frostallion guide</a>.</li>
+      <li><strong class="text-[#fafafa]">Catch a Helzephyr of the opposite gender.</strong> Wild Helzephyr start at level 24 and hunt mostly at night, around the Moonless Shore and Verdant Brook, with stronger ones on Feybreak. This is the parent worth shopping for: check its passives before you commit, because they are the whole point of the route. Dragon damage counters it.</li>
+      <li><strong class="text-[#fafafa]">Stock the Breeding Farm with Cake.</strong> Assign both parents to the farm and put Cake in the farm chest. No Cake, no eggs. Keep a Cake supply running if you plan to hatch a batch for passives.</li>
+      <li><strong class="text-[#fafafa]">Collect the Huge Dark Egg and incubate it.</strong> Dark eggs prefer a cold incubator, so place a Cooler nearby or build in a cold biome. The hatchling is level 1 with a 50/50 gender roll, so a breeding pair for the same-species route may take a few eggs.</li>
+    </ol>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed mt-4">
+      Prefer to skip the parents entirely? Catch the wild Alpha instead. The level 65 Frostallion Noct at the No. 3 Wildlife Sanctuary (689, 648) comes with Legend and Lord of the Underworld guaranteed, and the sanctuary patrols will treat you as a poacher while you fight it. Catch it twice, sleeping to dawn between trips, and you have a same-species pair. Respawn timing is covered in the <a href="/legendary-respawn-time/" class="text-[#3ecf8e] hover:underline">legendary respawn guide</a>, and the fight itself in the <a href="/pals/frostallion-noct/" class="text-[#3ecf8e] hover:underline">Frostallion Noct guide</a>.
+    </p>
+  </section>
+
+  <!-- ===== SECTION 3: EGG AND HATCH TIME ===== -->
+  <section class="mb-12">
+    <h2 id="egg" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      3. The egg and how long it takes
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Both pairs produce a Huge Dark Egg. Hatch time depends on your world setting more than on the Pal, and 1.0 changed the defaults: Pocketpair's official 1.0 changelog halved egg incubation time in newly created Normal and Hard worlds. Worlds carried over from early access keep their old value until you reset the settings, which is why two players can report wildly different waits for the same egg.
+      </p>
+    </div>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">World</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Huge Dark Egg base hatch time</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa]">Easy (new world)</td><td class="px-4 py-2.5">About 30 minutes</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa]">Normal (new world)</td><td class="px-4 py-2.5">About 1 hour</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa]">Hard (new world)</td><td class="px-4 py-2.5">About 2 hours</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa]">Pre-1.0 world or server default</td><td class="px-4 py-2.5">Up to 72 hours. Reset the incubation setting if this is you.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+      These are base times before temperature bonuses, taken from the code-derived table the breeding databases publish for 1.0. A comfortable incubator shortens the wait, and Dark eggs want it cold. Older guides quoting 2 hours for a Huge Egg on Normal are describing the pre-1.0 default.
+    </p>
+  </section>
+
+  <!-- ===== SECTION 4: PASSIVES ===== -->
+  <section class="mb-12">
+    <h2 id="passives" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      4. Passives: the Lucky route and the speed build
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Passive</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Effect (1.0)</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">How it gets on a Noct</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa]">Legend</td><td class="px-4 py-2.5">Attack +20%, Defense +20%, Movement Speed +20%</td><td class="px-4 py-2.5 text-[#898989]">Innate. Every Frostallion Noct is born with it.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa]">Lord of the Underworld</td><td class="px-4 py-2.5">Dark attack damage +30%</td><td class="px-4 py-2.5 text-[#898989]">Innate, same as Legend.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa]">Lucky</td><td class="px-4 py-2.5">Attack +15%, Defense +15%, Work Speed +20%</td><td class="px-4 py-2.5 text-[#898989]">Inherited from a wild Lucky Helzephyr. Unique to this legendary.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa]">Swift</td><td class="px-4 py-2.5">Movement Speed +30%</td><td class="px-4 py-2.5 text-[#898989]">Inherited from either parent. Hunt a Swift Helzephyr.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa]">Runner</td><td class="px-4 py-2.5">Movement Speed +20%</td><td class="px-4 py-2.5 text-[#898989]">Inherited from either parent.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Start from what is free. Legend and Lord of the Underworld come built in, wild or bred, so a fresh hatchling already hits hard and moves 20% faster. Your breeding project is about the remaining slots, and the Helzephyr parent decides what can fill them. A hatchling can inherit up to four passives from its parents, so clean parents with only the passives you want beat parents carrying junk you then have to breed out.
+      </p>
+      <p>
+        Lucky is the prize other legendaries cannot touch. Sparkling Lucky Pals in the wild always carry the Lucky passive. Jetragon, Necromus, Paladius, Neptilius, Frostallion, and Panthalus breed only with themselves, so no Lucky parent can ever enter their line. Helzephyr spawns wild and can spawn Lucky, which puts Lucky on a Frostallion Noct through one generation of breeding. Catch the sparkling Helzephyr first, then pair it. Expect to hatch several eggs before Lucky lands alongside the passives you already have.
+      </p>
+      <p>
+        Speed is the other project, and the base numbers justify it. Frostallion Noct runs at 1,200 and sprints at 1,800 while ridden, with 300 stamina. Legend adds 20% movement speed before you breed anything. Add Swift (+30%) and Runner (+20%) from a well-chosen Helzephyr and the bonuses stack on the same mount, which is how a combat legendary doubles as your daily flyer. The general method, including how to clean a parent's passive pool before the legendary cross, is in the <a href="/breeding-how-to/" class="text-[#3ecf8e] hover:underline">speed breeding guide</a>.
+      </p>
+      <p>
+        One warning on numbers you will see elsewhere: pre-1.0 guides list Legend at +15% movement speed, Lord of the Underworld at +20% Dark damage, and Lucky without the Defense bonus. The 1.0 game files raised all three. If a build guide's totals look low, it is probably adding up old values.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: SAME-SPECIES FARMING ===== -->
+  <section class="mb-12">
+    <h2 id="own-pair" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      5. Once you own a pair
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Two Frostallion Nocts in the Breeding Farm produce Noct eggs on repeat, with Cake as the only running cost. That loop serves three goals: rolling for better IVs, hatching condensation fodder for your main Noct, and locking in a passive set across a pair so future eggs inherit from two clean parents.
+      </p>
+      <p>
+        Keep the Helzephyr route in your back pocket even then. Same-species eggs can only shuffle passives your Nocts already carry. The moment you want a passive neither parent has, Lucky above all, you go back to Frostallion + Helzephyr and bring it in from outside. Breed power 110 also makes Frostallion Noct a useful parent for other species through the ordinary formula. The <a href="/breeding-cheat-sheet/" class="text-[#3ecf8e] hover:underline">breeding cheat sheet</a> lists every legendary's rules side by side if you are planning a full stable.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: DOWNSTREAM ===== -->
+  <section class="mb-12">
+    <h2 id="breeds-into" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      6. What Frostallion Noct breeds into
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      As a parent, Frostallion Noct follows the ordinary formula and can hatch 69 different species depending on its partner. Most of those results are filler. These are the ones worth planning around, checked against two independent breeding databases:
+    </p>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Pair</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Hatches</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Why it matters</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/frostallion-noct.webp" alt="Frostallion Noct" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Frostallion Noct + <img src="/images/icons/wumpo.webp" alt="Wumpo" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Wumpo</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/anubis.webp" alt="Anubis" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Anubis</td><td class="px-4 py-2.5 text-[#898989]">The base worker everyone breeds for; Wumpo is the easiest partner to catch.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/frostallion-noct.webp" alt="Frostallion Noct" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Frostallion Noct + <img src="/images/icons/ragnahawk.webp" alt="Ragnahawk" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Ragnahawk</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/jormuntide.webp" alt="Jormuntide" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Jormuntide</td><td class="px-4 py-2.5 text-[#898989]">Watering Lv 4 for the base; Reptyro and Cryolinx work as partners too.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/frostallion-noct.webp" alt="Frostallion Noct" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Frostallion Noct + <img src="/images/icons/ghangler.webp" alt="Ghangler" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Ghangler</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/astegon.webp" alt="Astegon" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Astegon</td><td class="px-4 py-2.5 text-[#898989]">Dark attacker; Sekhmet and Frostplume work as partners too.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/frostallion-noct.webp" alt="Frostallion Noct" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Frostallion Noct + <img src="/images/icons/munchill.webp" alt="Munchill" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Munchill</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/menasting.webp" alt="Menasting" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Menasting</td><td class="px-4 py-2.5 text-[#898989]">Grintale gives the same result if you own one already.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/frostallion-noct.webp" alt="Frostallion Noct" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Frostallion Noct + <img src="/images/icons/dupin.webp" alt="Dupin" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Dupin</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/eidrolon.webp" alt="Eidrolon" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Eidrolon</td><td class="px-4 py-2.5 text-[#898989]">Anubis, Univolt Cryst, and Celesdir also pair into Eidrolon.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/frostallion-noct.webp" alt="Frostallion Noct" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Frostallion Noct + <img src="/images/icons/azurmane.webp" alt="Azurmane" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Azurmane</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/knocklem.webp" alt="Knocklem" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Knocklem</td><td class="px-4 py-2.5 text-[#898989]">Blazamut and Xenolord are the other routes.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/frostallion-noct.webp" alt="Frostallion Noct" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Frostallion Noct + <img src="/images/icons/helzephyr.webp" alt="Helzephyr" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Helzephyr</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/wumpo-botan.webp" alt="Wumpo Botan" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Wumpo Botan</td><td class="px-4 py-2.5 text-[#898989]">Your Lucky Helzephyr parent doubles as the partner here.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/frostallion-noct.webp" alt="Frostallion Noct" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Frostallion Noct + <img src="/images/jetragon.webp" alt="Jetragon" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Jetragon</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/aegidron.webp" alt="Aegidron" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Aegidron</td><td class="px-4 py-2.5 text-[#898989]">Legendary partners only; any of the other legendaries works.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      One 1.1 note: Frostallion Noct is not on the list of Pals a Radiant Mutated Egg can hatch, and neither are the other legendaries. Breeding two Nocts in the Ancient Hatchery can still produce a mutated egg, but it hatches a different species, so the mutation jackpot never replaces the pairs above.
+    </p>
+  </section>
+
+  <!-- ===== SECTION 7: UNCONFIRMED ===== -->
+  <section class="mb-12">
+    <h2 id="unconfirmed" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      7. What is not confirmed
+    </h2>
+    <ul class="space-y-2 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+      <li><strong class="text-[#fafafa]">Exact temperature bonus:</strong> a comfortable incubator clearly shortens the hatch, and Dark eggs want cold, but published comfort multipliers disagree with each other. Treat the table in section 3 as the base and time one egg in your own setup.</li>
+      <li><strong class="text-[#fafafa]">Passive inheritance odds:</strong> Pocketpair has not published the rates. Plan on hatching a batch for any specific combination, Lucky included, rather than trusting a percentage from a forum post.</li>
+      <li><strong class="text-[#fafafa]">Mutation rate:</strong> 1.0 breeding can produce a mutated egg with boosted stats and a unique passive, and Pocketpair describes the chance only as low. No verified rate exists yet, so mutation is a bonus when it happens, never the plan.</li>
+      <li><strong class="text-[#fafafa]">1.1 changes:</strong> this guide reflects the 1.0 game-file data checked on 2026-12-16. If a later patch touches the special combination or passive values, the pairing tables will show it first and this page will be updated.</li>
+    </ul>
+  </section>
+
+  <!-- ===== SECTION 7: ACTION CLOSING ===== -->
+  <section class="mb-12">
+    <h2 id="first" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      8. What to do first
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        If you own neither parent, catch Helzephyr first. It is the level 24 night catch, it teaches you the route, and the passive hunt happens on this side of the pair. Keep every Helzephyr with Lucky, Swift, or Runner, and note the gender of each. Then take the level 60 Frostallion in the Astral Mountains, matching its gender against your best Helzephyr.
+      </p>
+      <p>
+        If you already own a Frostallion, your next session is a night hunt for a sparkling Helzephyr. That single catch is the difference between a strong Noct and the only Lucky legendary in the game. If you already own two Nocts, set the same-species farm running for IVs and condensation, and only return to the Helzephyr route when you want a passive your pair does not carry.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 8: FAQ ===== -->
+  <section class="mb-12">
+    <h2 id="faq" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      9. FAQ
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Sources
+    </h2>
+    <ul class="space-y-2 text-sm text-[#898989] leading-relaxed list-disc pl-5">
+      <li><a href="https://paldb.gg/pal/frostallion-noct/" class="text-[#3ecf8e] hover:underline">paldb.gg, Frostallion Noct</a>: game-file data for breed rank 110, innate Legend and Lord of the Underworld values, ride sprint 1,800, stamina 300, level 65 Wildlife Sanctuary Alpha. Extracted 2026-12-15.</li>
+      <li><a href="https://palbreedingtool.com/pals/frostallion-noct/" class="text-[#3ecf8e] hover:underline">Pal Breeding Tool, Frostallion Noct</a> and <a href="http://palbreeder.com/breed/frostallion-noct" class="text-[#3ecf8e] hover:underline">PalBreeder</a>: PalCalc 1.0 pairing tables showing exactly two parent pairs, Frostallion + Helzephyr and Frostallion Noct + Frostallion Noct.</li>
+      <li><a href="https://game8.co/games/Palworld/archives/440389" class="text-[#3ecf8e] hover:underline">Game8, Frostallion Noct location and breeding</a>: No. 3 Wildlife Sanctuary (689, 648), Alpha level 65, exclusive Frostallion + Helzephyr combo, 1.0 passive values.</li>
+      <li><a href="https://palworldgaming.com/guides/palworld-eggs-guide/" class="text-[#3ecf8e] hover:underline">Palworld Gaming, eggs guide</a> and <a href="https://palbreednotes.com/palworld-egg-hatching-time" class="text-[#3ecf8e] hover:underline">Pal Breed Notes, hatch times</a>: 1.0 hatch table by world setting, and Pocketpair's official 1.0 changelog line halving incubation in newly created Normal and Hard worlds.</li>
+      <li><a href="https://gamehosting.app/tools/palworld/breeding-calculator/frostallion-noct/" class="text-[#3ecf8e] hover:underline">Game Hosting breeding calculator</a> and <a href="https://palbreeding.net/breeding/frostallion-noct/" class="text-[#3ecf8e] hover:underline">palbreeding.net</a>: downstream pairing tables (69 offspring species) and the mutated-egg exclusion list. Pal icons from paldb.gg game-file renders.</li>
+      <li><a href="https://www.polygon.com/palworld-guides/24051783/passive-skills-list/" class="text-[#3ecf8e] hover:underline">Polygon, all passive skills</a> (updated for 1.0): Lucky, Swift, and Runner values.</li>
+    </ul>
+    <p class="text-xs text-[#898989] leading-relaxed mt-4">
+      First published 2026-12-16. Fan guide, not affiliated with Pocketpair. Numbers checked against the sources above on 2026-12-16.
+    </p>
+  </section>
+
+  <!-- RELATED LINKS -->
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/pals/frostallion-noct/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Frostallion Noct Guide →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The level 65 sanctuary Alpha: location, counters, drops, and the Black Steed build.
+        </p>
+      </a>
+      <a href="/breeding-cheat-sheet/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Legendary Pal Breeding Cheat Sheet →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Breed power, exclusive passives, and breeding rules for all 7 legendaries in one table.
+        </p>
+      </a>
+      <a href="/breeding-how-to/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Speed Breeding Guide →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Inherit Swift, Runner, and Legend onto your mounts, step by step.
+        </p>
+      </a>
+      <a href="/legendary-respawn-time/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Legendary Respawn Time →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Sleep to dawn and cycle the sanctuary Alpha in minutes for your second Noct.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- SHARE SECTION -->
+  <div class="mt-10 bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-8 text-center">
+    <h2 class="text-lg font-normal mb-2">Hatching a Lucky Noct?</h2>
+    <p class="text-sm text-[#898989] mb-5">Share this with your guild before someone breeds the wrong pair for a week.</p>
+    <div class="flex justify-center">
+      <ShareButtons title="How to Breed Frostallion Noct in Palworld" />
+    </div>
+    <p class="text-[10px] text-[#4d4d4d] mt-4">Bookmark this page. The Helzephyr hunt starts at nightfall.</p>
+  </div>
+</BaseLayout>
