@@ -1,0 +1,332 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareButtons from '../modules/seo/ShareButtons.astro';
+
+const faqItems = [
+  {
+    question: 'How do you recruit Auri in Palworld 1.1?',
+    answer: 'Beat Auri and Shaolong at the Azure Covenant Tower in Sunreach and finish the main mission Hope Springs Eternal. The side mission After a Thousand Autumns, Spring starts on its own. Talk to the Sunreach Citizen by the tower (-431, -1429), find Auri in the Crystalline Archipelago (-365, -1553), report back to the citizen, meet Auri by the lake in the Enchanted Firmament (-210, -1512), go to the marked spot near Sunreach Watchtower (-266, -1488), then return to the citizen. Auri and Auri & Shaolong both join at level 75. There is no fight and no item to hand over.',
+  },
+  {
+    question: 'Why is the After a Thousand Autumns, Spring mission not showing up?',
+    answer: 'The mission only appears after Hope Springs Eternal, the main mission tied to beating Auri\'s tower, is finished and handed in. Several walkthroughs also report you may need to talk to Auri herself outside the tower entrance (about -425, -1430) a few times before the side mission lands in your list. If you beat the tower before 1.1, check your side missions first; you should not need to fight her again.',
+  },
+  {
+    question: 'What level does Auri join at?',
+    answer: 'Both companions join at level 75, the highest join level of the eight recruitable bosses. Her tower fight is level 68 on Normal. The World Tree version from To Usher In the Dawn joins at level 80 with partner skill Rank 2.',
+  },
+  {
+    question: 'What do Still Waters and Flawless do?',
+    answer: 'Still Waters is solo Auri\'s passive: she is immune to status effects, recovers HP far faster, and deals up to 50% more damage the healthier she is. Flawless belongs to Auri & Shaolong: status immunity, 15% less elemental damage taken, 20% faster movement, and 50% more stamina.',
+  },
+  {
+    question: 'Can you ride Auri & Shaolong?',
+    answer: 'Yes, with the Shaolong Saddle. The duo flies, and while you ride it, its Attack rises by 4% for each other Dragon Pal in your party, according to game-data listings. The saddle is the same one a wild Shaolong needs.',
+  },
+  {
+    question: 'How do you get the level 80 Auri?',
+    answer: 'Recruit Auri first, reach the World Tree, then find her at Alluvion Lakefront (-1690, 1356) and hand over 25 Water Radiant Gems for To Usher In the Dawn. Level 80 Azurobe, Faleris Aqua, and Suzaku Aqua in the World Tree each drop 10 to 20 Water Radiant Gems every kill, so two or three kills cover it.',
+  },
+  {
+    question: 'Can you recruit Auri more than once?',
+    answer: 'Yes. Auri\'s Request is repeatable: hand her 30 Alluring Bait and she joins again. After you finish the World Tree mission, repeat copies come at level 80.',
+  },
+  {
+    question: 'I finished the mission but Auri is not in my party. Where is she?',
+    answer: 'Check your Palbox. Both companions take a Pal slot each, and recruits go to the Palbox when your party is full. They can also be assigned to a base from there.',
+  },
+];
+---
+
+<BaseLayout
+  title="How to Recruit Auri in Palworld 1.1"
+  description="Recruit Auri and Shaolong in Palworld 1.1: After a Thousand Autumns, Spring steps with coordinates, Still Waters, and the Lv 80 World Tree version."
+  datePublished="2026-12-18"
+  dateModified="2026-12-18"
+>
+  <!-- HEADER / HERO -->
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        How to Recruit <span class="text-[#3ecf8e]">Auri</span> in Palworld 1.1
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Palworld 1.1</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">Recruitment</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Auri joins at level 75, higher than any other recruitable tower boss, and her chain asks for no fight and no items. You walk around Sunreach, talk to her three times, and read a letter with her. The hard part is everything before that: her tower sits at the end of the game, behind the Sunreach defense modules and a level 68 boss fight.
+    </p>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR</p>
+      <ul class="space-y-1.5 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+        <li><strong class="text-[#fafafa]">Mission:</strong> After a Thousand Autumns, Spring, granted after you beat Auri's tower and finish Hope Springs Eternal.</li>
+        <li><strong class="text-[#fafafa]">No fight, no items:</strong> talk to the Sunreach Citizen, find Auri twice in Sunreach, visit the marked spot by Sunreach Watchtower, report back.</li>
+        <li><strong class="text-[#fafafa]">Joins at level 75:</strong> both Auri and Auri &amp; Shaolong, the highest join level of the eight bosses.</li>
+        <li><strong class="text-[#fafafa]">Two recruits:</strong> solo Auri carries Still Waters (status immunity, fast HP recovery, up to +50% damage at high HP); the duo carries Flawless (status immunity, -15% elemental damage, +20% speed, +50% stamina) and Watering 8 at a base.</li>
+        <li><strong class="text-[#fafafa]">Level 80 version:</strong> 25 Water Radiant Gems at Alluvion Lakefront in the World Tree (-1690, 1356), partner skill Rank 2.</li>
+        <li><strong class="text-[#fafafa]">Repeat copies:</strong> Auri's Request trades 30 Alluring Bait for another pair, as often as you like.</li>
+      </ul>
+    </div>
+    <div class="w-full bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden mt-6">
+      <img
+        src="/images/auri-recruitment.webp"
+        alt="Palworld Side by Side key art with the recruitable tower bosses, Auri with light blue twin tails right of center and Shaolong behind her"
+        class="w-full h-auto"
+        loading="eager"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">The Side by Side key art. Auri is the light blue twin-tailed boss right of center, with Shaolong behind her. Image: Pocketpair.</p>
+    <p class="text-sm text-[#898989] leading-relaxed mt-4">
+      Spoiler note: Auri's chain is a story chain. The steps below name places and objectives without retelling what she says, but the letter scene lands harder if you walk it blind.
+    </p>
+  </section>
+
+  <!-- ===== SECTION 1: REQUIREMENTS ===== -->
+  <section class="mb-12">
+    <h2 id="requirements" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      1. What you need before the mission appears
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Recruitment in 1.1 follows one pattern for every tower boss. Beat the boss in their tower, finish the main mission tied to that tower, and the recruitment side mission lands in your mission list on its own. For Auri that main mission is Hope Springs Eternal, tied to the Azure Covenant Tower in Sunreach. Her tower fight is level 68 on Normal, the last tower in the order, and reaching it means dealing with the Sunreach defense modules first. Hard mode is optional for recruitment, and the tower battle keeps its ten-minute limit either way.
+      </p>
+      <p>
+        If you beat Auri before 1.1, check your side mission list before flying back. Walkthroughs agree you should not need to fight her again; the chain starts from the finished main mission. The one wrinkle several guides report is that the mission sometimes only appears after you talk to Auri herself outside the tower entrance, around (-425, -1430), sometimes more than once. If the mission is missing, that conversation is the first thing to try.
+      </p>
+      <p>
+        One boss stays out of the system. Zenara has no recruitment chain; beating her starts a mission that pays out an Astralym Egg instead. The eight who do join are Zoe, Lily, Axel, Marcus, Victor, Saya, Bjorn, and Auri, each with their partner Pal. The full 1.1 picture is in our <a href="/1.1-update/" class="text-[#3ecf8e] hover:underline">Side by Side update guide</a>, and the other end of the value scale is <a href="/victor-recruitment/" class="text-[#3ecf8e] hover:underline">Victor</a>, whose chain costs you a Shadowbeak.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: STEPS ===== -->
+  <section class="mb-12">
+    <h2 id="steps" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      2. After a Thousand Autumns, Spring, step by step
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Step</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">What happens</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1. Sunreach Citizen</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Azure Covenant Tower (-431, -1429)</td><td class="px-4 py-2.5 text-[#898989]">Talk to the citizen by the tower entrance. They ask you to help Auri.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">2. Find Auri</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Crystalline Archipelago (-365, -1553)</td><td class="px-4 py-2.5 text-[#898989]">Follow the marker southeast and hear her out. Then go back to the citizen before searching again.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">3. Report back</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Azure Covenant Tower (-431, -1429)</td><td class="px-4 py-2.5 text-[#898989]">Tell the citizen what you found. Skipping this report is where the chain stalls.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">4. By the lake</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Enchanted Firmament (-210, -1512)</td><td class="px-4 py-2.5 text-[#898989]">Talk to Auri by the lake. A new marker appears on your map.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">5. The marked spot</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Sunreach Watchtower (-266, -1488)</td><td class="px-4 py-2.5 text-[#898989]">Go to the marked spot by the waterfall near the watchtower. Auri finds an old letter there.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">6. Finish</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Azure Covenant Tower (-431, -1429)</td><td class="px-4 py-2.5 text-[#898989]">Return to the citizen. The mission ends and both companions join at level 75.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The whole chain is talking. No rematch, no capture, nothing to hand over, which puts Auri next to Saya as the cheapest recruitment in 1.1 once her tower is down. Every stop sits inside Sunreach, so the chain is one flying loop: tower, southeast to the Crystalline Archipelago, back to the tower, east to the lake, southwest to the watchtower waterfall, back to the tower. Bring a fast flyer and the chain takes minutes.
+      </p>
+      <p>
+        The step players miss is step 3. After the first meeting in the Crystalline Archipelago, the marker logic expects a report to the citizen before Auri moves to the lake. Flying straight to the Enchanted Firmament leaves you talking to empty scenery. Follow the markers in order and the chain cannot really break.
+      </p>
+    </div>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">The mistake that wastes the trip</p>
+      <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+        Players beat the tower, check their missions, and find nothing. Two things gate this chain: Hope Springs Eternal has to be finished and handed in, and several walkthroughs report the side mission only appears after talking to Auri outside the tower entrance a few times. Do both before you search Sunreach for a quest giver who is not there.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: WHAT YOU GET ===== -->
+  <section class="mb-12">
+    <h2 id="companions" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      3. What joins you: two companions, two passives
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Finishing the chain unlocks two separate companions. Both behave like Pals: each takes a party slot when summoned, lives in the Palbox, and can be assigned to a base. At level 75 they arrive ready for endgame content with no leveling project attached.
+    </p>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Companion</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Joins at</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Passive</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Work suitability</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Auri</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 75</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">Still Waters.</span> Immune to status effects. HP recovery far faster (game data says 500% faster). Deals up to 50% more damage the more HP she has.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Handiwork 3, Mining 3</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/shaolong.webp" alt="Shaolong" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Auri &amp; Shaolong</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 75</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">Flawless.</span> Immune to status effects. Takes 15% less elemental damage, moves 20% faster, 50% more stamina.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Watering 8, Gathering 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The duo is the headline worker. Watering 8 is the highest watering level in the recruitment set, matched only by Bjorn &amp; Bastigor at Cooling 8, and Gathering 5 rides along. A base that runs plantations, a mill, or anything thirsty gets a single worker who covers it at level 75 from day one. Solo Auri's Handiwork 3 and Mining 3 are ordinary by comparison; her value sits in the passive.
+      </p>
+      <p>
+        In a fight, both forms shrug off status effects entirely, which matters most in the fights that spam them. Solo Auri is the damage pick while her HP stays high: up to 50% extra damage with fast recovery keeping her in that band. The duo is the travel pick. With the Shaolong Saddle you can fly on it, and game-data listings put a rider bonus on top: its Attack rises 4% for each other Dragon Pal in your party. The companion Shaolong is also a stronger copy of the species, with the companion stat bonuses no breeding pair hatches.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: VALUE ===== -->
+  <section class="mb-12">
+    <h2 id="value" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      4. Where Auri fits in an endgame roster
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Join level is Auri's quiet advantage. Zoe arrives at 15 and needs a leveling project; Auri arrives at 75, five levels from the cap, in a game where the World Tree content starts around there. If you cleared her tower to unlock the chain, the pair can walk straight into the content that follows it, and the level 80 upgrade is a gem errand rather than a grind.
+      </p>
+      <p>
+        Rank the eight chains by cost and Auri sits with Saya at the cheap end: no items, no rematch, one flying loop. Rank them by what you get and she is near the top for base work, behind only the passives that bend systems, like <a href="/victor-recruitment/" class="text-[#3ecf8e] hover:underline">Victor's mutation bonus</a>. Watering 8 plus a status-immune level 75 fighter is a strong return on a conversation tour, and it is why returning players who cleared Sunreach before 1.1 should run this chain first.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: LEVEL 80 AND REPEATS ===== -->
+  <section class="mb-12">
+    <h2 id="level-80" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      5. The level 80 version and repeat copies
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Mission</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Hand in</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">You get</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">To Usher In the Dawn</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">25 Water Radiant Gems</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Alluvion Lakefront, World Tree (-1690, 1356)</td><td class="px-4 py-2.5 text-[#898989]">Auri and Auri &amp; Shaolong at level 80, partner skill Rank 2.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Auri's Request (repeatable)</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">30 Alluring Bait</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Crystalline Archipelago (-365, -1553)</td><td class="px-4 py-2.5 text-[#898989]">Another pair. Level 75 before the World Tree mission, level 80 after it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The stronger pair waits at the World Tree. You need Auri recruited and the World Tree reached, then 25 Water Radiant Gems handed to Auri at Alluvion Lakefront. Water gems have a short drop list, so plan the hunt: level 80 Azurobe, Faleris Aqua, and Suzaku Aqua in the World Tree each drop 10 to 20 every kill, and two or three kills cover the cost. The same gems feed Pal awakening, where a Water Awakening Crystal takes 50, so budget 25 for Auri before you spend the rest.
+      </p>
+      <p>
+        Repeat copies cost 30 Alluring Bait each, handed to Auri back in the Crystalline Archipelago. The bait is the top fishing tier, unlocked at Technology level 52: one craft makes 3 from 10 High Quality Pal Oil, 1 Cavern Mushroom, 3 Carrots, and 5 Flour, so a repeat pair costs ten crafts, with the oil as the heavy sink. Order matters here too: finish To Usher In the Dawn first, and repeat copies arrive at level 80. A second duo is the practical use, one watering at each of two bases. Beating her tower on Normal also drops Auri's outfit, wearable at the Antique Dresser without losing your armor stats; Hard clears do not count for the drop.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: UNCONFIRMED ===== -->
+  <section class="mb-12">
+    <h2 id="unconfirmed" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      6. What is not confirmed
+    </h2>
+    <ul class="space-y-2 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+      <li><strong class="text-[#fafafa]">Why the mission sometimes needs extra talks:</strong> several walkthroughs report talking to Auri outside the tower a few times before the chain appears, and one co-op guide splits the trigger into two named conversations. The exact trigger is not documented, so this guide tells you to keep talking until it appears.</li>
+      <li><strong class="text-[#fafafa]">Full companion stats:</strong> join level, passives, and work levels are confirmed across game-file data and walkthroughs. Exact HP, Attack, and Defense for both companions are not settled in the sources checked.</li>
+      <li><strong class="text-[#fafafa]">Work levels at level 80:</strong> the World Tree pair arrives at level 80 with partner skill Rank 2. Whether Watering 8 climbs further on the upgraded duo is not confirmed in the sources checked.</li>
+      <li><strong class="text-[#fafafa]">Multiplayer behavior:</strong> whether every player on a server gets their own mission chain and pair is not documented yet. Co-op reports suggest each player tracks their own objectives.</li>
+      <li><strong class="text-[#fafafa]">Companion breeding:</strong> no parents hatch the companion Shaolong. Whether the companion can serve as a breeding parent is enforced in code and unverified, so do not plan a breeding line around it.</li>
+    </ul>
+  </section>
+
+  <!-- ===== SECTION 7: ACTION CLOSING ===== -->
+  <section class="mb-12">
+    <h2 id="first" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      7. What to do first
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        If you cleared Sunreach before 1.1, check your side missions for After a Thousand Autumns, Spring. If it is missing, fly to the Azure Covenant Tower, confirm Hope Springs Eternal is handed in, and talk to Auri outside the entrance until the mission appears. Then run the loop in marker order and report to the citizen when the chain asks.
+      </p>
+      <p>
+        The same day you recruit her, put the duo on watering duty at your plantation base and take solo Auri into your next status-heavy fight. Save 25 Water Radiant Gems from your first World Tree runs for her level 80 pair, and only then spend bait on repeat copies, so every extra pair arrives at 80.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 8: FAQ ===== -->
+  <section class="mb-12">
+    <h2 id="faq" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      8. FAQ
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Sources
+    </h2>
+    <ul class="space-y-2 text-sm text-[#898989] leading-relaxed list-disc pl-5">
+      <li><a href="https://www.palmods.gg/guides/allies/auri" class="text-[#3ecf8e] hover:underline">PalMods, How to recruit Auri &amp; Shaolong</a> (updated 2026-12-15): mission steps, join level 75, Still Waters and Flawless, 25 Water Radiant Gems, 30 Alluring Bait, outfit drop, ten-minute tower limit.</li>
+      <li><a href="https://cardnexus.app/palworld/game/recruit-tower-bosses/auri" class="text-[#3ecf8e] hover:underline">CardNexus, How to Recruit Auri and Shaolong</a> and <a href="https://cardnexus.app/palworld/game/tower-boss-allies" class="text-[#3ecf8e] hover:underline">CardNexus, all 16 allies and passives</a>: step coordinates in order, World Tree spot (-1690, 1356), game-data passive text including the 500% HP recovery and the Dragon party rider bonus.</li>
+      <li><a href="https://gamesomg.com/palworld-recruit-tower-bosses/" class="text-[#3ecf8e] hover:underline">GamesOMG, How to Recruit Tower Bosses</a> and <a href="https://palworldsidebyside.wiki/guides/palworld-side-by-side-tower-boss-companions-passives" class="text-[#3ecf8e] hover:underline">Palworld Side by Side wiki, companion passives</a>: work suitability levels (Watering 8, Gathering 5, Handiwork 3, Mining 3), Pal slot and Palbox behavior, repeat cost and location.</li>
+      <li><a href="https://dailyrespawn.com/article/how-to-recruit-every-tower-boss-in-palworld-1-1-all-8-missions-locations-and-ite" class="text-[#3ecf8e] hover:underline">Daily Respawn, all 8 tower boss missions</a> and <a href="https://powerupgaming.co.uk/2026/12/15/how-to-recruit-tower-bosses-in-palworld-side-by-side-update/" class="text-[#3ecf8e] hover:underline">PowerUpGaming, tower boss recruitment</a>: the talk-to-Auri trigger outside the tower, no-combat chain, pre-1.1 clears not needing a refight.</li>
+      <li><a href="https://paldb.gg/where-to-get/water-radiant-gem/" class="text-[#3ecf8e] hover:underline">paldb.gg, Where to get Water Radiant Gem</a> and <a href="https://palworldcalc.com/items/radiant-gems/" class="text-[#3ecf8e] hover:underline">Palworld Calc, Radiant Gems</a>: level 80 Azurobe, Faleris Aqua, and Suzaku Aqua dropping 10 to 20 gems at 100%, awakening crystal cost. <a href="https://paldb.gg/item/alluring-bait/" class="text-[#3ecf8e] hover:underline">paldb.gg, Alluring Bait</a>: Technology level 52 recipe, 3 per craft. Shaolong image from paldb.gg game-file renders.</li>
+    </ul>
+    <p class="text-xs text-[#898989] leading-relaxed mt-4">
+      First published 2026-12-18. Fan guide, not affiliated with Pocketpair. Numbers checked against the sources above on 2026-12-18.
+    </p>
+  </section>
+
+  <!-- RELATED LINKS -->
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/1.1-update/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Palworld 1.1 Side by Side Update →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          All eight recruitment missions, Radiant Gem costs, Extreme difficulty, and what Zenara gives instead.
+        </p>
+      </a>
+      <a href="/victor-recruitment/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Recruit Victor →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The expensive end of the set: a Shadowbeak handed over for good, for the mutation bonus.
+        </p>
+      </a>
+      <a href="/frostallion-noct-breeding/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Breed Frostallion Noct →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The legendary breeding project your endgame base, now with Watering 8, exists to feed.
+        </p>
+      </a>
+      <a href="/legendary-respawn-time/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Legendary Respawn Time →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Sunreach is also Panthalus country. Sleep to dawn and cycle the field legendaries.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- SHARE SECTION -->
+  <div class="mt-10 bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-8 text-center">
+    <h2 class="text-lg font-normal mb-2">Recruiting Auri this week?</h2>
+    <p class="text-sm text-[#898989] mb-5">Share this with anyone stuck flying around Sunreach looking for a quest giver.</p>
+    <div class="flex justify-center">
+      <ShareButtons title="How to Recruit Auri in Palworld 1.1" />
+    </div>
+    <p class="text-[10px] text-[#4d4d4d] mt-4">Bookmark this page. Report back to the citizen before you fly to the lake.</p>
+  </div>
+</BaseLayout>
