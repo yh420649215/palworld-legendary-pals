@@ -1,0 +1,327 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareButtons from '../modules/seo/ShareButtons.astro';
+
+const faqItems = [
+  {
+    question: 'How do you recruit Saya in Palworld 1.1?',
+    answer: 'Beat Saya and Selyne at the Moonflower Tower on Sakurajima and finish the main mission A Fine Night for a Drink. The side mission Drunk on Freedom starts on its own. Find Saya among the cherry trees near the tower (-597, 206), give her 1 Ice Organ, then 1 Cotton Candy, then talk to the Sakurajima Inhabitant at (-610, 233). Saya and Saya & Selyne both join at level 60.',
+  },
+  {
+    question: 'Why is the Drunk on Freedom mission not showing up?',
+    answer: 'The mission only appears after you finish A Fine Night for a Drink, the main mission tied to beating Saya\'s tower. Winning the tower fight alone is not enough. Hand in the main mission first, then check your side missions. If you beat the tower before 1.1, the chain should already be in your list.',
+  },
+  {
+    question: 'Regular Cotton Candy or Caramel Cotton Candy for Saya?',
+    answer: 'Guides disagree. PalMods, CardNexus, and Palpedia mission data say either one works: regular Cotton Candy from Woolipop or Caramel Cotton Candy from Woolipop Terra. At least one walkthrough insists only the caramel version counts. Caramel is the safe choice, since every source agrees she accepts it.',
+  },
+  {
+    question: 'Where do I get an Ice Organ and Cotton Candy?',
+    answer: 'Ice Organs drop from Ice Pals such as Penking and Pengullet. Cotton Candy comes from Woolipop, dropped in the wild and produced at a Ranch; Caramel Cotton Candy comes from Woolipop Terra. Both items are cheap to stockpile before you climb the tower.',
+  },
+  {
+    question: 'What level does Saya join at?',
+    answer: 'Both companions join at level 60: Saya on her own and Saya & Selyne as a pair. The World Tree version from Defying Eternity joins at level 80 with partner skill Rank 2.',
+  },
+  {
+    question: 'Saya or Saya & Selyne: which one should I use?',
+    answer: 'Carry solo Saya in your party for Moonflower Blade: your melee attacks always crit and cost no Stamina while she fights beside you. The duo\'s Lunatic Bloom adds 20% melee damage and 20% melee attack speed instead, and the duo is the stronger base worker with Handiwork 7 and Medicine Production 6. Both give you 15% movement speed at night, and that bonus does not stack.',
+  },
+  {
+    question: 'How do you get the level 80 Saya?',
+    answer: 'Recruit Saya first, reach the World Tree, then find her there near the Gilded City Ruins Watchtower (-1905, 1412) and hand over 25 Neutral Radiant Gems for Defying Eternity. Neutral gems are the trap here: Selyne is Dark, but Saya wants Neutral.',
+  },
+  {
+    question: 'Can you recruit Saya more than once?',
+    answer: 'Yes. Saya\'s Request is repeatable: bring 30 Salt-Grilled Skutlass and she joins again. After you finish the World Tree mission, repeat copies come at level 80.',
+  },
+];
+---
+
+<BaseLayout
+  title="How to Recruit Saya in Palworld 1.1"
+  description="Recruit Saya and Selyne in Palworld 1.1: Drunk on Freedom steps, the Ice Organ and Cotton Candy, Moonflower Blade, and the Lv 80 World Tree version."
+  datePublished="2026-12-17"
+  dateModified="2026-12-17"
+>
+  <!-- HEADER / HERO -->
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        How to Recruit <span class="text-[#3ecf8e]">Saya</span> in Palworld 1.1
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Palworld 1.1</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">Recruitment</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Saya is the cheapest tower boss to recruit and one of the strongest to carry. Her chain asks for one Ice Organ and one Cotton Candy, no rematch, and in return your melee attacks always crit and cost no Stamina while she fights beside you. If your chests already hold both items, this is a five-minute errand.
+    </p>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR</p>
+      <ul class="space-y-1.5 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+        <li><strong class="text-[#fafafa]">Mission:</strong> Drunk on Freedom, granted automatically after you beat Saya's tower and finish A Fine Night for a Drink.</li>
+        <li><strong class="text-[#fafafa]">The ask:</strong> 1 Ice Organ, then 1 Cotton Candy, handed to Saya among the cherry trees at Moonflower Tower (-597, 206). Caramel Cotton Candy is the safe pick.</li>
+        <li><strong class="text-[#fafafa]">No rematch:</strong> talk to the Sakurajima Inhabitant at (-610, 233) and both companions join at level 60.</li>
+        <li><strong class="text-[#fafafa]">Two recruits:</strong> solo Saya carries Moonflower Blade (melee always crits, no Stamina cost); the Saya &amp; Selyne duo carries Lunatic Bloom (+20% melee damage and speed). Both give +15% movement speed at night.</li>
+        <li><strong class="text-[#fafafa]">Level 80 version:</strong> 25 Neutral Radiant Gems at the World Tree (-1905, 1412), partner skill Rank 2. Neutral, not Dark.</li>
+        <li><strong class="text-[#fafafa]">Repeat copies:</strong> Saya's Request trades 30 Salt-Grilled Skutlass for another pair, as often as you like.</li>
+      </ul>
+    </div>
+    <div class="w-full bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden mt-6">
+      <img
+        src="/images/saya-recruitment.webp"
+        alt="Saya with her pink rifle standing back to back with Zoe in Palworld 1.1 Side by Side"
+        class="w-full h-auto"
+        loading="eager"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">Saya (right, pink rifle) back to back with Zoe. Both are recruitable in 1.1. Image: Pocketpair.</p>
+  </section>
+
+  <!-- ===== SECTION 1: REQUIREMENTS ===== -->
+  <section class="mb-12">
+    <h2 id="requirements" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      1. What you need before the mission appears
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Recruitment in 1.1 follows one pattern for every tower boss. Beat the boss in their tower, finish the main mission tied to that tower, and the recruitment side mission lands in your mission list on its own. For Saya that main mission is A Fine Night for a Drink, tied to the Moonflower Tower on Sakurajima. Talk to her before that point and she tells you to get lost.
+      </p>
+      <p>
+        Saya sits sixth in the tower order, after Victor and before Bjorn, and her pair joins at level 60. The tower fight itself is level 55 on Normal. Hard mode is optional for recruitment, and the tower battle keeps its ten-minute limit either way. If you cleared the Moonflower Tower before 1.1, check your side missions first: the chain should already be waiting, with no second tower fight needed.
+      </p>
+      <p>
+        One boss stays out of the system. Zenara has no recruitment chain; beating her starts a mission that pays out an Astralym Egg instead. The eight who do join are Zoe, Lily, Axel, Marcus, Victor, Saya, Bjorn, and Auri, each with their partner Pal. The full 1.1 picture is in our <a href="/1.1-update/" class="text-[#3ecf8e] hover:underline">Side by Side update guide</a>, and the previous boss in the order is covered in our <a href="/victor-recruitment/" class="text-[#3ecf8e] hover:underline">Victor recruitment guide</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: STEPS ===== -->
+  <section class="mb-12">
+    <h2 id="steps" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      2. Drunk on Freedom, step by step
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Step</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">What happens</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1. Find Saya</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Moonflower Tower (-597, 206)</td><td class="px-4 py-2.5 text-[#898989]">Track Drunk on Freedom and look among the cherry trees around the tower. Talk to Saya.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">2. Ice Organ</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Same spot</td><td class="px-4 py-2.5 text-[#898989]">Hand over 1 Ice Organ first. The order matters: the sweet comes second.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">3. Something sweet</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Same spot</td><td class="px-4 py-2.5 text-[#898989]">Talk to her again and hand over 1 Cotton Candy. Caramel Cotton Candy is accepted by every source.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">4. Finish</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Sakurajima Inhabitant (-610, 233)</td><td class="px-4 py-2.5 text-[#898989]">Follow the marker northwest and finish the conversation. Saya shows up, and both companions join at level 60.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Both items are stockpile goods. Ice Organs drop from Ice Pals, with Penking and Pengullet the reliable farms. Cotton Candy comes from Woolipop, which drops it in the wild and produces it at a Ranch, so a Woolipop in the ranch keeps a stack ready. Caramel Cotton Candy comes from Woolipop Terra the same way. Bring both items in your inventory before you fly to Sakurajima and the whole chain is two conversations.
+      </p>
+      <p>
+        The one disputed point is which Cotton Candy counts. PalMods, CardNexus, and Palpedia's mission data all say regular Cotton Candy works and the caramel version also works. One walkthrough warns that regular Cotton Candy will not satisfy her and only Caramel Cotton Candy from Woolipop Terra counts. Every source agrees on caramel, so carry caramel and skip the argument. If you only have the regular kind, try it first; the worst case is a trip to a Woolipop Terra.
+      </p>
+    </div>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">The mistake that wastes the trip</p>
+      <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+        Players beat the tower, fly back with the items, and Saya will not talk. The missing piece is A Fine Night for a Drink: the main mission has to be finished and handed in before Drunk on Freedom exists. If the chain is missing, check your main missions before you check the map. And if the mission finished but no companion appeared, look in your Palbox; recruits go there when your party is full.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: WHAT YOU GET ===== -->
+  <section class="mb-12">
+    <h2 id="companions" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      3. What joins you: two companions, two passives
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Finishing the chain unlocks two separate companions. Both behave like Pals: each takes a party slot when summoned, lives in the Palbox, and can be assigned to a base. Both passives buff you rather than the Pal, and both pay out at night, which fits a boss whose whole theme is the moon.
+    </p>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Companion</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Joins at</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Passive</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Work suitability</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Saya</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 60</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">Moonflower Blade.</span> While she fights beside you, your melee attacks always crit and cost no Stamina. Your movement speed +15% at night.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Watering 3, Handiwork 3</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/selyne.webp" alt="Selyne" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Saya &amp; Selyne</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 60</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">Lunatic Bloom.</span> Your melee damage +20% and melee attack speed +20%. Your movement speed +15% at night, does not stack with Moonflower Blade.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Handiwork 7, Medicine Production 6, Transporting 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Solo Saya is the combat pick. Guaranteed melee crits with no Stamina cost turn a katana or sword build into a permanent combo, and nothing else in the game grants either half of that. The duo trades the crit guarantee for flat +20% melee damage and attack speed, which stacks more predictably with a crit build you already own. You cannot run both companions for double night speed; the 15% bonus does not stack.
+      </p>
+      <p>
+        At a base the duo is the standout. Handiwork 7 is among the highest crafting levels any Pal reaches, and Medicine Production 6 covers your medicine line, with Transporting 3 on top. Solo Saya's Watering 3 and Handiwork 3 are filler by comparison. The practical split: solo Saya rides in your party, the duo works the base, and repeat copies cover a second base.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: WHY SAYA MATTERS ===== -->
+  <section class="mb-12">
+    <h2 id="value" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      4. Why Saya matters: cheapest chain, real payoff
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Compare the errands. Victor costs you a Shadowbeak for good plus a tower rematch. Bjorn sends you on three predator hunts across Feybreak. Saya asks for two items most bases already stockpile and a short walk to a villager. Among the eight chains, hers is the shortest, which makes her the natural first recruit once her tower is down, and a level 60 pair with a Handiwork 7 worker is a serious base upgrade for that price.
+      </p>
+      <p>
+        The melee passives are the other half of the value. Melee builds live and die on Stamina, and Moonflower Blade removes the cost entirely while making every swing a crit. Lunatic Bloom's +20% damage and speed is the steadier option for players whose weapons already crit often. Either way, Saya is the recruit who changes how you fight, where <a href="/victor-recruitment/" class="text-[#3ecf8e] hover:underline">Victor</a> changes how your base breeds.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: LEVEL 80 AND REPEATS ===== -->
+  <section class="mb-12">
+    <h2 id="level-80" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      5. The level 80 version and repeat copies
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Mission</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Hand in</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">You get</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Defying Eternity</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">25 Neutral Radiant Gems</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">World Tree (-1905, 1412)</td><td class="px-4 py-2.5 text-[#898989]">Saya and Saya &amp; Selyne at level 80, partner skill Rank 2.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Saya's Request (repeatable)</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">30 Salt-Grilled Skutlass</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Moonflower Tower (-597, 206)</td><td class="px-4 py-2.5 text-[#898989]">Another pair. Level 60 before the World Tree mission, level 80 after it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The stronger pair waits at the World Tree, east of the Celesdir boss in the ruins near the Gilded City Ruins Watchtower. You need Saya recruited and the World Tree reached, then 25 Neutral Radiant Gems handed over for Defying Eternity. Saya is the element trap of the set: Selyne reads as a Dark Pal, and the gems she wants are Neutral. The gems drop from World Tree Pals in the Pal's own element, so farm Neutral Pals there, and remember the same gems feed Pal awakening. Budget Saya's 25 before you spend the rest.
+      </p>
+      <p>
+        Order matters for repeat copies. Saya's Request hands over another pair for 30 Salt-Grilled Skutlass, as often as you want, and after the World Tree mission those copies arrive at level 80. Finish Defying Eternity first, then farm Skutlass. A second duo at a second base is the practical use, since Handiwork 7 crafters are worth duplicating. Beating the tower on Normal also drops Saya's outfit every time, wearable at the Antique Dresser without losing your armor stats; Hard clears do not count for the outfit.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: UNCONFIRMED ===== -->
+  <section class="mb-12">
+    <h2 id="unconfirmed" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      6. What is not confirmed
+    </h2>
+    <ul class="space-y-2 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+      <li><strong class="text-[#fafafa]">Regular Cotton Candy:</strong> most sources, including mission data, say regular Cotton Candy from Woolipop works. One walkthrough says only Caramel Cotton Candy from Woolipop Terra counts. Until a hotfix note or wider testing settles it, caramel is the safe carry.</li>
+      <li><strong class="text-[#fafafa]">Full companion stats:</strong> join level, passives, and work levels are confirmed across game-file data and walkthroughs. Exact HP, Attack, and Defense for both companions, and whether the duo can be ridden like a wild Selyne, are not settled in the sources checked.</li>
+      <li><strong class="text-[#fafafa]">Work levels at level 80:</strong> the World Tree pair arrives at level 80 with partner skill Rank 2. Whether the duo's Handiwork 7 and Medicine Production 6 rise further at level 80 is not documented yet.</li>
+      <li><strong class="text-[#fafafa]">Multiplayer behavior:</strong> whether every player on a server gets their own mission chain and pair is not documented yet. Co-op guides suggest each player tracks their own objectives, so bring an Ice Organ and a Cotton Candy each.</li>
+      <li><strong class="text-[#fafafa]">Companion breeding:</strong> no parents hatch the companion Selyne. Whether the companion can serve as a breeding parent is unverified, so do not plan a breeding line around it.</li>
+    </ul>
+  </section>
+
+  <!-- ===== SECTION 7: ACTION CLOSING ===== -->
+  <section class="mb-12">
+    <h2 id="first" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      7. What to do first
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        If you have beaten Saya's tower already, check A Fine Night for a Drink in your main missions and hand it in. That single step is what makes Drunk on Freedom appear. Then put 1 Ice Organ and 1 Caramel Cotton Candy in your inventory before you fly, so Sakurajima is one trip: cherry trees at (-597, 206), villager at (-610, 233), done.
+      </p>
+      <p>
+        The same day, split the pair. Solo Saya goes in your party for the melee crits, and the duo goes to your crafting base for Handiwork 7. Save 25 Neutral Radiant Gems from your first World Tree runs for her level 80 pair, and only then start trading Salt-Grilled Skutlass for repeat copies.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 8: FAQ ===== -->
+  <section class="mb-12">
+    <h2 id="faq" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      8. FAQ
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Sources
+    </h2>
+    <ul class="space-y-2 text-sm text-[#898989] leading-relaxed list-disc pl-5">
+      <li><a href="https://www.palmods.gg/guides/allies/saya" class="text-[#3ecf8e] hover:underline">PalMods, How to recruit Saya &amp; Selyne</a> (updated 2026-12-15): mission steps, join level 60, both passives, Defying Eternity at 25 Neutral Radiant Gems, 30 Salt-Grilled Skutlass, outfit drop, ten-minute tower limit.</li>
+      <li><a href="https://palpedia.com/guides/tower-boss-companions" class="text-[#3ecf8e] hover:underline">Palpedia, Tower Boss Companions</a>: game-file data for mission names, the Neutral gem requirement, repeatable requests, and passive text.</li>
+      <li><a href="https://cardnexus.app/palworld/game/recruit-tower-bosses/saya" class="text-[#3ecf8e] hover:underline">CardNexus, Saya recruitment</a> and <a href="https://gamesomg.com/palworld-recruit-tower-bosses/" class="text-[#3ecf8e] hover:underline">GamesOMG, How to Recruit Tower Bosses</a>: step coordinates (-597, 206) and (-610, 233), World Tree spot (-1905, 1412), join level 60.</li>
+      <li><a href="https://palworldsidebyside.wiki/guides/palworld-side-by-side-tower-boss-companions-passives" class="text-[#3ecf8e] hover:underline">Palworld Side by Side Wiki, companion passives</a>: work suitability levels for both forms, from 1.1 build data published by PalMods.</li>
+      <li><a href="https://timesaver.gg/blog/palworld-recruit-tower-bosses" class="text-[#3ecf8e] hover:underline">TimeSaver, all 8 tower boss quests</a> and <a href="https://games.gg/palworld/guides/how-to-recruit-all-eight-tower-bosses/" class="text-[#3ecf8e] hover:underline">games.gg, tower boss guide</a>: Ice Organ and Cotton Candy sources, and the disagreement over regular versus caramel Cotton Candy. Selyne image from paldb.gg game-file renders.</li>
+    </ul>
+    <p class="text-xs text-[#898989] leading-relaxed mt-4">
+      First published 2026-12-17. Fan guide, not affiliated with Pocketpair. Numbers checked against the sources above on 2026-12-17.
+    </p>
+  </section>
+
+  <!-- RELATED LINKS -->
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/1.1-update/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Palworld 1.1 Side by Side Update →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          All eight recruitment missions, Radiant Gem costs, Extreme difficulty, and what Zenara gives instead.
+        </p>
+      </a>
+      <a href="/victor-recruitment/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Recruit Victor →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The boss before Saya in tower order, and the mutation bonus his recruitment unlocks.
+        </p>
+      </a>
+      <a href="/frostallion-noct-breeding/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Breed Frostallion Noct →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The only legendary that can hatch with Lucky, and the pairs that produce it.
+        </p>
+      </a>
+      <a href="/breeding-cheat-sheet/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Legendary Pal Breeding Cheat Sheet →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Breed power, exclusive passives, and breeding rules for all 7 legendaries in one table.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- SHARE SECTION -->
+  <div class="mt-10 bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-8 text-center">
+    <h2 class="text-lg font-normal mb-2">Recruiting Saya this week?</h2>
+    <p class="text-sm text-[#898989] mb-5">Share this with your guild before someone flies to Sakurajima without the Cotton Candy.</p>
+    <div class="flex justify-center">
+      <ShareButtons title="How to Recruit Saya in Palworld 1.1" />
+    </div>
+    <p class="text-[10px] text-[#4d4d4d] mt-4">Bookmark this page. Caramel is the safe carry.</p>
+  </div>
+</BaseLayout>
