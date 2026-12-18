@@ -1,0 +1,328 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareButtons from '../modules/seo/ShareButtons.astro';
+
+const faqItems = [
+  {
+    question: 'How do you recruit Lily in Palworld 1.1?',
+    answer: 'Beat Lily and Lyleen at the Free Pal Alliance Tower and finish the main mission Thou Shalt Not Harm Pals. The side mission Thou Shalt Not Deceive Thyself starts on its own. Talk to the Bamboo Grove Inhabitant outside the tower (37, -307), find Lily in Cinnamoth Forest (-69, -273), help her fight the ambush at Investigator\'s Fork (-218, -207), follow Lyleen to the Bamboo Groves camp (-223, -138) and the grove clearing (-259, -155), then return to the camp. Lily and Lily & Lyleen both join at level 25.',
+  },
+  {
+    question: 'Why is the Thou Shalt Not Deceive Thyself mission not showing up?',
+    answer: 'The mission appears after you finish Thou Shalt Not Harm Pals, the main mission tied to beating Lily\'s tower. Winning the tower fight alone is not enough. Hand in the main mission, then check your side missions and talk to the Bamboo Grove Inhabitant outside the tower entrance at (37, -307). If you beat the tower before 1.1, the mission is already in your side mission list.',
+  },
+  {
+    question: 'What level does Lily join at?',
+    answer: 'Both companions join at level 25: Lily on her own and Lily & Lyleen as a pair. Some tables list level 20 for Lily, but that is the tower fight level. The World Tree version from Upholding Promises joins at level 80 with partner skill Rank 2.',
+  },
+  {
+    question: 'Lily or Lily & Lyleen: which one should I use?',
+    answer: 'Use the duo almost everywhere. Lily & Lyleen carries Loving Encouragement, which gives a healed target 50% extra Attack for 30 seconds, and works four base jobs at level 5. Solo Lily deals 150% more damage to humans but almost none to Pals, so she is a specialist for human enemies and a Planting 3, Handiwork 3 worker.',
+  },
+  {
+    question: 'Does Lily take up a party slot?',
+    answer: 'Yes. Both companions take the same slot as any other Pal when summoned, live in the Palbox, and can be assigned to a base. If your party is full when the mission ends, they go to the Palbox.',
+  },
+  {
+    question: 'How do you get the level 80 Lily?',
+    answer: 'Recruit Lily first, reach the World Tree, then find her near Shinespore Root at (-1935, 1156) and hand over 25 Grass Radiant Gems for Upholding Promises. You get the pair again at level 80 with partner skill Rank 2 and higher work levels.',
+  },
+  {
+    question: 'Can you recruit Lily more than once?',
+    answer: 'Yes. Lily\'s Request is repeatable: bring her 50 Beautiful Flowers and another pair joins. After you finish the World Tree mission, repeat copies come at level 80, so do Upholding Promises before farming flowers.',
+  },
+];
+---
+
+<BaseLayout
+  title="How to Recruit Lily in Palworld 1.1"
+  description="Recruit Lily and Lyleen in Palworld 1.1: Thou Shalt Not Deceive Thyself steps and coordinates, both passives, base work levels, and Lv 80 World Tree version."
+  datePublished="2026-12-18"
+  dateModified="2026-12-18"
+>
+  <!-- HEADER / HERO -->
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        How to Recruit <span class="text-[#3ecf8e]">Lily</span> in Palworld 1.1
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Palworld 1.1</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">Recruitment</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Lily is the easiest tower boss to recruit and one of the best base workers in the update. Her chain asks for no items and no rematch: you track Lyleen through the bamboo groves, win one ambush fight beside her, and talk it out. The duo that joins works Planting, Handiwork, Gathering, and Medicine Production all at level 5.
+    </p>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR</p>
+      <ul class="space-y-1.5 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+        <li><strong class="text-[#fafafa]">Mission:</strong> Thou Shalt Not Deceive Thyself, granted automatically after you beat Lily's tower and finish Thou Shalt Not Harm Pals.</li>
+        <li><strong class="text-[#fafafa]">The ask:</strong> follow Lyleen's trail from Cinnamoth Forest to Investigator's Fork and win the ambush fight. Nothing to hand over.</li>
+        <li><strong class="text-[#fafafa]">Two recruits at level 25:</strong> solo Lily (Defender's Verdict, +150% damage to humans) and Lily &amp; Lyleen (Loving Encouragement, healed target gains +50% Attack for 30 seconds).</li>
+        <li><strong class="text-[#fafafa]">Base value:</strong> the duo covers Planting 5, Handiwork 5, Gathering 5, and Medicine Production 5 in one slot.</li>
+        <li><strong class="text-[#fafafa]">Level 80 version:</strong> 25 Grass Radiant Gems near Shinespore Root (-1935, 1156) at the World Tree, partner skill Rank 2.</li>
+        <li><strong class="text-[#fafafa]">Repeat copies:</strong> Lily's Request trades 50 Beautiful Flowers for another pair, as often as you like.</li>
+      </ul>
+    </div>
+    <div class="w-full bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden mt-6">
+      <img
+        src="/images/lily-recruitment.webp"
+        alt="The eight recruitable tower bosses in Palworld 1.1 Side by Side key art, Lily in green near the center"
+        class="w-full h-auto"
+        loading="eager"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">All eight tower bosses can join you in 1.1. Lily is the one in green near the center, Lyleen above her. Image: Pocketpair.</p>
+  </section>
+
+  <!-- ===== SECTION 1: REQUIREMENTS ===== -->
+  <section class="mb-12">
+    <h2 id="requirements" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      1. What you need before the mission appears
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Recruitment in 1.1 follows one pattern for every tower boss. Beat the boss in their tower, finish the main mission tied to that tower, and the recruitment side mission lands in your mission list on its own. For Lily that main mission is Thou Shalt Not Harm Pals. There is nothing to trigger before that point, and the Bamboo Grove Inhabitant outside the tower has nothing for you until the main mission is handed in.
+      </p>
+      <p>
+        Lily sits second in the tower order, after Zoe and before Axel, and her pair joins at level 25. The tower fight itself is level 20, which is why some tables list 20 next to her name. Hard mode is optional for recruitment, and the tower battle keeps its ten-minute limit either way. If you cleared the tower before 1.1, you do not need to fight her again: the mission waits in your side mission list.
+      </p>
+      <p>
+        One boss stays out of the system. Zenara has no recruitment chain; beating her starts a mission that pays out an Astralym Egg instead. The eight who do join are Zoe, Lily, Axel, Marcus, Victor, Saya, Bjorn, and Auri, each with their partner Pal. The full 1.1 picture is in our <a href="/1.1-update/" class="text-[#3ecf8e] hover:underline">Side by Side update guide</a>, and the most valuable chain of the eight is <a href="/victor-recruitment/" class="text-[#3ecf8e] hover:underline">Victor's</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: STEPS ===== -->
+  <section class="mb-12">
+    <h2 id="steps" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      2. Thou Shalt Not Deceive Thyself, step by step
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Step</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">What happens</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1. Villager</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Free Pal Alliance Tower (37, -307)</td><td class="px-4 py-2.5 text-[#898989]">Talk to the Bamboo Grove Inhabitant outside the tower, then follow the marker west.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">2. Find Lily</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Cinnamoth Forest (-69, -273)</td><td class="px-4 py-2.5 text-[#898989]">Lyleen left Lily after your tower fight. Talk to her to start the search.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">3. Ambush</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Investigator's Fork (-218, -207)</td><td class="px-4 py-2.5 text-[#898989]">Follow the trail and defeat or capture both attackers beside Lily, a Black Marketeer and a Free Pal Alliance Adjudicator.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">4. Camp</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Bamboo Groves camp (-223, -138)</td><td class="px-4 py-2.5 text-[#898989]">Catch up to Lyleen at the camp, then keep following the marker deeper into the grove.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">5. Clearing</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Grove clearing (-259, -155)</td><td class="px-4 py-2.5 text-[#898989]">Talk to Lily, then return to the Bamboo Grove Inhabitant at the camp. Both companions join at level 25.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The ambush at Investigator's Fork is the only combat in the chain, and Lily fights beside you. The tracker counts two enemies. Bring whatever you used for the tower; at this point in the game the fight is short. Capturing the attackers works as well as defeating them, according to the walkthroughs that tested both.
+      </p>
+      <p>
+        Everything else is walking and talking. The coordinates above agree across walkthroughs to within a map unit or two, and the mission marker leads you at each leg, so the table is a backup for when the marker hides behind terrain. Compare the cost with the other chains: Victor takes a Shadowbeak off you for good, Saya wants two items, and Lily wants a walk in the woods.
+      </p>
+    </div>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">The mistake that wastes the trip</p>
+      <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+        Players beat the tower, fly back, and find no mission and no villager dialogue. The missing piece is Thou Shalt Not Harm Pals: the main mission has to be finished and handed in before Thou Shalt Not Deceive Thyself exists. If the chain is missing, check your main missions before you check the map.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: WHAT YOU GET ===== -->
+  <section class="mb-12">
+    <h2 id="companions" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      3. What joins you: two companions, two passives
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Finishing the chain unlocks two separate companions. Both behave like Pals: each takes a party slot when summoned, lives in the Palbox, and can be assigned to a base. The human and the duo carry different passives, and for Lily the gap between them is wide.
+    </p>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Companion</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Joins at</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Passive</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Work suitability</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Lily</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 25</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">Defender's Verdict.</span> Damage to humans +150%. Damage to Pals severely reduced.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Planting 3, Handiwork 3</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/lyleen.webp" alt="Lyleen" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Lily &amp; Lyleen</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 25</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">Loving Encouragement.</span> The partner skill heal grants the target +50% Attack for 30 seconds. Damage to humans +100%.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Planting 5, Handiwork 5, Gathering 5, Medicine Production 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The duo is the recruit you will actually use. Loving Encouragement turns Lyleen's heal into an attack buff: heal your main attacker before a burst window and it hits 50% harder for 30 seconds. The duo also deals double damage to humans, which covers raids and human camps, and the companion Lyleen carries the stat boosts companion Pals get over wild ones. No breeding pair hatches the companion version.
+      </p>
+      <p>
+        Solo Lily is a specialist with a hard limit. Defender's Verdict gives her 150% more damage against humans and guts her damage against Pals, so she belongs in fights against people and nowhere near a Pal boss. At a base she plants and crafts at level 3, useful early and outclassed later by her own duo.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: WHY LILY MATTERS ===== -->
+  <section class="mb-12">
+    <h2 id="value" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      4. Why Lily matters: four jobs at level 5
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Base slots are the real currency of the midgame, and Lily &amp; Lyleen spends one slot on four jobs. Planting 5 keeps the farm planted, Gathering 5 harvests it, Handiwork 5 crafts, and Medicine Production 5 covers the medicine bench, a job most bases staff badly. Companions ranked by work value put her near the top of the eight for exactly this spread. Auri and Bjorn beat her in single jobs, Watering 8 and Cooling 8, and neither covers four.
+      </p>
+      <p>
+        The timing helps as much as the numbers. Lily unlocks at the second tower, long before the endgame Pals that normally fill these roles, and her chain costs nothing. A level 25 duo with four level 5 jobs carries a base through the stretch where your wild catches are still level 3 workers. When the World Tree version raises her work levels further, she stays on the roster instead of retiring.
+      </p>
+      <p>
+        In combat she is a support pick. The heal-to-attack-buff loop suits boss fights where your damage Pal takes chip damage between bursts, and double damage to humans makes her a safe bring for Free Pal Alliance camps. She will not out-damage a legendary, and she is not meant to. For that slot, see the <a href="/best-legendary-pals/" class="text-[#3ecf8e] hover:underline">legendary tier list</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: LEVEL 80 AND REPEATS ===== -->
+  <section class="mb-12">
+    <h2 id="level-80" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      5. The level 80 version and repeat copies
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Mission</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Hand in</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">You get</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Upholding Promises</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">25 Grass Radiant Gems</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Shinespore Root, World Tree (-1935, 1156)</td><td class="px-4 py-2.5 text-[#898989]">Lily and Lily &amp; Lyleen at level 80, partner skill Rank 2, work levels raised.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Lily's Request (repeatable)</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">50 Beautiful Flowers</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Cinnamoth Forest (-69, -273)</td><td class="px-4 py-2.5 text-[#898989]">Another pair. Level 25 before the World Tree mission, level 80 after it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The stronger pair waits at the World Tree. You need Lily recruited and the World Tree reached, then 25 Grass Radiant Gems handed to Lily near Shinespore Root. The gems drop from World Tree Pals in the Pal's own element, so Grass Pals there are your source. The same gems feed Pal awakening, so budget 25 for Lily before you spend the rest. One guide lists her World Tree spot in local map coordinates instead of world coordinates; the Shinespore Root landmark is the reliable part.
+      </p>
+      <p>
+        Order matters for repeat copies. Lily's Request hands over another pair for 50 Beautiful Flowers, as often as you want, and after the World Tree mission those copies arrive at level 80. Finish Upholding Promises first, then farm flowers. Extra duos are worth it for Lily in a way they are not for every boss: a second Lily &amp; Lyleen staffs a second base with the same four level 5 jobs. Beating the tower on Normal also drops Lily's outfit every time, wearable at the Antique Dresser without losing your armor stats. Hard clears do not count for the outfit.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: UNCONFIRMED ===== -->
+  <section class="mb-12">
+    <h2 id="unconfirmed" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      6. What is not confirmed
+    </h2>
+    <ul class="space-y-2 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+      <li><strong class="text-[#fafafa]">Level 80 work levels:</strong> one game-file summary puts the awakened duo at Planting 8, Gathering 8, Handiwork 5, and Medicine Production 6, with solo Lily at Planting 4 and Handiwork 4. No second source confirms the +3 jumps yet, so this guide says only that work levels rise.</li>
+      <li><strong class="text-[#fafafa]">Full companion stats:</strong> join level, passives, and work levels are confirmed across game-file data and walkthroughs. Exact HP, Attack, and Defense for both companions, and whether the duo can be ridden like a wild Lyleen, are not settled in the sources checked.</li>
+      <li><strong class="text-[#fafafa]">Beautiful Flower sources:</strong> the 50-flower cost is confirmed everywhere. Where to farm the flowers efficiently is not covered by the recruitment guides checked, so check the item entry in your own game before a long gather run.</li>
+      <li><strong class="text-[#fafafa]">Capturing Lily mid-mission:</strong> one guide says Lily can be captured during step 2 of her chain. Whether that breaks the chain, and what you keep if it works, is unverified. Do not throw spheres at her on a save you care about.</li>
+      <li><strong class="text-[#fafafa]">Multiplayer behavior:</strong> whether every player on a server gets their own mission chain and pair is not documented yet. Co-op reports suggest each player tracks their own objectives.</li>
+      <li><strong class="text-[#fafafa]">Companion breeding:</strong> no parents hatch the companion Lyleen. Whether the companion can serve as a breeding parent is enforced in code and unverified, so do not plan a breeding line around it.</li>
+    </ul>
+  </section>
+
+  <!-- ===== SECTION 7: ACTION CLOSING ===== -->
+  <section class="mb-12">
+    <h2 id="first" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      7. What to do first
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        If you have beaten Lily's tower already, check Thou Shalt Not Harm Pals in your main missions and hand it in. That single step is what makes Thou Shalt Not Deceive Thyself appear. Then talk to the villager at (37, -307) and walk the trail in one trip; the whole chain fits in one session.
+      </p>
+      <p>
+        If the mission is already active, follow the marker and bring your tower team for the ambush. The moment the duo joins, assign Lily &amp; Lyleen to your main base and let her take over planting, harvesting, crafting, and medicine. Save 25 Grass Radiant Gems from your first World Tree runs for her level 80 pair, and only then start gathering Beautiful Flowers for copies.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 8: FAQ ===== -->
+  <section class="mb-12">
+    <h2 id="faq" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      8. FAQ
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Sources
+    </h2>
+    <ul class="space-y-2 text-sm text-[#898989] leading-relaxed list-disc pl-5">
+      <li><a href="https://www.palmods.gg/guides/allies/lily" class="text-[#3ecf8e] hover:underline">PalMods, How to recruit Lily &amp; Lyleen</a> (updated 2026-12-15): mission steps, join level 25, both passives, 25 Grass Radiant Gems, 50 Beautiful Flowers, outfit drop, ten-minute tower limit.</li>
+      <li><a href="https://cardnexus.app/palworld/game/recruit-tower-bosses/lily" class="text-[#3ecf8e] hover:underline">CardNexus, Lily recruitment</a> and <a href="https://gamesomg.com/palworld-recruit-tower-bosses/" class="text-[#3ecf8e] hover:underline">GamesOMG, How to Recruit Tower Bosses</a>: step coordinates (37, -307), (-69, -273), (-218, -207), (-223, -138), (-259, -155), World Tree spot (-1935, 1156), party slot and Palbox behavior.</li>
+      <li><a href="https://palworldsidebyside.wiki/guides/palworld-side-by-side-tower-boss-companions-passives" class="text-[#3ecf8e] hover:underline">Palworld Side by Side Wiki, companion passives</a>: work suitability levels from 1.1 build data published by PalMods, Lily Planting 3 and Handiwork 3, duo four jobs at level 5.</li>
+      <li><a href="https://dailyrespawn.com/article/how-to-recruit-every-tower-boss-in-palworld-1-1-all-8-missions-locations-and-ite" class="text-[#3ecf8e] hover:underline">Daily Respawn, all 8 tower boss missions</a> and <a href="https://cixgaming.com/articles/palworld-recruit-tower-bosses/" class="text-[#3ecf8e] hover:underline">CixGaming, recruit tower bosses</a>: the ambush attackers, chain order, and Shinespore Root location.</li>
+      <li><a href="https://palworldcenter.com/game/guides/recruit-tower-bosses" class="text-[#3ecf8e] hover:underline">Palworld Center, recruit tower bosses</a>: awakened work level claims and the mid-mission capture note, both flagged as unconfirmed above. Lyleen image from paldb.gg game-file renders.</li>
+    </ul>
+    <p class="text-xs text-[#898989] leading-relaxed mt-4">
+      First published 2026-12-18. Fan guide, not affiliated with Pocketpair. Numbers checked against the sources above on 2026-12-18.
+    </p>
+  </section>
+
+  <!-- RELATED LINKS -->
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/1.1-update/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Palworld 1.1 Side by Side Update →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          All eight recruitment missions, Radiant Gem costs, Extreme difficulty, and what Zenara gives instead.
+        </p>
+      </a>
+      <a href="/victor-recruitment/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Recruit Victor →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The chain that costs you a Shadowbeak, and the mutation bonus that pays it back.
+        </p>
+      </a>
+      <a href="/best-legendary-pals/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Best Legendary Pals Tier List →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The damage dealers Lily's heal buff exists to support.
+        </p>
+      </a>
+      <a href="/breeding-cheat-sheet/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Legendary Pal Breeding Cheat Sheet →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Breed power, exclusive passives, and breeding rules for all 7 legendaries in one table.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- SHARE SECTION -->
+  <div class="mt-10 bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-8 text-center">
+    <h2 class="text-lg font-normal mb-2">Recruiting Lily this week?</h2>
+    <p class="text-sm text-[#898989] mb-5">Share this with your guild before someone farms flowers for a level 25 copy.</p>
+    <div class="flex justify-center">
+      <ShareButtons title="How to Recruit Lily in Palworld 1.1" />
+    </div>
+    <p class="text-[10px] text-[#4d4d4d] mt-4">Bookmark this page. The bamboo grove marker hides behind terrain.</p>
+  </div>
+</BaseLayout>
