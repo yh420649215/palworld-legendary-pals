@@ -1,0 +1,332 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareButtons from '../modules/seo/ShareButtons.astro';
+
+const faqItems = [
+  {
+    question: 'How do you recruit Victor in Palworld 1.1?',
+    answer: 'Beat Victor and Shadowbeak at the PAL Genetic Research Unit Tower and finish the main mission Interspecies Experiments. The side mission Subject Under Observation starts on its own. Talk to the researcher outside the tower (-148, 451), meet Victor in the Astral Mountains (-301, 447), catch a Shadowbeak at the No. 3 Wildlife Sanctuary, hand it over, win the tower rematch, and talk to Victor outside the tower entrance. Victor and Victor & Shadowbeak both join at level 55.',
+  },
+  {
+    question: 'Why is the Subject Under Observation mission not showing up?',
+    answer: 'The mission only appears after you finish Interspecies Experiments, the main mission tied to beating Victor\'s tower. Winning the tower fight alone is not enough. Hand in the main mission first, then check your side missions and look for the researcher outside the tower entrance at (-148, 451).',
+  },
+  {
+    question: 'Do you lose the Shadowbeak you hand over?',
+    answer: 'Yes. Victor keeps the Shadowbeak you give him, so catch a spare at the No. 3 Wildlife Sanctuary for the handover and keep any Shadowbeak you have trained or bred. One walkthrough reports he will not accept a Shadowbeak you already owned before the objective appeared, so wait until the mission asks before you catch it.',
+  },
+  {
+    question: 'What level does Victor join at?',
+    answer: 'Both companions join at level 55: Victor on his own and Victor & Shadowbeak as a pair. The World Tree version from Experiment: Ability Enhancement joins at level 80 with partner skill Rank 2.',
+  },
+  {
+    question: 'What does DNA Modification do?',
+    answer: 'DNA Modification is solo Victor\'s passive. His SAN never drops, and while he is assigned to a base, research runs 30% faster and mutation odds rise by 2 percentage points. The bonus does not stack with a second Victor.',
+  },
+  {
+    question: 'Victor or Victor & Shadowbeak: which one should I use?',
+    answer: 'Station solo Victor at your breeding and research base for the mutation and research bonuses. Put the duo at a base with a Breeding Farm for 50% faster egg production, or carry the duo in your party when you pay for surgery, since Modified Organism halves surgery costs there.',
+  },
+  {
+    question: 'How do you get the level 80 Victor?',
+    answer: 'Recruit Victor first, reach the World Tree, then find him there at (-2000, 1623) and hand over 25 Dark Radiant Gems for Experiment: Ability Enhancement. You get the pair again at level 80. Dark Radiant Gems drop from World Tree Pals, with level 80 Pals dropping 10 to 20 at a 100% rate.',
+  },
+  {
+    question: 'Can you recruit Victor more than once?',
+    answer: 'Yes. Victor\'s Request is repeatable: hand him 50 Cryogenic Coolant and he joins again. After you finish the World Tree mission, repeat copies come at level 80.',
+  },
+];
+---
+
+<BaseLayout
+  title="How to Recruit Victor in Palworld 1.1"
+  description="Recruit Victor and Shadowbeak in Palworld 1.1: Subject Under Observation steps, the Shadowbeak handover, DNA Modification, and the Lv 80 World Tree version."
+  datePublished="2026-12-17"
+  dateModified="2026-12-17"
+>
+  <!-- HEADER / HERO -->
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        How to Recruit <span class="text-[#3ecf8e]">Victor</span> in Palworld 1.1
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Palworld 1.1</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">Recruitment</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Victor is the only tower boss whose recruitment makes your breeding better. Park him at a base and mutation odds rise by 2 percentage points while research runs 30% faster, a bonus nothing else in the game gives you. The price is one Shadowbeak, handed over for good, plus a rematch against the pair you already beat once.
+    </p>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR</p>
+      <ul class="space-y-1.5 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+        <li><strong class="text-[#fafafa]">Mission:</strong> Subject Under Observation, granted automatically after you beat Victor's tower and finish Interspecies Experiments.</li>
+        <li><strong class="text-[#fafafa]">The ask:</strong> catch a Shadowbeak at the No. 3 Wildlife Sanctuary and hand it over. You do not get it back.</li>
+        <li><strong class="text-[#fafafa]">Then a rematch:</strong> beat Victor and Shadowbeak at the tower again, talk to him outside, and both companions join at level 55.</li>
+        <li><strong class="text-[#fafafa]">Two recruits:</strong> solo Victor carries DNA Modification (+30% research, +2 points mutation odds at a base); the Victor &amp; Shadowbeak duo carries Modified Organism (half-price surgery in party, +50% Breeding Farm egg speed at a base).</li>
+        <li><strong class="text-[#fafafa]">Level 80 version:</strong> 25 Dark Radiant Gems at the World Tree (-2000, 1623), partner skill Rank 2.</li>
+        <li><strong class="text-[#fafafa]">Repeat copies:</strong> Victor's Request trades 50 Cryogenic Coolant for another pair, as often as you like.</li>
+      </ul>
+    </div>
+    <div class="w-full bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden mt-6">
+      <img
+        src="/images/victor-recruitment.webp"
+        alt="The recruitable tower bosses together in Palworld 1.1 Side by Side, Victor at the back right"
+        class="w-full h-auto"
+        loading="eager"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">Every tower boss can join you in 1.1. Victor is the white-haired one at the back right. Image: Pocketpair.</p>
+  </section>
+
+  <!-- ===== SECTION 1: REQUIREMENTS ===== -->
+  <section class="mb-12">
+    <h2 id="requirements" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      1. What you need before the mission appears
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Recruitment in 1.1 follows one pattern for every tower boss. Beat the boss in their tower, finish the main mission tied to that tower, and the recruitment side mission lands in your mission list on its own. For Victor that main mission is Interspecies Experiments. There is no quest giver to hunt down before that point, and the researcher outside the tower has nothing for you until the main mission is handed in.
+      </p>
+      <p>
+        Victor sits fifth in the tower order, after Marcus and before Saya, and his pair joins at level 55. Plan around that level: the Shadowbeak you catch for him spawns at levels 50 to 55 inside a patrolled sanctuary, and the rematch is the same tower fight again. Hard mode is optional for recruitment. The tower battle keeps its ten-minute limit either way.
+      </p>
+      <p>
+        One boss stays out of the system. Zenara has no recruitment chain; beating her starts a mission that pays out an Astralym Egg instead. The eight who do join are Zoe, Lily, Axel, Marcus, Victor, Saya, Bjorn, and Auri, each with their partner Pal. The full 1.1 picture is in our <a href="/1.1-update/" class="text-[#3ecf8e] hover:underline">Side by Side update guide</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: STEPS ===== -->
+  <section class="mb-12">
+    <h2 id="steps" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      2. Subject Under Observation, step by step
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Step</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">What happens</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1. Researcher</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">PAL Genetic Research Unit Tower (-148, 451)</td><td class="px-4 py-2.5 text-[#898989]">Talk to the researcher near the tower entrance to start the chain.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">2. Meet Victor</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Astral Mountains (-301, 447)</td><td class="px-4 py-2.5 text-[#898989]">Victor waits west of the tower in the snow. Talk until the sanctuary objective appears.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">3. Catch Shadowbeak</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">No. 3 Wildlife Sanctuary (663, 634)</td><td class="px-4 py-2.5 text-[#898989]">Catch one Shadowbeak inside the sanctuary. Patrol drones treat the catch as theft.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">4. Hand it over</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Astral Mountains (-301, 447)</td><td class="px-4 py-2.5 text-[#898989]">Give Victor the Shadowbeak. He keeps it.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">5. Rematch</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">PAL Genetic Research Unit Tower</td><td class="px-4 py-2.5 text-[#898989]">Beat Victor and Shadowbeak in the tower again, then talk to Victor outside the entrance. Both companions join at level 55.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The Shadowbeak catch is the only step that can stall you. Shadowbeak spawns wild in exactly one place, the No. 3 Wildlife Sanctuary off the Deep Sand Dunes, at levels 50 to 55, and it is a rare roll in the sanctuary pool: game-file spawn data puts it near 1 in 20 of the Pals standing there. Fly loops around the island, engage only when you see one, and leave and re-enter to reset the spawns if the island is full of everything else. It is pure Dark, so Dragon damage is your counter, and the sanctuary guards will shoot at you while you line up the throw. Bring your best spheres and a fast flyer for the exit.
+      </p>
+      <p>
+        Catch a spare for Victor. The handover is permanent, so a Shadowbeak you bred or trained should stay in your Palbox. One walkthrough reports that Victor will not accept a Shadowbeak caught before the objective appeared, which costs you nothing to respect: catch the mission Shadowbeak after step 2, and keep it in your party or Palbox until the handover.
+      </p>
+    </div>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">The mistake that wastes the trip</p>
+      <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+        Players beat the tower, fly back, and find no mission and no researcher dialogue. The missing piece is Interspecies Experiments: the main mission has to be finished and handed in before Subject Under Observation exists. If the chain is missing, check your main missions before you check the map.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: WHAT YOU GET ===== -->
+  <section class="mb-12">
+    <h2 id="companions" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      3. What joins you: two companions, two passives
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Finishing the chain unlocks two separate companions. Both behave like Pals: each takes a party slot when summoned, lives in the Palbox, and can be assigned to a base. The human and the duo carry different passives, and the conditions matter, because "at a base" and "in your party" trigger in different places.
+    </p>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Companion</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Joins at</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Passive</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Work suitability</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Victor</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 55</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">DNA Modification.</span> SAN never drops. At a base: research speed +30%, mutation odds +2 percentage points. Does not stack.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Handiwork 3, Cooling 3</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/shadowbeak.webp" alt="Shadowbeak" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Victor &amp; Shadowbeak</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 55</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">Modified Organism.</span> SAN never drops. In party: surgery costs halved. At a base: Breeding Farm egg production +50%. Does not stack.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Gathering 2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Keep the two passives straight, because guides mix them up. The mutation and research bonus sits on solo Victor, so he is the one to station at your breeding base. The duo speeds up egg production at a Breeding Farm and halves surgery prices while it rides in your party. The duo's Shadowbeak is also a stronger copy of the species: companion Pals carry +5 on two base stats, stun immunity, and the largest size class, and no breeding pair hatches the companion version.
+      </p>
+      <p>
+        As a worker, Victor is a convenience rather than a backbone. Handiwork 3 and Cooling 3 at level 55 will not replace a dedicated crafter, and the duo's Gathering 2 is modest. You recruit Victor for the passive, and the work levels are a bonus while he stands at the base anyway. His SAN never dropping means he also never needs a break to stay functional.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: WHY VICTOR MATTERS ===== -->
+  <section class="mb-12">
+    <h2 id="value" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      4. Why Victor matters for endgame breeding
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Mutation is the rarest roll in breeding. A mutated egg hatches a Pal with boosted stats and an exclusive passive, and Pocketpair describes the chance only as low. Community estimates put the base rate near 1% per egg. The Extravagant Vegetable Cake adds 2 percentage points, and until 1.1 that cake was the only lever you had. Victor adds another 2 points while he is assigned to the base, the same size as the cake, and the two combine. On the community estimate, cake plus Victor takes you from roughly 1 egg in 100 to roughly 1 in 20.
+      </p>
+      <p>
+        That math compounds with the Ancient Hatchery, the level 76 automated breeding facility. The hatchery runs breeding cycles in seconds and incubates at high speed, so its value is eggs per hour. Victor raises the odds on every one of those eggs, and the duo raises Breeding Farm egg production by 50% at the same base. A legendary breeding project, like farming a <a href="/frostallion-noct-breeding/" class="text-[#3ecf8e] hover:underline">Lucky Frostallion Noct</a>, is exactly the kind of long hatch queue where 2 extra points of mutation odds and faster eggs show up in hours saved.
+      </p>
+      <p>
+        The research bonus is quieter and still real. Base research at +30% shortens every technology project you run while Victor stands there, and it costs you nothing beyond the base slot he already occupies for the mutation bonus. Of the eight recruitable bosses, Victor is the one whose passive touches systems you use every session.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: LEVEL 80 AND REPEATS ===== -->
+  <section class="mb-12">
+    <h2 id="level-80" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      5. The level 80 version and repeat copies
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Mission</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Hand in</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">You get</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Experiment: Ability Enhancement</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">25 Dark Radiant Gems</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">World Tree (-2000, 1623)</td><td class="px-4 py-2.5 text-[#898989]">Victor and Victor &amp; Shadowbeak at level 80, partner skill Rank 2, work levels up by 1.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Victor's Request (repeatable)</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">50 Cryogenic Coolant</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Astral Mountains (-301, 447)</td><td class="px-4 py-2.5 text-[#898989]">Another pair. Level 55 before the World Tree mission, level 80 after it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The stronger pair waits at the World Tree. You need Victor recruited and the World Tree reached, then 25 Dark Radiant Gems handed to Victor at his World Tree spot. The gems drop from World Tree Pals in the Pal's own element: level 70 Pals drop 1 to 3 at a 50% rate, and level 80 Pals drop 10 to 20 every time, so two or three level 80 Dark Pals cover the cost. The same gems feed Pal awakening, where a Dark Awakening Crystal takes 50, so budget 25 for Victor before you spend the rest.
+      </p>
+      <p>
+        Order matters for repeat copies. Victor's Request hands over another pair for 50 Cryogenic Coolant, as often as you want, and after the World Tree mission those copies arrive at level 80. Finish Experiment: Ability Enhancement first, then farm coolant. A second Victor at a second base is the practical use, since the passive does not stack at one base. Beating the tower on Normal also drops Victor's outfit every time, wearable at the Antique Dresser without losing your armor stats.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: UNCONFIRMED ===== -->
+  <section class="mb-12">
+    <h2 id="unconfirmed" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      6. What is not confirmed
+    </h2>
+    <ul class="space-y-2 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+      <li><strong class="text-[#fafafa]">Exact mutation rate:</strong> Pocketpair has not published it. The roughly 1% base rate and the 1-in-20 figure with cake plus Victor are community estimates built on the confirmed +2 point bonuses. Treat them as planning numbers, not guarantees.</li>
+      <li><strong class="text-[#fafafa]">Whether Victor accepts an older Shadowbeak:</strong> one walkthrough says the Shadowbeak must be caught after the objective appears. No second source confirms the restriction, so this guide plays it safe and tells you to catch after step 2.</li>
+      <li><strong class="text-[#fafafa]">Full companion stats:</strong> join level, passives, and work levels are confirmed across game-file data and walkthroughs. Exact HP, Attack, and Defense for both companions, and whether the duo can be ridden like a wild Shadowbeak, are not settled in the sources checked.</li>
+      <li><strong class="text-[#fafafa]">Multiplayer behavior:</strong> whether every player on a server gets their own mission chain and pair is not documented yet. Co-op reports suggest each player tracks their own objectives, so expect to catch a Shadowbeak each.</li>
+      <li><strong class="text-[#fafafa]">Companion breeding:</strong> no parents hatch the companion Shadowbeak. Whether the companion can serve as a breeding parent is enforced in code and unverified, so do not plan a breeding line around it.</li>
+    </ul>
+  </section>
+
+  <!-- ===== SECTION 7: ACTION CLOSING ===== -->
+  <section class="mb-12">
+    <h2 id="first" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      7. What to do first
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        If you have beaten Victor's tower already, check Interspecies Experiments in your main missions and hand it in. That single step is what makes Subject Under Observation appear. Then talk to the researcher at (-148, 451) and Victor at (-301, 447) in one trip, since they sit a short flight apart.
+      </p>
+      <p>
+        If the mission is already active, your next session is the sanctuary run: best spheres, a Dragon attacker, a fast flyer, and a spare party slot for the catch. Hand the Shadowbeak over, win the rematch, and station solo Victor at your breeding base the same day. The duo goes to the Breeding Farm base or into your party for the next surgery bill. Save 25 Dark Radiant Gems from your first World Tree runs for his level 80 pair.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 8: FAQ ===== -->
+  <section class="mb-12">
+    <h2 id="faq" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      8. FAQ
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Sources
+    </h2>
+    <ul class="space-y-2 text-sm text-[#898989] leading-relaxed list-disc pl-5">
+      <li><a href="https://www.palmods.gg/guides/allies/victor" class="text-[#3ecf8e] hover:underline">PalMods, How to recruit Victor &amp; Shadowbeak</a> (updated 2026-12-15): mission steps, join level 55, both passives, 25 Dark Radiant Gems, 50 Cryogenic Coolant, outfit drop, ten-minute tower limit.</li>
+      <li><a href="https://palpedia.com/guides/tower-boss-companions" class="text-[#3ecf8e] hover:underline">Palpedia, Tower Boss Companions</a>: game-file data for mission names, awakening costs, repeatable requests, passive text, companion stat changes, and the cake comparison for the mutation bonus.</li>
+      <li><a href="https://gamesomg.com/palworld-recruit-tower-bosses/" class="text-[#3ecf8e] hover:underline">GamesOMG, How to Recruit Tower Bosses</a> and <a href="https://cardnexus.app/palworld/game/recruit-tower-bosses/victor" class="text-[#3ecf8e] hover:underline">CardNexus, Victor recruitment</a>: step coordinates (-148, 451), (-301, 447), (663, 634), World Tree spot (-2000, 1623), work suitability levels.</li>
+      <li><a href="https://dailyrespawn.com/article/how-to-recruit-every-tower-boss-in-palworld-1-1-all-8-missions-locations-and-ite" class="text-[#3ecf8e] hover:underline">Daily Respawn, all 8 tower boss missions</a>: the Shadowbeak handover warning and sanctuary drone patrols.</li>
+      <li><a href="https://www.palmods.gg/guides/pals/shadowbeak" class="text-[#3ecf8e] hover:underline">PalMods, Shadowbeak location</a>: sanctuary-only spawns at levels 50 to 55, roughly 1 in 20 spawn weight, Dragon weakness.</li>
+      <li><a href="https://palpedia.com/items/dark-radiant-gem" class="text-[#3ecf8e] hover:underline">Palpedia, Dark Radiant Gem</a> and <a href="https://palboard.com.br/en/blog/palworld-mutation-and-awakening-guide" class="text-[#3ecf8e] hover:underline">PalBoard, mutation and awakening guide</a>: gem drop rates by World Tree Pal level, mutation rate estimates, Extravagant Vegetable Cake bonus, Ancient Hatchery role. Shadowbeak image from paldb.gg game-file renders.</li>
+    </ul>
+    <p class="text-xs text-[#898989] leading-relaxed mt-4">
+      First published 2026-12-17. Fan guide, not affiliated with Pocketpair. Numbers checked against the sources above on 2026-12-17.
+    </p>
+  </section>
+
+  <!-- RELATED LINKS -->
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/1.1-update/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Palworld 1.1 Side by Side Update →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          All eight recruitment missions, Radiant Gem costs, Extreme difficulty, and what Zenara gives instead.
+        </p>
+      </a>
+      <a href="/frostallion-noct-breeding/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Breed Frostallion Noct →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The legendary breeding project Victor's mutation bonus was made for.
+        </p>
+      </a>
+      <a href="/breeding-cheat-sheet/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Legendary Pal Breeding Cheat Sheet →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Breed power, exclusive passives, and breeding rules for all 7 legendaries in one table.
+        </p>
+      </a>
+      <a href="/legendary-respawn-time/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Legendary Respawn Time →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The No. 3 Wildlife Sanctuary is also home to the level 65 Frostallion Noct Alpha. Sleep to dawn and cycle it.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- SHARE SECTION -->
+  <div class="mt-10 bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-8 text-center">
+    <h2 class="text-lg font-normal mb-2">Recruiting Victor this week?</h2>
+    <p class="text-sm text-[#898989] mb-5">Share this with your guild before someone hands over their best Shadowbeak.</p>
+    <div class="flex justify-center">
+      <ShareButtons title="How to Recruit Victor in Palworld 1.1" />
+    </div>
+    <p class="text-[10px] text-[#4d4d4d] mt-4">Bookmark this page. The sanctuary run goes better with Dragon damage.</p>
+  </div>
+</BaseLayout>
