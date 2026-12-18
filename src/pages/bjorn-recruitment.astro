@@ -1,0 +1,332 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareButtons from '../modules/seo/ShareButtons.astro';
+
+const faqItems = [
+  {
+    question: 'How do you recruit Bjorn in Palworld 1.1?',
+    answer: 'Beat Bjorn and Bastigor at the Feybreak Tower and finish the main mission Bearer of All Burdens. The side mission The True Jarl starts on its own. Talk to the Feybreak Warrior at the tower (-1292, -1668), then fight three level 60 Predator Pals beside Bjorn: Blazehowl Noct near Shady Mushroom Cliffs (-1289, -1476), Omascul at the Feybreak Shipwreck (-1391, -1519), and Cryolinx Terra near the research base (-1052, -935). Talk to the Feybreak Researcher, then to Bjorn, and both companions join at level 65.',
+  },
+  {
+    question: 'Why is The True Jarl mission not showing up?',
+    answer: 'The mission only appears after you finish Bearer of All Burdens, the main mission tied to beating the Feybreak Tower. Winning the tower fight alone is not enough. Hand in the main mission first, then look for the Feybreak Warrior near the tower entrance at (-1292, -1668).',
+  },
+  {
+    question: 'What level are the three Predator Pals?',
+    answer: 'All three are level 60: Predator Blazehowl Noct, Predator Omascul, and Predator Cryolinx Terra. Bjorn fights beside you in each one, so bring a level 60 or higher team and let him hold their attention.',
+  },
+  {
+    question: 'What level does Bjorn join at?',
+    answer: 'Both companions join at level 65: Bjorn on his own and Bjorn & Bastigor as a pair. That is five levels above the tower fight itself. The World Tree version from Marching Forth as One joins at level 80 with partner skill Rank 2.',
+  },
+  {
+    question: 'What does Tenacity do?',
+    answer: 'Tenacity is solo Bjorn\'s passive. He is immune to flinch and knockback, and a lethal hit leaves him at 1 HP, invincible with +100% Attack for 10 seconds. When the window closes he is incapacitated, so the bonus is a last stand, not a second life.',
+  },
+  {
+    question: 'Bjorn or Bjorn & Bastigor: which one should I use?',
+    answer: 'Station the duo at your main base. Cooling 8, Lumbering 6, and Mining 5 cover three heavy jobs at once, and the pair can be ridden with the Blizzard Crash partner skill. Solo Bjorn is the combat pick when you want Tenacity\'s last-stand window.',
+  },
+  {
+    question: 'How do you get the level 80 Bjorn?',
+    answer: 'Recruit Bjorn first, reach the World Tree, then find him at the Abandoned Laboratory (-1920, 1634) and hand over 25 Ice Radiant Gems for Marching Forth as One. You get the pair again at level 80. Ice Radiant Gems drop from World Tree Ice Pals, with level 80 Pals dropping 10 to 20 every time.',
+  },
+  {
+    question: 'Can you recruit Bjorn more than once?',
+    answer: 'Yes. Bjorn\'s Request is repeatable: defeat the Predator Starryon in Feybreak near (-1402, -1041) and he joins again. After you finish the World Tree mission, repeat copies come at level 80.',
+  },
+];
+---
+
+<BaseLayout
+  title="How to Recruit Bjorn in Palworld 1.1"
+  description="Recruit Bjorn and Bastigor in Palworld 1.1: The True Jarl steps, three Predator Pal fights, Tenacity, Cooling 8, and the Lv 80 World Tree version."
+  datePublished="2026-12-18"
+  dateModified="2026-12-18"
+>
+  <!-- HEADER / HERO -->
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        How to Recruit <span class="text-[#3ecf8e]">Bjorn</span> in Palworld 1.1
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Palworld 1.1</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">Recruitment</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Bjorn asks for no items and no rematch. He asks you to fight beside him three times, against three level 60 Predator Pals spread across Feybreak, and the pair that joins you afterward carries Cooling 8, the highest cooling level any companion brings to a base. Of the eight recruitment chains, his is the longest walk and the best worker at the end of it.
+    </p>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR</p>
+      <ul class="space-y-1.5 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+        <li><strong class="text-[#fafafa]">Mission:</strong> The True Jarl, granted automatically after you beat the Feybreak Tower and finish Bearer of All Burdens.</li>
+        <li><strong class="text-[#fafafa]">Three fights:</strong> level 60 Predator Blazehowl Noct, Omascul, and Cryolinx Terra, each fought beside Bjorn in Feybreak.</li>
+        <li><strong class="text-[#fafafa]">Two recruits at level 65:</strong> solo Bjorn carries Tenacity (survives a lethal hit at 1 HP, invincible with +100% Attack for 10 seconds); the duo carries Conviction (+30% Attack and Defense for 15 seconds after a partner skill attack).</li>
+        <li><strong class="text-[#fafafa]">Best worker of the eight:</strong> Bjorn &amp; Bastigor bring Cooling 8, Lumbering 6, and Mining 5 to a base.</li>
+        <li><strong class="text-[#fafafa]">Level 80 version:</strong> 25 Ice Radiant Gems at the World Tree Abandoned Laboratory (-1920, 1634), partner skill Rank 2.</li>
+        <li><strong class="text-[#fafafa]">Repeat copies:</strong> Bjorn's Request asks you to defeat a Predator Starryon in Feybreak (-1402, -1041), as often as you like.</li>
+      </ul>
+    </div>
+    <div class="w-full bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden mt-6">
+      <img
+        src="/images/bjorn-recruitment.webp"
+        alt="Palworld 1.1 Side by Side key art, Bjorn leaning on his hammer at the far right with Bastigor behind him"
+        class="w-full h-auto"
+        loading="eager"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">The Side by Side key art. Bjorn stands at the far right, Bastigor behind him. Image: Pocketpair.</p>
+  </section>
+
+  <!-- ===== SECTION 1: REQUIREMENTS ===== -->
+  <section class="mb-12">
+    <h2 id="requirements" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      1. What you need before the mission appears
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Recruitment in 1.1 follows one pattern for every tower boss. Beat the boss in their tower, finish the main mission tied to that tower, and the recruitment side mission lands in your mission list on its own. For Bjorn that main mission is Bearer of All Burdens, tied to the Feybreak Tower fight against Bjorn and Bastigor at level 60. The chain starts with the Feybreak Warrior near the tower entrance, and he has nothing for you until the main mission is handed in.
+      </p>
+      <p>
+        Bjorn sits seventh in the tower order, after Saya and before Auri, and his pair joins at level 65, above the tower fight itself. The three Predator Pals in his chain are level 60, so the team that cleared Feybreak Tower can clear the chain. Hard mode is optional for recruitment, and the tower battle keeps its ten-minute limit either way. Beating the tower on Normal also drops Bjorn's outfit, wearable at the Antique Dresser without losing your armor stats.
+      </p>
+      <p>
+        One boss stays out of the system. Zenara has no recruitment chain; beating her starts a mission that pays out an Astralym Egg instead. The eight who do join are Zoe, Lily, Axel, Marcus, Victor, Saya, Bjorn, and Auri, each with their partner Pal. The full 1.1 picture is in our <a href="/1.1-update/" class="text-[#3ecf8e] hover:underline">Side by Side update guide</a>, and the shortest chain belongs to Saya if you want a recruit today.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: STEPS ===== -->
+  <section class="mb-12">
+    <h2 id="steps" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      2. The True Jarl, step by step
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Step</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">What happens</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1. Feybreak Warrior</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Feybreak Tower (-1292, -1668)</td><td class="px-4 py-2.5 text-[#898989]">Talk to the warrior by the tower entrance. He asks you to look for Bjorn.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">2. Predator Blazehowl Noct</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Shady Mushroom Cliffs (-1289, -1476)</td><td class="px-4 py-2.5 text-[#898989]">Find Bjorn north of the tower and defeat the level 60 Predator Pal beside him.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">3. Warrior shelter</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Feybreak Shipwreck shelter (-1388, -1474)</td><td class="px-4 py-2.5 text-[#898989]">Report to the Feybreak Warrior. He points you south to the next fight.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">4. Predator Omascul</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Feybreak Shipwreck (-1391, -1519)</td><td class="px-4 py-2.5 text-[#898989]">Defeat the level 60 Predator Omascul with Bjorn, then check in with the warrior again.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">5. Predator Cryolinx Terra</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Research base (-1052, -935)</td><td class="px-4 py-2.5 text-[#898989]">Travel with Bjorn to the north of Feybreak and defeat the third level 60 Predator Pal.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">6. Researcher, then Bjorn</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Research base (-1031, -934)</td><td class="px-4 py-2.5 text-[#898989]">Talk to the Feybreak Researcher, then to Bjorn. Both companions join at level 65.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The three fights are the whole cost of the chain. No items change hands and there is no tower rematch, unlike <a href="/victor-recruitment/" class="text-[#3ecf8e] hover:underline">Victor's chain</a>, where the Shadowbeak you hand over is gone for good. Bjorn fights beside you in each Predator battle, which makes them easier than the level suggests: he draws attention while your team deals damage. Bring Fire damage for the Cryolinx Terra, since Ice is weak to Fire, and keep your healer stocked for three fights in one trip.
+      </p>
+      <p>
+        The chain sends you back to the warrior shelter twice, so expect backtracking across western Feybreak before the long flight north to the research base. Set a fast travel point near the shipwreck when you first pass it. The coordinates above come from walkthroughs that agree within a few map units of each other; the mission marker is the final word once you are close.
+      </p>
+    </div>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">The mistake that wastes the trip</p>
+      <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+        Players beat the Feybreak Tower, fly back, and find no mission and no warrior dialogue. The missing piece is Bearer of All Burdens: the main mission has to be finished and handed in before The True Jarl exists. If the chain is missing, check your main missions before you check the map.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: WHAT YOU GET ===== -->
+  <section class="mb-12">
+    <h2 id="companions" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      3. What joins you: two companions, two passives
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Finishing the chain unlocks two separate companions. Both behave like Pals: each takes a party slot when summoned, lives in the Palbox, and can be assigned to a base. The human and the duo carry different passives, and Bjorn's pair splits cleanly into a combat form and a worker form.
+    </p>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Companion</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Joins at</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Passive</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Work suitability</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Bjorn</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 65</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">Tenacity.</span> Immune to flinch and knockback. A lethal hit leaves him at 1 HP, invincible with +100% Attack for 10 seconds, then he is incapacitated.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Handiwork 3, Transporting 3</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap"><img src="/images/icons/bastigor.webp" alt="Bastigor" class="w-10 h-10 object-contain inline-block align-middle mr-2 shrink-0" loading="lazy" />Bjorn &amp; Bastigor</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 65</td><td class="px-4 py-2.5 text-[#898989]"><span class="text-[#fafafa]">Conviction.</span> Immune to flinch and knockback. Attacking with the partner skill grants +30% Attack and Defense for 15 seconds. Does not stack.</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Cooling 8, Lumbering 6, Mining 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The duo is the prize. A wild Bastigor tops out at Cooling 4, Lumbering 3, and Mining 3; the companion version arrives at Cooling 8, Lumbering 6, and Mining 5, levels no breeding project reaches. Cooling 8 keeps food fresh in a cooler or refrigerator far longer than any ordinary Pal, and the same companion covers your lumber and ore lines between cooling jobs. Companion Pals also carry +5 on two base stats, stun immunity, and the largest size class, and no breeding pair hatches the companion version.
+      </p>
+      <p>
+        Solo Bjorn is a fighter, not a worker. Handiwork 3 and Transporting 3 will not carry a base, and Tenacity only matters in combat, where it turns a killing blow into ten seconds of invincible double damage before he goes down. The duo can also be ridden: the Blizzard Crash partner skill puts you on Bastigor's back delivering ice hammer blows, and Conviction rewards attacking with it. If you recruit one companion for base work and one for fights, Bjorn gives you both in a single chain.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: WHY BJORN MATTERS ===== -->
+  <section class="mb-12">
+    <h2 id="value" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      4. Where Bjorn ranks among the eight
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Every companion pair brings work levels ordinary Pals cannot reach, and Bjorn's duo holds the cooling crown outright. Auri and Shaolong answer with Watering 8, and Lily and Lyleen spread four jobs at level 5, so the best worker depends on which line your base is short on. For food storage, lumber, and ore in one slot, Bjorn and Bastigor have no rival among the eight.
+      </p>
+      <p>
+        The cost side is time, not resources. Saya's chain is two item handovers, and Victor's is one Shadowbeak plus a rematch. Bjorn's is three endgame fights and two shelter check-ins across Feybreak, the longest chain of the eight, and his repeat request is another Predator fight rather than an item trade. Budget one session for the chain and bring a team that can win three level 60 fights back to back.
+      </p>
+      <p>
+        For legendary breeding bases, pair him with Victor: Bjorn keeps the food cold and the ore coming while Victor raises mutation odds at the same base. The two chains together are the strongest base upgrade 1.1 offers, and neither passive can be bred, rolled, or implanted onto another Pal.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: LEVEL 80 AND REPEATS ===== -->
+  <section class="mb-12">
+    <h2 id="level-80" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      5. The level 80 version and repeat copies
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Mission</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Hand in</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">You get</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Marching Forth as One</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">25 Ice Radiant Gems</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">World Tree, Abandoned Laboratory (-1920, 1634)</td><td class="px-4 py-2.5 text-[#898989]">Bjorn and Bjorn &amp; Bastigor at level 80, partner skill Rank 2, work levels up by 1 (Cooling 9).</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Bjorn's Request (repeatable)</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Defeat Predator Starryon</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Feybreak (-1402, -1041)</td><td class="px-4 py-2.5 text-[#898989]">Another pair. Level 65 before the World Tree mission, level 80 after it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The stronger pair waits at the World Tree. You need Bjorn recruited and the World Tree reached, then 25 Ice Radiant Gems handed to Bjorn at the Abandoned Laboratory. The gems drop from World Tree Pals in the Pal's own element: level 70 Pals drop 1 to 3 at a 50% rate, and level 80 Pals drop 10 to 20 every time, so two or three level 80 Ice Pals cover the cost. The same gems feed Pal awakening, where an Ice Awakening Crystal takes 50, so budget 25 for Bjorn before you spend the rest. The upgrade also raises work levels by 1, taking the duo to Cooling 9, Lumbering 7, and Mining 6.
+      </p>
+      <p>
+        Order matters for repeat copies. Bjorn's Request sends you after a Predator Starryon in Feybreak, as often as you want, and after the World Tree mission those copies arrive at level 80. Finish Marching Forth as One first, then farm the Starryon. A second duo at a second base is the practical use, since one Cooling 8 companion already covers a base's cold storage.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: UNCONFIRMED ===== -->
+  <section class="mb-12">
+    <h2 id="unconfirmed" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      6. What is not confirmed
+    </h2>
+    <ul class="space-y-2 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+      <li><strong class="text-[#fafafa]">Full companion stats:</strong> join level, passives, and work levels are confirmed across game-file data and walkthroughs. Exact HP, Attack, and Defense for both companions at level 65 are not settled in the sources checked; one live-gameplay report lists the duo at 6,230 HP, 995 Attack, and 761 Defense, which still needs a second source.</li>
+      <li><strong class="text-[#fafafa]">Catching Bjorn mid-mission:</strong> one database claims Bjorn can be captured during steps 4 and 7 of his chain. No walkthrough confirms it, and the companion unlock is the reliable route, so do not plan around a mid-mission capture.</li>
+      <li><strong class="text-[#fafafa]">Predator Pal levels:</strong> walkthroughs agree the three Predator Pals are level 60. Whether they scale on Hard mode or on servers with different settings is not documented yet.</li>
+      <li><strong class="text-[#fafafa]">Multiplayer behavior:</strong> whether every player on a server gets their own mission chain and pair is not documented yet. Co-op reports suggest each player tracks their own objectives, so expect to run the three fights each.</li>
+      <li><strong class="text-[#fafafa]">Companion breeding:</strong> no parents hatch the companion Bastigor. Whether the companion can serve as a breeding parent is enforced in code and unverified, so do not plan a breeding line around it.</li>
+    </ul>
+  </section>
+
+  <!-- ===== SECTION 7: ACTION CLOSING ===== -->
+  <section class="mb-12">
+    <h2 id="first" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      7. What to do first
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        If you have beaten the Feybreak Tower already, check Bearer of All Burdens in your main missions and hand it in. That single step is what makes The True Jarl appear. Then talk to the Feybreak Warrior at (-1292, -1668) and follow the marker north to Bjorn.
+      </p>
+      <p>
+        If the mission is already active, bring a level 60 or higher team with Fire damage and enough healing for three fights, and set a fast travel point near the shipwreck on your first pass. Finish the chain, station Bjorn and Bastigor at your main base the same day, and save 25 Ice Radiant Gems from your first World Tree runs for his level 80 pair.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 8: FAQ ===== -->
+  <section class="mb-12">
+    <h2 id="faq" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      8. FAQ
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Sources
+    </h2>
+    <ul class="space-y-2 text-sm text-[#898989] leading-relaxed list-disc pl-5">
+      <li><a href="https://www.palmods.gg/guides/allies/bjorn" class="text-[#3ecf8e] hover:underline">PalMods, How to recruit Bjorn &amp; Bastigor</a> (updated 2026-12-15): mission steps, join level 65, both passives, 25 Ice Radiant Gems, Predator Starryon repeat, outfit drop, ten-minute tower limit.</li>
+      <li><a href="https://palpedia.com/guides/tower-boss-companions" class="text-[#3ecf8e] hover:underline">Palpedia, Tower Boss Companions</a>: game-file data for mission names, awakening costs, repeatable requests, and passive text for Tenacity and Conviction.</li>
+      <li><a href="https://cardnexus.app/palworld/game/recruit-tower-bosses" class="text-[#3ecf8e] hover:underline">CardNexus, recruit tower bosses</a> and <a href="https://bloxodes.com/articles/palworld-how-to-recruit-tower-bosses" class="text-[#3ecf8e] hover:underline">Bloxodes, all 8 tower bosses</a>: step coordinates (-1292, -1668), (-1289, -1476), (-1388, -1474), (-1391, -1519), (-1052, -935), World Tree spot (-1920, 1634), Predator Pal levels.</li>
+      <li><a href="https://palworldsidebyside.wiki/guides/palworld-side-by-side-tower-boss-companions-passives" class="text-[#3ecf8e] hover:underline">Palworld Side by Side wiki, companion passives</a> and <a href="https://palworldcenter.com/game/guides/recruit-tower-bosses" class="text-[#3ecf8e] hover:underline">PalworldCenter, recruit tower bosses</a>: work suitability levels before and after the World Tree upgrade, including Cooling 8 rising to 9.</li>
+      <li><a href="https://op.gg/palworld/missions/marching-forth-as-one" class="text-[#3ecf8e] hover:underline">OP.GG, Marching Forth as One</a>: World Tree mission location and 143,736 XP reward. Bastigor image from paldb.gg game-file renders.</li>
+    </ul>
+    <p class="text-xs text-[#898989] leading-relaxed mt-4">
+      First published 2026-12-18. Fan guide, not affiliated with Pocketpair. Numbers checked against the sources above on 2026-12-18.
+    </p>
+  </section>
+
+  <!-- RELATED LINKS -->
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/1.1-update/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Palworld 1.1 Side by Side Update →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          All eight recruitment missions, Radiant Gem costs, Extreme difficulty, and what Zenara gives instead.
+        </p>
+      </a>
+      <a href="/victor-recruitment/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Recruit Victor →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The mutation and research bonus to station beside Bjorn at your breeding base.
+        </p>
+      </a>
+      <a href="/frostallion-noct-breeding/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Breed Frostallion Noct →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The legendary breeding project a Cooling 8 base worker helps feed.
+        </p>
+      </a>
+      <a href="/breeding-cheat-sheet/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Legendary Pal Breeding Cheat Sheet →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Breed power, exclusive passives, and breeding rules for all 7 legendaries in one table.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- SHARE SECTION -->
+  <div class="mt-10 bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-8 text-center">
+    <h2 class="text-lg font-normal mb-2">Recruiting Bjorn this week?</h2>
+    <p class="text-sm text-[#898989] mb-5">Share this with your guild before someone runs the three Predator fights unprepared.</p>
+    <div class="flex justify-center">
+      <ShareButtons title="How to Recruit Bjorn in Palworld 1.1" />
+    </div>
+    <p class="text-[10px] text-[#4d4d4d] mt-4">Bookmark this page. Cooling 8 is worth the walk.</p>
+  </div>
+</BaseLayout>
