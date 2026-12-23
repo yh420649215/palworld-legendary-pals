@@ -1,0 +1,387 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareButtons from '../modules/seo/ShareButtons.astro';
+
+const faqItems = [
+  {
+    question: 'How do you unlock Sunreach in Palworld?',
+    answer: 'Beat Bjorn and Bastigor, the level 60 boss duo at the Feybreak Tower (-1294, -1669), then use the altar portal that appears on top of the tower and confirm the teleport. Sunreach stays hidden from your map until you arrive through that portal. If you cleared the Feybreak Tower before 1.0, the old clear still counts and the altar is already waiting on the tower roof.',
+  },
+  {
+    question: 'Why is there no portal on top of the Feybreak Tower?',
+    answer: 'The altar only appears after Bjorn and Bastigor are beaten. Returning players who cleared the tower before 1.0 often miss it because the game never sent them up there. Fly a mount up next to the tower and land on the roof; the altar sits there. Stay close to the tower on that flight, since Feybreak has anti-air turrets that can shoot you down if you stray.',
+  },
+  {
+    question: 'Can you fly to Sunreach without the portal?',
+    answer: 'Guides disagree. Most say no: the region stays off your map and a mount cannot get you there early. One detailed route guide reports the lowest Sunreach ground floats about 350 meters above sea level, so an endgame flyer with a huge stamina pool can make the climb, while a basic flyer like Nitewing falls halfway. Even that guide warns about invisible barriers around higher islands and a fully clouded map. The portal is faster, safer, and the route the story expects.',
+  },
+  {
+    question: 'What level should you be for Sunreach?',
+    answer: 'Bjorn and Bastigor are level 60, so go in around level 58 or higher with cold-resistant gear for the Feybreak approach. Inside Sunreach, wild Pals and enemies run level 60 and above, the field Alphas sit at 65 to 70, Jetragon is level 70, and Auri and Shaolong in the Azure Covenant Tower are level 68. Arriving near the cap saves a lot of corpse runs.',
+  },
+  {
+    question: 'The whirlwind around the tower will not go away. What is missing?',
+    answer: 'One of the six defense modules is still on. Each active module fires a beam of light into the sky, so scan the horizon for a remaining beam and follow it down. The easy ones to miss are the module at the bottom of the deep hole in the Azure Woodland (-259, -1398) and the one in the middle of the pond in the Enchanted Firmament (-231, -1468). In multiplayer every player has to disable the modules for themselves, so a host-only sweep leaves the barrier up for everyone else.',
+  },
+  {
+    question: 'Where is Jetragon in Sunreach?',
+    answer: 'Jetragon is a level 70 Alpha at (-553, -1332) on the northwest side of Sunreach, near Dragonmark Peak. The closest fast travel statue is The Azure Tapestry (-478, -1382); fly northwest from there to the separate island it circles. Jetragon moved here in 1.0 and no longer spawns at Mount Obsidian, so any guide pointing at the volcano is out of date.',
+  },
+  {
+    question: 'How do you get back to Sunreach after leaving?',
+    answer: 'Once you have touched a Great Eagle Statue in Sunreach, fast travel takes you straight back. Sunreach has six statues plus the Sunreach Watchtower, and lighting them all on your first trip is the single best use of that trip. The Feybreak Tower altar portal also keeps working.',
+  },
+  {
+    question: 'What does clearing Sunreach unlock?',
+    answer: 'Beating Auri and Shaolong pays 5 Ancient Technology Points on the first clear, opens Hard Mode rematches for the tower bosses you have cleared, and starts the chain that leads to Panthalus and the World Tree. Since 1.1 it also unlocks the mission to recruit Auri herself at level 75.',
+  },
+];
+---
+
+<BaseLayout
+  title="How to Unlock Sunreach in Palworld"
+  description="Unlock Sunreach in Palworld: beat Bjorn at Feybreak Tower, take the altar portal, disable 6 defense modules, and reach Jetragon and Auri."
+  ogImage="/images/sunreach-unlock.webp"
+  datePublished="2026-12-23"
+  dateModified="2026-12-23"
+>
+  <!-- HEADER / HERO -->
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        How to Unlock <span class="text-[#3ecf8e]">Sunreach</span> in Palworld
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Palworld 1.1</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">Endgame Region</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Jetragon lives in the sky now. Palworld 1.0 moved the fastest mount in the game off Mount Obsidian and into Sunreach, a cluster of floating islands you cannot see on your map and cannot reach by flying up at them. One tower boss on the surface holds the only reliable door, and a second lock waits inside: six defense modules keep a whirlwind wrapped around the region's tower until every one of them is off.
+    </p>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR</p>
+      <ul class="space-y-1.5 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+        <li><strong class="text-[#fafafa]">The gate:</strong> beat Bjorn and Bastigor (level 60) at the Feybreak Tower (-1294, -1669), then take the altar portal on the tower roof. Pre-1.0 clears still count.</li>
+        <li><strong class="text-[#fafafa]">Bring cold resistance:</strong> the Feybreak approach drains health without it, and the boss fight is tuned for players near the cap.</li>
+        <li><strong class="text-[#fafafa]">First stop inside:</strong> talk to the Sunreach Citizen by the arrival altar (-284, -1467) to start Hope Springs Eternal, then climb the Sunreach Watchtower to clear the map fog.</li>
+        <li><strong class="text-[#fafafa]">The second lock:</strong> disable all six defense modules, each marked by a beam of light, to drop the whirlwind around the Azure Covenant Tower (-423, -1426).</li>
+        <li><strong class="text-[#fafafa]">The boss:</strong> Auri and Shaolong, level 68. First clear pays 5 Ancient Technology Points and opens Hard Mode rematches plus the road to Panthalus and the World Tree.</li>
+        <li><strong class="text-[#fafafa]">Why you came:</strong> Jetragon at level 70 (-553, -1332), Soralite ore found nowhere else, and six fast travel statues to light on the first trip.</li>
+      </ul>
+    </div>
+    <div class="w-full bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden mt-6">
+      <img
+        src="/images/sunreach-unlock.webp"
+        alt="Sunreach floating islands in Palworld with the whirlwind barrier rising from the central island"
+        class="w-full h-auto"
+        loading="eager"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">Sunreach and the whirlwind sealing its tower. The barrier drops only after all six defense modules are disabled. Image: Pocketpair.</p>
+    <p class="text-sm text-[#898989] leading-relaxed mt-4">
+      Spoiler note: Sunreach is late-story content. The steps below name bosses, places, and objectives, and skip what anyone says.
+    </p>
+  </section>
+
+  <!-- ===== SECTION 1: WHAT SUNREACH IS ===== -->
+  <section class="mb-12">
+    <h2 id="what" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      1. What Sunreach is, and why legendary hunters need it
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Sunreach arrived with Palworld 1.0 on 2026-07-10. Pocketpair's changelog describes floating islands kept aloft by the power of Paldium, with their own civilization, new Pals, a tower boss, and ore that needs specialized equipment to mine. The Azure Covenant runs the place, a small Sunreach settlement lives among the islands, and everything up there is level 60 or higher.
+      </p>
+      <p>
+        For this site's readers, three residents matter most. <a href="/pals/jetragon/" class="text-[#3ecf8e] hover:underline">Jetragon</a> relocated here in 1.0 as a level 70 Alpha, so the old Mount Obsidian spawn is empty. Auri and Shaolong hold the Azure Covenant Tower at level 68, and since the 1.1 Side by Side update, clearing that tower leads to <a href="/auri-recruitment/" class="text-[#3ecf8e] hover:underline">recruiting Auri at level 75</a>, the highest join level of any tower boss. And the road to <a href="/pals/panthalus/" class="text-[#3ecf8e] hover:underline">Panthalus</a> starts here too: the quest chain after Auri's tower sends you to a researcher, four Echobones, and the Echoing Flute, which ends with the only guaranteed legendary capture in the game and the door to the World Tree.
+      </p>
+      <p>
+        The region also holds Soralite, an ore Pocketpair's notes place only in Sunreach. It feeds the top end of 1.0 crafting, so even players who skip the boss end up farming here. The full 1.0 picture is in our <a href="/1.0-update/" class="text-[#3ecf8e] hover:underline">1.0 update guide</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: REQUIREMENTS ===== -->
+  <section class="mb-12">
+    <h2 id="requirements" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      2. Requirements: one tower boss stands in the door
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Requirement</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Detail</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Boss gate</td><td class="px-4 py-2.5 text-[#b4b4b4]">Bjorn and Bastigor, level 60, Feybreak Tower (-1294, -1669; entrance about -1288, -1665). No other route activates the portal.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Your level</td><td class="px-4 py-2.5 text-[#b4b4b4]">Around 58 or higher for the gate fight. Sunreach itself runs level 60 and above, with Alphas at 65 to 70.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Cold resistance</td><td class="px-4 py-2.5 text-[#b4b4b4]">Armor and accessories for the Feybreak approach. Unprotected exposure drains health steadily.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Team</td><td class="px-4 py-2.5 text-[#b4b4b4]">Your strongest Pals. Bastigor is Ice, so Fire and Dragon damage cuts the fight down.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Flying mount</td><td class="px-4 py-2.5 text-[#b4b4b4]">Not required to enter, close to required to enjoy it. Island gaps are long and a weak-stamina mount drops you over open sky.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Sunreach stays hidden from your map until you physically arrive, which is why searching the map first wastes an evening. The Feybreak Tower sits on the southern edge of Feybreak Island in the far southwest, and its boss is the seventh tower in the order, ahead of Auri's. Two names cause most of the confusion: Bjorn and Bastigor at Feybreak unlock entry, while Auri and Shaolong wait inside Sunreach. Beating the second duo does nothing for getting in.
+      </p>
+      <p>
+        Returning players get a break. A Feybreak clear from before 1.0 still counts, so there is no refight; the altar is simply waiting on the tower roof, easy to miss because the game never pointed you at it. Fly up beside the tower, land on top, and interact. Keep the flight tight to the tower, since Feybreak's anti-air turrets punish wide circles.
+      </p>
+    </div>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">The mistake that wastes the trip</p>
+      <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+        Players spot the islands from below, point a flying mount at them, and climb until stamina runs out. Most guides report that route simply does not work, and the one guide that claims a climb is possible puts the lowest ground about 350 meters up, reachable only by endgame flyers with huge stamina pools, with invisible barriers around the higher islands and a clouded map as the reward. Clear the Feybreak Tower and take the portal.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: THE ROUTE IN ===== -->
+  <section class="mb-12">
+    <h2 id="route" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      3. The route in, step by step
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Step</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">What happens</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1. Feybreak Tower</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Southern Feybreak (-1294, -1669)</td><td class="px-4 py-2.5 text-[#b4b4b4]">Travel in with cold-resistant gear. The boss encounter starts at the tower, so the approach itself is safe to scout.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">2. Bjorn and Bastigor</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Inside the tower</td><td class="px-4 py-2.5 text-[#b4b4b4]">Level 60 duo on a timer. Bring sustained damage, Fire and Dragon coverage for Bastigor's Ice typing.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">3. Altar portal</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Tower roof</td><td class="px-4 py-2.5 text-[#b4b4b4]">Interact with the altar that appears after the victory and confirm the teleport prompt.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">4. Arrival</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Enchanted Firmament (-284, -1467)</td><td class="px-4 py-2.5 text-[#b4b4b4]">You load in beside a Warp Altar. Talk to the Sunreach Citizen there to pick up Hope Springs Eternal, the main mission that tracks the defense modules.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">5. Watchtower</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Southwest of arrival</td><td class="px-4 py-2.5 text-[#b4b4b4]">Interact with the statue at the top of the Sunreach Watchtower to clear the fog from the whole region map. It also works as a fast travel point.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">6. Six modules</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Across the islands</td><td class="px-4 py-2.5 text-[#b4b4b4]">Follow each beam of light to its defense module and switch it off. A cutscene plays when the whirlwind drops.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">7. Azure Covenant Tower</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Azure Tapestry (-423, -1426)</td><td class="px-4 py-2.5 text-[#b4b4b4]">Auri and Shaolong, level 68, Water and Dragon. Electric punishes the Water half, Ice punishes the Dragon half.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Talk to the citizen before touching any module. Hope Springs Eternal is the mission that tracks the six shutdowns, and walkthroughs warn that sweeping first and talking later leaves objectives in a confusing state. The citizen stands by the Warp Altar where you arrive, so this costs ten seconds.
+      </p>
+      <p>
+        Getting between islands has four options. A flying mount is fastest and makes the module sweep trivial. Warp Altars on each island teleport you to another island in a fixed direction, the intended route without a strong flyer. Purple orbs floating near island edges warp you to a random spot in the region, useful when stuck and useless for reaching a specific module. Large pink buds release a powder that cuts gravity for a short window, turning risky jumps and long drops into safe ones. Whichever you use, watch mount stamina on long hops; the gaps are wide and the floor is a long way down.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: DEFENSE MODULES ===== -->
+  <section class="mb-12">
+    <h2 id="modules" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      4. All six defense modules
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      A permanent whirlwind of flying rock seals the Azure Covenant Tower, and six defense modules power it. Each active module projects a beam of light into the sky, so the beams are your navigation markers and the coordinates below are the backup. Community mapping from several guides agrees on these spots within a few units; treat the last digit as approximate.
+    </p>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Coordinates</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Zone</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Landmark</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">-549, -1318</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Dragonmark Peak</td><td class="px-4 py-2.5 text-[#b4b4b4]">Middle of a small pond just above Jetragon's spawn. Expect the level 70 Alpha nearby.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">-474, -1347</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Azure Tapestry</td><td class="px-4 py-2.5 text-[#b4b4b4]">Top of a tower patrolled by Azure Covenant Enforcers, northwest of the boss tower.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">-578, -1501</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Waterlily Gorge</td><td class="px-4 py-2.5 text-[#b4b4b4]">Top of an Enforcer tower in the southwest of the region.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">-437, -1522</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Crystalline Archipelago</td><td class="px-4 py-2.5 text-[#b4b4b4]">Top of an Enforcer tower, south of the whirlwind.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">-259, -1398</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Azure Woodland</td><td class="px-4 py-2.5 text-[#b4b4b4]">Bottom of a deep hole or small cave on the eastern islands. Approach from above and look inside, the one most players miss.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">-231, -1468</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Enchanted Firmament</td><td class="px-4 py-2.5 text-[#b4b4b4]">Middle of a small pond, close to where you first arrive.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Order does not matter. A sensible sweep starts at the pond near arrival, crosses to the eastern hole, then works west through the three Enforcer towers and finishes at Dragonmark Peak, where you can size up Jetragon on the same trip. Light every fast travel statue you pass; the sweep crosses most of the region anyway.
+      </p>
+      <p>
+        Multiplayer has a catch two guides agree on: every player disables the modules for themselves. A host-only sweep leaves the whirlwind standing for the rest of the group, so run the route together or send everyone through it before gathering at the tower.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: WHAT IS UP THERE ===== -->
+  <section class="mb-12">
+    <h2 id="inside" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      5. What is up there: statues, Jetragon, Soralite
+    </h2>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Sunreach has seven named zones and six Great Eagle Statues. Dragonmark Peak and Azure Woodland have no statue, so those two are flown into every time. Coordinates below come from two statue listings that agree within a few units.
+    </p>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Fast travel statue</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Coordinates</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Puts you next to</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Enchanted Firmament</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">-214, -1512</td><td class="px-4 py-2.5 text-[#b4b4b4]">The arrival area and the citizen who starts Hope Springs Eternal.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Crystalline Archipelago</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">-386, -1537</td><td class="px-4 py-2.5 text-[#b4b4b4]">The southern islands and the Sunreach Skies dungeon entrance.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Waterlily Gorge</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">-531, -1499</td><td class="px-4 py-2.5 text-[#b4b4b4]">Western Soralite ground and the level 69 dragon Alphas.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Farcry Marsh</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">-325, -1412</td><td class="px-4 py-2.5 text-[#b4b4b4]">The best all-round hub; several Alphas sit within a short flight.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">The Azure Tapestry</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">-478, -1382</td><td class="px-4 py-2.5 text-[#b4b4b4]">Closest statue to Jetragon, a short flight northwest.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Azure Covenant Tower Entrance</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">-432, -1425</td><td class="px-4 py-2.5 text-[#b4b4b4]">The boss tower door itself, once the whirlwind is down.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="w-full h-64 bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden my-6">
+      <img
+        src="/images/jetragon.webp"
+        alt="Jetragon, the level 70 Legendary Alpha that now spawns in Sunreach"
+        class="w-full h-full object-contain"
+        loading="lazy"
+      />
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Jetragon circles a separate island at (-553, -1332) in the northwest, near Dragonmark Peak, at level 70. It is pure Dragon, weak to Ice, and it attacks on sight, so bring an Ice team, your best spheres, and a plan for the steep drops around its platform. Riding it takes Technology level 70 for the Missile Launcher saddle, lowered from 79 in patch 1.0.3. Our <a href="/pals/jetragon/" class="text-[#3ecf8e] hover:underline">Jetragon page</a> covers stats and breeding; if it is down when you arrive, the <a href="/legendary-respawn-time/" class="text-[#3ecf8e] hover:underline">respawn guide</a> covers the wait.
+      </p>
+      <p>
+        Soralite nodes look like indigo boulders ringed with blue crystals, and a regular pickaxe does nothing to them. Community guides put the tool at Technology level 54, the Plasma Multicutter, with smelting at an Ancient Furnace from Technology level 66; one guide gives the ingot recipe as 2 Soralite plus 2 Pure Quartz, and Pure Quartz does not spawn in Sunreach, so stock up on the surface first. Clusters sit near the Farcry Marsh and Waterlily Gorge statues, which makes statue-hopping the farming loop.
+      </p>
+      <p>
+        The wild roster is mostly new 1.0 species. One regional guide lists Valentail, Snock, Souffline, Lapiron, Puffolt, Hoodle, Slowatt, Bakemi, Solmora, Lapure, Dynamoff, and Tropicaw as Sunreach regulars, with Eidrolon and Ophydia as the combat-worthy boss catches, and a Sunreach Skies dungeon entered near the Farcry Marsh statue. Treat that list as a lead rather than a census; the legendary angle stays Jetragon, Auri, and the Panthalus chain.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: AFTER THE TOWER ===== -->
+  <section class="mb-12">
+    <h2 id="after" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      6. After Auri: what Sunreach unlocks next
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The first Auri and Shaolong clear pays 5 Ancient Technology Points plus character and Pal EXP, and two guides agree it also unlocks Hard Mode rematches for every tower boss you have already cleared. Talk to Auri after the fight to close out the Sunreach mission thread; the story then points at Panthalus, the colossal legendary whose capture opens the World Tree. That chain runs through the Ancient Civilization Researcher, four Echobones, and the Echoing Flute, and our <a href="/pals/panthalus/" class="text-[#3ecf8e] hover:underline">Panthalus page</a> walks it in full.
+      </p>
+      <p>
+        Since 1.1, the tower clear also feeds recruitment. Finish Hope Springs Eternal and the side mission After a Thousand Autumns, Spring appears, ending with Auri and Auri &amp; Shaolong joining at level 75 with Watering 8 for your base. The <a href="/auri-recruitment/" class="text-[#3ecf8e] hover:underline">Auri recruitment guide</a> has the coordinates, and the <a href="/1.1-update/" class="text-[#3ecf8e] hover:underline">Side by Side update guide</a> covers all eight recruitable bosses. Bjorn, the boss who gated your entry, has his own chain too; see the <a href="/bjorn-recruitment/" class="text-[#3ecf8e] hover:underline">Bjorn recruitment guide</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 7: UNCONFIRMED ===== -->
+  <section class="mb-12">
+    <h2 id="unconfirmed" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      7. What is not confirmed
+    </h2>
+    <ul class="space-y-2 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+      <li><strong class="text-[#fafafa]">Flying in without the portal:</strong> most guides say a mount cannot reach Sunreach early. One detailed route guide reports a climb is possible with endgame flyers, lowest ground about 350 meters up, invisible barriers around higher islands. No second source confirms a successful pre-portal landing, so this guide treats the portal as the route.</li>
+      <li><strong class="text-[#fafafa]">Exact module and statue coordinates:</strong> several community maps agree within a few units, and one notes terrain shifted in v1.0.4. Use the light beams and landmarks first, coordinates second.</li>
+      <li><strong class="text-[#fafafa]">Auri's tower timer:</strong> a 1.0-era guide gives the fight a 5-minute timer, while 1.1 recruitment guides describe tower battles at ten minutes. Plan for the shorter clock until a current source settles it.</li>
+      <li><strong class="text-[#fafafa]">Soralite recipe numbers:</strong> the Plasma Multicutter and Ancient Furnace technology levels come from one detailed guide, with a second confirming ingots at level 66 in an Ancient Furnace. The 2 Soralite plus 2 Pure Quartz recipe is single-source.</li>
+      <li><strong class="text-[#fafafa]">The full exclusive Pal list:</strong> the species named above come from one regional guide. A game-file census of Sunreach spawns would settle which of them spawn nowhere else.</li>
+    </ul>
+  </section>
+
+  <!-- ===== SECTION 8: ACTION CLOSING ===== -->
+  <section class="mb-12">
+    <h2 id="first" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      8. What to do first
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        If Bjorn is still standing, that fight is your whole preparation: cold-resistant gear, a Fire and Dragon team, level 58 or better. If you cleared Feybreak before 1.0, skip straight to the tower roof and take the altar.
+      </p>
+      <p>
+        On arrival, talk to the citizen, climb the watchtower, then run the module sweep while lighting every statue you pass. Finish at Dragonmark Peak to scout Jetragon, drop the whirlwind, and take Auri's tower with Electric and Ice coverage. Save the Jetragon capture attempt for a dedicated trip with spheres and an Ice team; the unlock trip already pays for itself in statues, Soralite, and the road to Panthalus.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 9: FAQ ===== -->
+  <section class="mb-12">
+    <h2 id="faq" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      9. FAQ
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Sources
+    </h2>
+    <ul class="space-y-2 text-sm text-[#898989] leading-relaxed list-disc pl-5">
+      <li>Pocketpair, Palworld v1.0 Official Release Changelog (Steam announcement, 2026-07-10): Sunreach as Paldium-held floating islands, new Pals and tower boss, Soralite only in Sunreach, level cap 80. Hero image from the same announcement.</li>
+      <li><a href="https://www.keengamer.com/articles/guides/how-to-reach-sunreach-and-the-sky-islands-in-palworld-1-0/" class="text-[#3ecf8e] hover:underline">KeenGamer, How to Reach Sunreach and the Sky Islands</a> (2026-07-14): Feybreak gate and altar, pre-1.0 clears counting, anti-air turrets, watchtower map reveal, traversal options, multiplayer modules, the fly-in claim and its limits.</li>
+      <li><a href="https://egamersworld.com/blog/palworld-sunreach-guide-unlock-defense-modules-sor-MYR38x1prB" class="text-[#3ecf8e] hover:underline">EGamersWorld, Palworld Sunreach Guide</a> (2026-07-31): module coordinates and landmarks, Auri level 68 and 5 Ancient Technology Points, Soralite tooling, regional Pal list, Sunreach Skies dungeon.</li>
+      <li><a href="https://www.gamemall.org/en/games/wiki-library/palworld/hope-springs-eternal-b1d3de69ff73" class="text-[#3ecf8e] hover:underline">GameMall, Hope Springs Eternal</a> and <a href="https://Www.Trueachievements.com/a649165/sunreach-sovereign-achievement" class="text-[#3ecf8e] hover:underline">TrueAchievements, Sunreach Sovereign</a>: citizen at (-284, -1467), six module coordinates by zone, tower at (-423, -1426), cutscene when the barrier drops.</li>
+      <li><a href="https://palworld-db.com/guides/how-to-get-to-sunreach-island" class="text-[#3ecf8e] hover:underline">Palworld DB, Sunreach Island guide</a> and <a href="https://www.gamemall.org/en/games/wiki-library/palworld/great-eagle-statue-3d3effd4fc37" class="text-[#3ecf8e] hover:underline">GameMall, Great Eagle Statue</a>: six statue names and coordinates, seven named zones, Alpha levels 65 to 70.</li>
+      <li><a href="https://www.exitlag.com/blog/jetragon-palworld/" class="text-[#3ecf8e] hover:underline">ExitLag, Jetragon location guide</a> and <a href="https://timesaver.gg/blog/palworld-how-to-get-jetragon" class="text-[#3ecf8e] hover:underline">TimeSaver, How to Get Jetragon in 1.0</a>: Jetragon level 70 at (-553, -1332), Azure Tapestry statue as closest waypoint, saddle Technology level 70 after patch 1.0.3, Mount Obsidian spawn gone.</li>
+    </ul>
+    <p class="text-xs text-[#898989] leading-relaxed mt-4">
+      First published 2026-12-23. Fan guide, not affiliated with Pocketpair. Numbers checked against the sources above on 2026-12-23.
+    </p>
+  </section>
+
+  <!-- RELATED LINKS -->
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/pals/jetragon/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Jetragon: Location, Stats, Breeding →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The level 70 Alpha waiting on the northwest island, and why it still tops the mount list.
+        </p>
+      </a>
+      <a href="/auri-recruitment/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Recruit Auri →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Clear her tower, walk the conversation chain, and take home a level 75 pair with Watering 8.
+        </p>
+      </a>
+      <a href="/pals/panthalus/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Panthalus: The Guaranteed Legendary →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The Echobone chain that starts after Auri's tower and ends at the World Tree door.
+        </p>
+      </a>
+      <a href="/bjorn-recruitment/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Recruit Bjorn →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The gatekeeper himself joins after three Predator fights, with Cooling 8 for your base.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- SHARE SECTION -->
+  <div class="mt-10 bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-8 text-center">
+    <h2 class="text-lg font-normal mb-2">Heading up to Sunreach?</h2>
+    <p class="text-sm text-[#898989] mb-5">Share this with anyone still trying to fly up there from the ocean.</p>
+    <div class="flex justify-center">
+      <ShareButtons title="How to Unlock Sunreach in Palworld" />
+    </div>
+    <p class="text-[10px] text-[#4d4d4d] mt-4">Bookmark this page. Talk to the citizen before you touch the modules.</p>
+  </div>
+</BaseLayout>
