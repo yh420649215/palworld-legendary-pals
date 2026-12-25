@@ -1,0 +1,389 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareButtons from '../modules/seo/ShareButtons.astro';
+
+const faqItems = [
+  {
+    question: 'How do you awaken a Pal in Palworld?',
+    answer: 'Craft an Awakening Crystal of the Pal element at an Ancient Workbench, then use the crystal from your inventory on a Pal in your party. The crystal costs 50 Radiant Gems of that element plus 10 World Tree Holy Water. Awakening is permanent and each Pal can receive it once.',
+  },
+  {
+    question: 'Why can I not select my Pal for the Awakening Crystal?',
+    answer: 'The crystal only accepts Pals of its own element, and guides agree the target has to be in your active party when you use it. Move the Pal out of the Palbox, check its element against the crystal name, and try again. A dual-element Pal needs a crystal matching one of its elements, so check which crystal the inventory screen highlights.',
+  },
+  {
+    question: 'How much stronger does Awakening make a Pal?',
+    answer: 'Pocketpair never published the number. Game-file readers and controlled measurements put the visible gain at roughly 7 to 10 percent on HP, Attack, and Defense, stacking with condensation stars, souls, talents, and passives. Work Speed does not move, so base workers gain nothing you can feel.',
+  },
+  {
+    question: 'What is the mutation chance in Palworld?',
+    answer: 'Pocketpair calls it a low chance and stops there. Community data puts the base rate near 1 percent per egg. Extravagant Vegetable Cake adds 2 percentage points, and recruited Victor adds 2 more while he works at the base, which lands near 5 percent, about 1 egg in 20. Treat those as planning numbers.',
+  },
+  {
+    question: 'Why did my mutated egg hatch a different species?',
+    answer: 'That is the system working. A mutated egg hatches a rarer Pal than the pair would normally produce, with higher stat potential and one of five mutation-only passives: Babysitter, Heavily Armored, Idiosyncratic, Immortality, or Sky Strider. The species is part of the roll, so mutation farming is a passive hunt, not a species hunt.',
+  },
+  {
+    question: 'Can the Breeding Farm produce a Radiant Mutated Egg?',
+    answer: 'No. The Radiant Mutated Egg added in 1.1 comes only from breeding at the Ancient Hatchery, which unlocks at Technology level 76 for 8 Ancient Technology Points. The Breeding Farm still produces normal Mutated Eggs, and everything that raises mutation odds helps both rolls.',
+  },
+  {
+    question: 'Which cake should I bake for mutations?',
+    answer: 'Extravagant Vegetable Cake, Technology level 60. Pocketpair called it Deluxe Vegetable Cake in the 1.0 notes; the in-game item carries the Extravagant name. It is the only cake that raises mutation odds. Vegetable Cake gives two eggs per cycle at the base rate, which wins when eggs per hour is your bottleneck and cake ingredients are tight.',
+  },
+  {
+    question: 'Should I awaken a Pal before or after condensing it?',
+    answer: 'Order does not change the math, since the bonuses stack. Spend the crystal last anyway. Fifty Radiant Gems is the expensive part of the build, and waiting until the Pal has its final passives and stars means the crystal never lands on a Pal you later replace.',
+  },
+];
+---
+
+<BaseLayout
+  title="Palworld Awakening and Mutation Guide"
+  description="Awaken Pals with Radiant Gems and farm Mutated Eggs in Palworld: crystal costs, cake odds, five mutation passives, and the Radiant egg."
+  ogImage="/images/1.1-egg.webp"
+  datePublished="2026-12-24"
+  dateModified="2026-12-24"
+>
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        Palworld <span class="text-[#3ecf8e]">Awakening and Mutation</span> Guide
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Palworld 1.1</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">Endgame Systems</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      One egg in twenty can hatch a Pal stronger than its parents were ever going to make, and one crystal can add roughly a tenth to a finished Pal for good. Awakening and Mutation arrived together in Palworld 1.0 as the two layers that sit on top of breeding, condensation, and souls. Mutation is a breeding roll you farm. Awakening is a World Tree purchase you plan. Since 1.1 they also feed each other, because the rarest egg in the game hatches already awakened.
+    </p>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR</p>
+      <ul class="space-y-1.5 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+        <li><strong class="text-[#fafafa]">Awakening cost:</strong> one element-matched Awakening Crystal per Pal, crafted at the Ancient Workbench from 50 Radiant Gems of that element plus 10 World Tree Holy Water. Permanent, once per Pal.</li>
+        <li><strong class="text-[#fafafa]">Awakening payoff:</strong> roughly 7 to 10 percent more HP, Attack, and Defense on the status screen, stacking with stars and souls. Pocketpair never published the exact formula.</li>
+        <li><strong class="text-[#fafafa]">Mutation odds:</strong> community data puts the base rate near 1 percent per egg. Extravagant Vegetable Cake adds 2 points and recruited Victor adds 2 more at his base, landing near 1 egg in 20.</li>
+        <li><strong class="text-[#fafafa]">Mutation payoff:</strong> a rarer species than the pair normally makes, higher stat potential, and one of five exclusive passives: Babysitter, Heavily Armored, Idiosyncratic, Immortality, Sky Strider.</li>
+        <li><strong class="text-[#fafafa]">The 1.1 jackpot:</strong> breeding at the Ancient Hatchery can produce a Radiant Mutated Egg, about 1 in 33 eggs at the best setup by community estimates. It hatches a four-star, already awakened Alpha with perfect talents.</li>
+        <li><strong class="text-[#fafafa]">Order of operations:</strong> farm mutations while you breed, awaken only the Pal you are keeping. The crystal is the last purchase in a build, never the first.</li>
+      </ul>
+    </div>
+    <div class="w-full bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden mt-6">
+      <img
+        src="/images/1.1-egg.webp"
+        alt="A Radiant Mutated Egg glowing inside the Ancient Hatchery in Palworld"
+        class="w-full h-auto"
+        loading="eager"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">A Radiant Mutated Egg in the Ancient Hatchery, the 1.1 outcome where Mutation hands you Awakening for free. Image: Pocketpair.</p>
+    <p class="text-sm text-[#898989] leading-relaxed mt-4">
+      Spoiler note: both systems are endgame content. The steps below name regions, bosses, and items, and skip story scenes.
+    </p>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="two-systems" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      1. Two systems, two different grinds
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">System</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where it happens</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">What you control</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">What you get</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Awakening</td><td class="px-4 py-2.5 text-[#b4b4b4]">World Tree farming, Ancient Workbench crafting, inventory use</td><td class="px-4 py-2.5 text-[#b4b4b4]">Exactly which Pal, exactly when</td><td class="px-4 py-2.5 text-[#b4b4b4]">Permanent HP, Attack, and Defense gain on one Pal</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Mutation</td><td class="px-4 py-2.5 text-[#b4b4b4]">Breeding Farm or Ancient Hatchery, any cake</td><td class="px-4 py-2.5 text-[#b4b4b4]">The odds, through cake choice and Victor</td><td class="px-4 py-2.5 text-[#b4b4b4]">A rarer species with high talents and an exclusive passive</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Radiant Mutated Egg</td><td class="px-4 py-2.5 text-[#b4b4b4]">Ancient Hatchery only, since 1.1</td><td class="px-4 py-2.5 text-[#b4b4b4]">Parent strength plus the same odds levers</td><td class="px-4 py-2.5 text-[#b4b4b4]">Four-star awakened Alpha, perfect talents, mutation passive</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Pocketpair introduced both in the 1.0 changelog on 2026-07-10. Awakening gathers Radiant Gems hidden in the World Tree and spends them on a favorite Pal. Mutation gives breeding a low chance of producing a Pal stronger than the normal result, with higher stats and a unique passive skill. The changelog published no rates and no percentages, which is why every exact number in this guide carries a community-data label.
+      </p>
+      <p>
+        The practical split matters for legendary hunters. A bred <a href="/frostallion-noct-breeding/" class="text-[#3ecf8e] hover:underline">Frostallion Noct</a> or a caught <a href="/pals/jetragon/" class="text-[#3ecf8e] hover:underline">Jetragon</a> gains from Awakening the moment you can afford the crystal. Mutation never improves a Pal you already own. It improves the next egg, which makes it a project you run alongside every long breeding queue rather than a step you finish.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="awakening" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      2. Awakening: the crystal, the cost, the payoff
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Nine elements means nine crystals, from Neutral Awakening Crystal to Dark Awakening Crystal, and each one works only on Pals of its own element. Every recipe has the same shape: 50 Radiant Gems of the matching element plus 10 World Tree Holy Water, crafted at the Ancient Workbench. Game8, KeenGamer, and the Fextralife wiki all list the same cost, and game-file readers put the craft at 30,000 work, so queue it with your best Handiwork Pals assigned.
+      </p>
+    </div>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Requirement</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Detail</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Ancient Workbench</td><td class="px-4 py-2.5 text-[#b4b4b4]">Technology level 67, 5 Technology Points. Build cost: 50 Soralite Ingot, 5 AI Core, 20 Bio Battery, and 2,000 power. Pals operate it; you cannot craft at it by hand.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Radiant Gems x50</td><td class="px-4 py-2.5 text-[#b4b4b4]">Element must match the Pal. Gems drop inside the World Tree from Pals of the same element.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">World Tree Holy Water x10</td><td class="px-4 py-2.5 text-[#b4b4b4]">Farmed inside the World Tree from Pal drops, Teafant Springs, expeditions, and fishing.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">The Pal</td><td class="px-4 py-2.5 text-[#b4b4b4]">In your active party when you use the crystal from the inventory. One awakening per Pal, permanent, no reroll.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The payoff shows up as a glowing marker on the Pal and a higher stat line. Measured reports and game-file analysis agree on the visible range, roughly 7 to 10 percent across HP, Attack, and Defense, with the exact figure depending on how much of the displayed total comes from flat base values and Trust. It stacks with condensation stars, Pal Souls, talents, and passives, so it lands hardest on a Pal that already has everything else. Work Suitability and Work Speed stay untouched.
+      </p>
+      <p>
+        Two free sources exist. Wild Lucky Pals can spawn already awakened, with community data putting the chance at 5 percent for levels 26 to 50 and 10 percent from level 51. And since 1.1, every Radiant Mutated Egg hatches awakened, which section 5 covers. Neither replaces the crystal for a specific legendary you already raised.
+      </p>
+    </div>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">Budget the gems before you spend them</p>
+      <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+        Radiant Gems now have a second buyer. Each recruitable tower boss has a stronger level 80 version at the World Tree that costs 25 Radiant Gems of a set element, as the <a href="/1.1-update/" class="text-[#3ecf8e] hover:underline">Side by Side guide</a> tables out. Fifty gems spent awakening a Dark Pal is also two boss upgrades you did not buy. Decide which purchase comes first, element by element.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="farming" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      3. Farming Radiant Gems and Holy Water
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Both ingredients live in the World Tree, the region behind <a href="/pals/panthalus/" class="text-[#3ecf8e] hover:underline">Panthalus</a> and its barrier. If that door is still closed, the <a href="/sunreach-unlock/" class="text-[#3ecf8e] hover:underline">Sunreach guide</a> walks the road that leads there. Inside, Pals run level 70 and above, so arrive with endgame gear and a team that clears packs fast.
+      </p>
+      <p>
+        Radiant Gems drop from World Tree Pals in the Pal's own element. Our <a href="/victor-recruitment/" class="text-[#3ecf8e] hover:underline">Victor guide</a> verified the rates while pricing his level 80 version: level 70 Pals drop 1 to 3 gems at a 50 percent rate, and level 80 Pals drop 10 to 20 every time. That second line is the whole farm. Five level 80 Pals of the right element can cover a crystal, while level 70 packs turn the same crystal into an evening of work. Hunt the element you need, at the highest level you can clear safely.
+      </p>
+      <p>
+        Holy Water is the softer grind since patch 1.0.3. World Tree Pals drop it alongside gems, Teafant Springs hand over a stack per interaction, expeditions to the World Tree return it passively, and fishing spots in the region pull it up in bulk. Game8's tested fishing numbers run into the dozens per session, and the Forbidden Area expedition returns the largest passive haul. Ten bottles per crystal stops being the bottleneck quickly; the 50 matched gems stay the real cost.
+      </p>
+    </div>
+    <div class="w-full h-64 bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden my-6">
+      <img
+        src="/images/jetragon.webp"
+        alt="Jetragon, a Dragon legendary that takes a Dragon Awakening Crystal"
+        class="w-full h-full object-contain"
+        loading="lazy"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">Jetragon is pure Dragon, so its crystal eats 50 Dragon Radiant Gems. Pick your first awakening by which element you can farm at level 80. Image: Pocketpair.</p>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="mutation" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      4. Mutation: odds, cakes, and the five passives
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Every egg from a Breeding Farm or the Ancient Hatchery rolls for mutation. Pocketpair describes the chance only as low. Community data from game files and large breeding tests converges on about 1 percent per egg at base, with two levers that each add 2 percentage points: Extravagant Vegetable Cake in the breeding structure, and recruited Victor assigned to the same base, where his DNA Modification passive raises mutation odds while he works. The levers combine.
+      </p>
+    </div>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Setup</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Mutation chance per egg</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Eggs per mutation, on average</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Any cake without a mutation bonus</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">About 1%</td><td class="px-4 py-2.5 text-[#b4b4b4]">About 100</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Vegetable Cake</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">About 1%, two eggs per cycle</td><td class="px-4 py-2.5 text-[#b4b4b4]">About 50 cycles</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Extravagant Vegetable Cake</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">About 3%</td><td class="px-4 py-2.5 text-[#b4b4b4]">About 33</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Extravagant cake plus Victor at the base</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">About 5%</td><td class="px-4 py-2.5 text-[#b4b4b4]">About 20</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The cake ladder from 1.0 bends one roll each. Mushroom Cake (Technology level 30) improves stat talents at hatch. Vegetable Cake (level 47) produces two eggs per cycle. Extravagant Vegetable Cake (level 60) raises mutation odds and stat growth; Pocketpair's changelog calls the same item Deluxe Vegetable Cake, so both names in guides point at one recipe: 12 Flour, 8 Cotton Candy, 10 Potato, 6 Onion, 8 Carrot, baked in a Large-Scale Stone Oven or Ancient Kitchen. Special Cake (level 74) improves passive inheritance from the parents, which is the cake for a final breeding attempt with prepared parents. Our <a href="/breeding-how-to/" class="text-[#3ecf8e] hover:underline">breeding guide</a> covers the underlying inheritance rules.
+      </p>
+      <p>
+        A mutated egg hatches an Alpha of a rarer species than the pair would normally produce, with stat talents rolled high and one passive from a pool of five that ordinary breeding cannot produce. The passive arrives on top of whatever the parents pass down. Community data puts mutated talents in the 90 to 100 range; treat the exact floor as unconfirmed, since guides disagree on the details below.
+      </p>
+    </div>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Mutation passive</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Effect</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Who wants it</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Immortality</td><td class="px-4 py-2.5 text-[#b4b4b4]">5% life steal, +100% HP regeneration, +15% Attack</td><td class="px-4 py-2.5 text-[#b4b4b4]">Combat carries. The best roll in the pool for a fighter.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Idiosyncratic</td><td class="px-4 py-2.5 text-[#b4b4b4]">+50% HP regeneration for Pal and player, +25% Defense, immune to Poison and Burn</td><td class="px-4 py-2.5 text-[#b4b4b4]">Tanks and boss teams that die to damage over time.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Babysitter</td><td class="px-4 py-2.5 text-[#b4b4b4]">Egg production and incubation 30% faster at the base</td><td class="px-4 py-2.5 text-[#b4b4b4]">Breeding bases. It speeds up every future mutation hunt.</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Heavily Armored</td><td class="px-4 py-2.5 text-[#b4b4b4]">Immune to explosion damage</td><td class="px-4 py-2.5 text-[#b4b4b4]">Niche defense, mostly a reroll on a combat Pal.</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Sky Strider</td><td class="px-4 py-2.5 text-[#b4b4b4]">Two extra jumps while riding the Pal</td><td class="px-4 py-2.5 text-[#b4b4b4]">Mounts. Some guides list it as Skymarcher; same passive.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The five effects above match across game-file readers and guide sites, with one older outlier listing Idiosyncratic at +20 percent Defense and Immortality with full life steal. Current data says +25 percent and 5 percent, and patch 1.0.4 fixed Idiosyncratic not activating, so older pages describe a broken passive. Once a mutated Pal exists, breeding it onward can pass the passive to offspring through normal inheritance, which is how a Babysitter line or an Immortality line gets built.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="radiant" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      5. The Radiant Mutated Egg: where the two systems meet
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Version 1.1 added a second roll inside the first. Breeding at the Ancient Hatchery can produce a Radiant Mutated Egg, and Pocketpair's notes say only that the chance is rare and the hatch can be a more powerful Pal of various species. The Ancient Hatchery unlocks at Technology level 76 for 8 Ancient Technology Points and builds from 100 Paloxite Ingot, 50 AI Core, 30 Ancient Civilization Parts, and 20 Ancient Civilization Core, with base power connected. The Breeding Farm never produces Radiant eggs.
+      </p>
+      <p>
+        Community testing since launch fills in the shape. The Radiant egg comes out of the same mutation roll, so the cake and Victor levers apply, and parent strength gates the result: strong same-species pairs such as two Jetragon, two Aegidron, or two Lyleen are the reported producers, while weak pairs mutate into ordinary results. Estimates put the Radiant rate near 0.6 percent per egg at base, about 1 in 167, rising to about 1.8 percent with Extravagant Vegetable Cake and about 3 percent, 1 in 33, with cake plus Victor. One published test ran 2,277 eggs at the best setup, which is the scale of evidence behind those figures. Pocketpair has published none of them.
+      </p>
+    </div>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Trait</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Normal Mutated Egg</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Radiant Mutated Egg</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Where</td><td class="px-4 py-2.5 text-[#b4b4b4]">Breeding Farm or Ancient Hatchery</td><td class="px-4 py-2.5 text-[#b4b4b4]">Ancient Hatchery only</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Species</td><td class="px-4 py-2.5 text-[#b4b4b4]">Rarer than the parents' normal child</td><td class="px-4 py-2.5 text-[#b4b4b4]">Random from a wider pool, up to Golden Chikipi</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Talents</td><td class="px-4 py-2.5 text-[#b4b4b4]">High, reported 90 to 100</td><td class="px-4 py-2.5 text-[#b4b4b4]">100 in all three</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Condensation</td><td class="px-4 py-2.5 text-[#b4b4b4]">Reported 2 stars, unconfirmed</td><td class="px-4 py-2.5 text-[#b4b4b4]">4 stars, fully condensed</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Awakening</td><td class="px-4 py-2.5 text-[#b4b4b4]">Not awakened</td><td class="px-4 py-2.5 text-[#b4b4b4]">Already awakened</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Work Suitability</td><td class="px-4 py-2.5 text-[#b4b4b4]">Normal for the species</td><td class="px-4 py-2.5 text-[#b4b4b4]">One job raised to level 10</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Passive</td><td class="px-4 py-2.5 text-[#b4b4b4]">One of the five mutation passives</td><td class="px-4 py-2.5 text-[#b4b4b4]">One of the five mutation passives</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Read the Radiant column as saved grinding. Four stars normally costs 48 duplicates. Awakening normally costs 50 matched gems. Perfect talents normally cost a breeding project or a stack of fruit. A Radiant hatch skips all three, at the price of a species you did not choose. The rarest result, Golden Chikipi, hatches only from Radiant eggs and cannot be bred or caught, by every current account.
+      </p>
+      <p>
+        Cake economics decide whether the hunt is sane. Each Extravagant Vegetable Cake covers one egg, and 1 in 33 means about 33 cakes per Radiant egg on average, before Victor's research and egg-speed bonuses shorten the calendar time. Stockpile Flour, Cotton Candy, Potato, Onion, and Carrot first, station Victor at the hatchery base, and run strong parents you also want condensation copies from, so the 32 ordinary eggs still pay rent. The <a href="/breeding-cheat-sheet/" class="text-[#3ecf8e] hover:underline">breeding cheat sheet</a> holds the legendary combinations worth running as parents.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="unconfirmed" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      6. What is not confirmed
+    </h2>
+    <ul class="space-y-2 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+      <li><strong class="text-[#fafafa]">The exact Awakening formula:</strong> visible gains of 7 to 10 percent are consistent across measurements. Game-file readers disagree on the internal constant behind it, with values of 1.1 and 1.5 both reported from different builds, and neither reads directly as the status-screen gain. Trust the before-and-after numbers on your own Pal.</li>
+      <li><strong class="text-[#fafafa]">Official mutation and Radiant rates:</strong> Pocketpair published no percentages for either roll. The 1, 3, and 5 percent mutation figures and the 1-in-167 to 1-in-33 Radiant figures are community data and large-sample testing, solid for planning and still estimates.</li>
+      <li><strong class="text-[#fafafa]">Normal mutated hatch details:</strong> talent floor, condensation stars, and work suitability on a normal Mutated Egg differ between guides. The Radiant column is consistent across sources; the normal column is not, so check each hatch.</li>
+      <li><strong class="text-[#fafafa]">The Radiant species pool:</strong> which species can hatch, and Golden Chikipi's exact share, are still being documented from hatches. Strong-parent gating is reported by several testers, with the precise threshold unpublished.</li>
+      <li><strong class="text-[#fafafa]">Holy Water spring yield:</strong> guides report 5 to 10 per Teafant Spring interaction, one reports 30 on a ten-minute cycle, and expeditions plus fishing now outproduce springs anyway. Farm the method your base already supports.</li>
+    </ul>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="first" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      7. What to do first
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        If you are still breeding toward your endgame team, start with Mutation because it costs nothing extra to run. Bake Extravagant Vegetable Cake for the queue you already have, recruit Victor and station him at the breeding base, and let the 1-in-20 roll work while you farm passives. A Babysitter or Immortality hatch changes the next month of breeding.
+      </p>
+      <p>
+        If your team is built and the World Tree is open, pick one Pal and one element. Farm level 80 Pals of that element until 50 gems are banked, keep 25 gems aside if a level 80 boss version shares the element, craft the crystal at the Ancient Workbench, and spend it on the Pal with final passives and four stars. Then build the Ancient Hatchery and let strong parents chase the Radiant egg in the background. Awakening finishes a Pal. Mutation, given enough eggs, occasionally hands you a finished one.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="faq" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      8. FAQ
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Sources
+    </h2>
+    <ul class="space-y-2 text-sm text-[#898989] leading-relaxed list-disc pl-5">
+      <li>Pocketpair, Palworld v1.0 Official Release Changelog (Steam announcement, 2026-07-10): Awakening with Radiant Gems from the World Tree, Mutation as a low-chance stronger breeding result with a unique passive, and the four new cakes. Pocketpair, Side by Side v1.1 notes (2026-12-15): Radiant Mutated Eggs from Ancient Hatchery breeding. Hero image from the 1.1 announcement.</li>
+      <li><a href="https://game8.co/games/palworld/archives/610453" class="text-[#3ecf8e] hover:underline">Game8, Awakening Guide</a> and <a href="https://www.keengamer.com/articles/guides/palworld-1-0-how-to-farm-radiant-gems-and-awaken-pals/" class="text-[#3ecf8e] hover:underline">KeenGamer, Radiant Gems and Awakening</a>: crystal cost of 50 gems plus 10 Holy Water, Ancient Workbench at level 67 with its build cost, element matching, inventory use on a party Pal.</li>
+      <li><a href="https://palpedia.com/guides/awakening" class="text-[#3ecf8e] hover:underline">Palpedia, Awakening Guide</a> and <a href="https://palboard.com.br/en/blog/palworld-mutation-and-awakening-guide" class="text-[#3ecf8e] hover:underline">PalBoard, Mutation and Awakening</a>: game-file multiplier readings, visible 7 to 10 percent gain, work speed untouched, Lucky Pals spawning awakened.</li>
+      <li><a href="https://game8.co/games/Palworld/archives/610394" class="text-[#3ecf8e] hover:underline">Game8, World Tree Holy Water</a> and <a href="https://www.keengamer.com/articles/guides/palworld-1-0-world-tree-holy-water-locations-and-farming-guide/" class="text-[#3ecf8e] hover:underline">KeenGamer, Holy Water locations</a>: Pal drops, Teafant Springs, and the 1.0.3 expedition and fishing sources.</li>
+      <li><a href="https://cardnexus.app/palworld/game/mutated-eggs" class="text-[#3ecf8e] hover:underline">CardNexus, Mutated Eggs</a> and <a href="https://www.palmods.gg/guides/whats-new/mutation" class="text-[#3ecf8e] hover:underline">PalMods, Mutation Guide</a>: 1 percent base rate, cake and Victor bonuses, the five mutation passives with values.</li>
+      <li><a href="https://www.keengamer.com/articles/guides/palworld-1-0-all-new-cakes-how-to-make-them/" class="text-[#3ecf8e] hover:underline">KeenGamer, All New Cakes</a>: cake unlock levels, recipes, and the Deluxe versus Extravagant naming.</li>
+      <li><a href="https://cardnexus.app/palworld/game/radiant-mutated-egg" class="text-[#3ecf8e] hover:underline">CardNexus, Radiant Mutated Egg</a> and <a href="https://games.gg/palworld/guides/palworld-radiant-mutated-egg-how-to-get-what-hatches/" class="text-[#3ecf8e] hover:underline">Games.gg, Radiant Mutated Egg</a>: Ancient Hatchery unlock and build cost, strong-parent gating, odds by setup, four-star awakened Alpha hatch, Golden Chikipi.</li>
+    </ul>
+    <p class="text-xs text-[#898989] leading-relaxed mt-4">
+      First published 2026-12-24. Fan guide, not affiliated with Pocketpair. Numbers checked against the sources above on 2026-12-24.
+    </p>
+  </section>
+
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/victor-recruitment/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Recruit Victor →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The tower boss whose passive adds 2 points to every mutation roll at his base.
+        </p>
+      </a>
+      <a href="/breeding-how-to/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Palworld Breeding Guide →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Inheritance rules and cake choices underneath every mutation hunt.
+        </p>
+      </a>
+      <a href="/pals/panthalus/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Panthalus: The Guaranteed Legendary →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Capture it to open the World Tree, where every Radiant Gem lives.
+        </p>
+      </a>
+      <a href="/1.1-update/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Palworld 1.1 Side by Side Guide →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Recruitable bosses, Radiant eggs, and the 25-gem level 80 versions.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <div class="mt-10 bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-8 text-center">
+    <h2 class="text-lg font-normal mb-2">Farming the 1-in-20 roll?</h2>
+    <p class="text-sm text-[#898989] mb-5">Share this with anyone still baking plain Cake for a mutation hunt.</p>
+    <div class="flex justify-center">
+      <ShareButtons title="Palworld Awakening and Mutation Guide" />
+    </div>
+    <p class="text-[10px] text-[#4d4d4d] mt-4">Bookmark this page. Awaken the keeper, mutate the queue.</p>
+  </div>
+</BaseLayout>
