@@ -1,0 +1,399 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareButtons from '../modules/seo/ShareButtons.astro';
+
+const faqItems = [
+  {
+    question: 'What is the fastest mount in Palworld?',
+    answer: 'Jetragon, at a base ride sprint speed of 3,300 with its Missile Launcher gear at Technology level 70. Panthalus and Astralym follow at 3,000 and need no saddle. A fully condensed Eidrolon with four matching party Pals reaches about 3,410 before passives, which passes a base Jetragon and loses to a Jetragon built for speed.',
+  },
+  {
+    question: 'Why do some guides say Jetragon unlocks at level 79?',
+    answer: 'Those guides predate patch 1.0.3. Jetragon gear sat at Technology level 79 at the 1.0 launch and moved down to level 70 in 1.0.3, with cheaper materials. Current game data lists level 70, so a level 79 figure marks a stale page.',
+  },
+  {
+    question: 'Why is Xenolord ranked near the bottom on some mount lists?',
+    answer: 'Its ground ride sprint in the game files is 660, and lists that read that field rank it as a slow runner. Xenolord flies at 2,700 with 300 stamina and a saddle at level 66. The flying number is the one you travel on.',
+  },
+  {
+    question: 'Is Jetragon or Xenolord better for long trips?',
+    answer: 'Xenolord for distance, Jetragon for bursts. Xenolord sprints at 2,700 with 300 stamina, and condensing raises its ride speed up to 20 percent, to 3,240. Jetragon sprints at 3,300 on 110 stamina, so it wins short hops and spends long crossings recovering.',
+  },
+  {
+    question: 'What is the fastest ground mount in Palworld?',
+    answer: 'Necromus and Hartalis tie at 1,900 base sprint. Necromus saddles at level 61 with 350 stamina and gains up to 20 percent ride speed from condensing, which puts a finished Necromus ahead. Hartalis saddles at level 70 with 400 stamina and a barrier while mounted.',
+  },
+  {
+    question: 'What is the fastest water mount in Palworld?',
+    answer: 'Neptilius, at 2,000 swim dash speed with 410 stamina and a saddle at level 64. Jormuntide reaches 1,800 at level 40, so most players cross oceans on Jormuntide for a long stretch before Neptilius opens.',
+  },
+  {
+    question: 'Do speed passives stack on mounts?',
+    answer: 'Yes. Different Movement Speed passives add together: Dimensional Leap 50 percent, Swift 30, Runner 20, Legend 20, and Nimble 10. The best four total plus 120 percent, turning Jetragon from 3,300 into about 7,260. Legend gives 20 percent in current game data; older guides repeating 15 percent are working from Early Access values.',
+  },
+  {
+    question: 'What mount should I get first?',
+    answer: 'Direhowl at Technology level 9 for the ground, then Nitewing at level 15 as the first flyer. Beakon at level 29 is the fastest flyer before level 30, and Pyrin at level 29 carries ground travel until the legendary pair at level 61. Surfent at level 16 covers early water crossings.',
+  },
+];
+---
+
+<BaseLayout
+  title="Palworld Fastest Mounts: Jetragon vs the Field (1.1)"
+  description="Jetragon sprints at 3,300, Panthalus and Astralym at 3,000 with no saddle. Flying, ground, and water mounts ranked by speed, stamina, and saddle level."
+  ogImage="/images/jetragon.webp"
+  datePublished="2026-12-29"
+  dateModified="2026-12-29"
+>
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        Palworld <span class="text-[#3ecf8e]">Fastest Mounts</span> Compared
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Palworld 1.1</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">Mount Guide</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      Jetragon still owns the top speed in Palworld at 3,300, and it still runs out of breath doing it. Since 1.0 the field closed in: Panthalus and the 1.1 reward Astralym fly at 3,000 with no saddle and no stamina drain, Eidrolon can pass a base Jetragon with the right party, and Xenolord trades a little speed for nearly three times the stamina. The fastest mount and the mount you want for a cross-map trip are now different answers.
+    </p>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR</p>
+      <ul class="space-y-1.5 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+        <li><strong class="text-[#fafafa]">Fastest overall:</strong> Jetragon at 3,300 ride sprint, 110 stamina, gear at Technology level 70. Old guides saying level 79 predate patch 1.0.3.</li>
+        <li><strong class="text-[#fafafa]">No-saddle flyers:</strong> Panthalus and Astralym both fly at 3,000, need no Pal Gear, and spend no stamina while flying. Astralym arrives from the post-story mission in 1.1.</li>
+        <li><strong class="text-[#fafafa]">The conditional spoiler:</strong> Eidrolon starts at 2,750 and gains up to 24 percent with four matching party Pals at full condensation, about 3,410 before passives.</li>
+        <li><strong class="text-[#fafafa]">Distance pick:</strong> Xenolord at 2,700 with 300 stamina, saddle at level 66, and up to 20 percent more ride speed from condensing.</li>
+        <li><strong class="text-[#fafafa]">Ground leaders:</strong> Necromus and Hartalis tie at 1,900. Necromus saddles earlier at level 61 and pulls ahead once condensed.</li>
+        <li><strong class="text-[#fafafa]">Water leader:</strong> Neptilius at 2,000 swim dash and 410 stamina, saddle at level 64. Jormuntide gives 1,800 at level 40.</li>
+        <li><strong class="text-[#fafafa]">Speed ceiling:</strong> Dimensional Leap, Swift, Runner, and Legend stack to plus 120 percent. A finished Jetragon reaches about 7,260.</li>
+      </ul>
+    </div>
+    <div class="w-full h-64 bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden mt-6">
+      <img
+        src="/images/jetragon.webp"
+        alt="Jetragon, the fastest mount in Palworld at 3,300 ride sprint speed"
+        class="w-full h-full object-contain"
+        loading="eager"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">Jetragon, 3,300 ride sprint on 110 stamina. The speed is real, and so is the landing you plan around it. Image: Pocketpair.</p>
+    <p class="text-sm text-[#898989] leading-relaxed mt-4">
+      Spoiler note: the top of this list is endgame content. Sections below name late bosses and a 1.1 story reward, and skip story scenes.
+    </p>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="how-speed-works" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      1. How mount speed is measured
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Every rideable Pal carries a mounted sprint speed in the game files. That base number holds steady through leveling, talents, souls, and <a href="/awakening-mutation/" class="text-[#3ecf8e] hover:underline">Awakening</a>. Two things move it: Movement Speed passives, which add together and multiply the base, and partner skill level from condensing, which raises ride speed on some mounts and leaves others untouched. Jetragon gains missile damage from condensing. Its speed stays where the files put it.
+      </p>
+      <p>
+        Stamina decides how long the sprint lasts. A flyer that empties its bar drops to cruising speed until it recovers, which is why this guide ranks speed and stamina side by side. Water mounts run on a separate swim dash stat, so they get their own table. Saddle level means the Technology level where the Pal Gear unlocks; breeding can hand you the Pal early, and the saddle still waits for its level.
+      </p>
+    </div>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">Two stale numbers to stop trusting</p>
+      <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+        Jetragon gear at level 79 and Legend at plus 15 percent movement speed both come from older builds. Patch 1.0.3 moved the gear to level 70, and current game data lists Legend at plus 20 percent speed alongside plus 20 percent Attack and Defense. A mount list carrying either old figure has not been rechecked against 1.0 data.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="flying" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      2. Fastest flying mounts
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Pal</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Ride sprint</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Stamina</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Saddle level</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Note</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Jetragon</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">3,300</td><td class="px-4 py-2.5 text-[#b4b4b4]">110</td><td class="px-4 py-2.5 text-[#b4b4b4]">70</td><td class="px-4 py-2.5 text-[#b4b4b4]">Missile launcher while mounted; your own weapons lock out</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Panthalus</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">3,000</td><td class="px-4 py-2.5 text-[#b4b4b4]">No drain flying</td><td class="px-4 py-2.5 text-[#b4b4b4]">None</td><td class="px-4 py-2.5 text-[#b4b4b4]">Same 3,000 cruising and sprinting; quest reward</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Astralym</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">3,000</td><td class="px-4 py-2.5 text-[#b4b4b4]">No drain flying</td><td class="px-4 py-2.5 text-[#b4b4b4]">None</td><td class="px-4 py-2.5 text-[#b4b4b4]">1.1 post-story egg; rider takes no ordinary attack damage</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Shaolong</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">2,800</td><td class="px-4 py-2.5 text-[#b4b4b4]">100</td><td class="px-4 py-2.5 text-[#b4b4b4]">77</td><td class="px-4 py-2.5 text-[#b4b4b4]">Latest saddle on this table</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Eidrolon</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">2,750</td><td class="px-4 py-2.5 text-[#b4b4b4]">130</td><td class="px-4 py-2.5 text-[#b4b4b4]">68</td><td class="px-4 py-2.5 text-[#b4b4b4]">Up to about 3,410 with four Dragon or Dark party Pals, condensed</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Eidrolon Ignis</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">2,750</td><td class="px-4 py-2.5 text-[#b4b4b4]">130</td><td class="px-4 py-2.5 text-[#b4b4b4]">76</td><td class="px-4 py-2.5 text-[#b4b4b4]">Same bonus with Fire or Dragon party Pals</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Xenolord</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">2,700</td><td class="px-4 py-2.5 text-[#b4b4b4]">300</td><td class="px-4 py-2.5 text-[#b4b4b4]">66</td><td class="px-4 py-2.5 text-[#b4b4b4]">Raid egg; condensing adds up to 20 percent ride speed</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Frostallion</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,800</td><td class="px-4 py-2.5 text-[#b4b4b4]">300</td><td class="px-4 py-2.5 text-[#b4b4b4]">62</td><td class="px-4 py-2.5 text-[#b4b4b4]">Your attacks become Ice while mounted</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Frostallion Noct</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,800</td><td class="px-4 py-2.5 text-[#b4b4b4]">300</td><td class="px-4 py-2.5 text-[#b4b4b4]">62</td><td class="px-4 py-2.5 text-[#b4b4b4]">Same speed and stamina, Dark attacks</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Selyne</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,600</td><td class="px-4 py-2.5 text-[#b4b4b4]">300</td><td class="px-4 py-2.5 text-[#b4b4b4]">53</td><td class="px-4 py-2.5 text-[#b4b4b4]">Earliest 300-stamina flyer here</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Faleris / Faleris Aqua</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,400</td><td class="px-4 py-2.5 text-[#b4b4b4]">230</td><td class="px-4 py-2.5 text-[#b4b4b4]">60</td><td class="px-4 py-2.5 text-[#b4b4b4]">Fire and Water variants, identical travel numbers</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Ragnahawk</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,300</td><td class="px-4 py-2.5 text-[#b4b4b4]">150</td><td class="px-4 py-2.5 text-[#b4b4b4]">33</td><td class="px-4 py-2.5 text-[#b4b4b4]">Fastest flyer most players ride for a long stretch</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        <a href="/pals/jetragon/" class="text-[#3ecf8e] hover:underline">Jetragon</a> is a level 70 Legendary Alpha in Sunreach, and its gear doubles as a missile launcher. The catch sits in the stamina column. At 110 it holds top speed in short bursts, and Eternal Engine, plus 75 percent mounted stamina, earns a passive slot on any Jetragon built for travel. The <a href="/legendary-respawn-time/" class="text-[#3ecf8e] hover:underline">respawn guide</a> covers farming the catch itself.
+      </p>
+      <p>
+        <a href="/pals/panthalus/" class="text-[#3ecf8e] hover:underline">Panthalus</a> changed the question in 1.0. It flies at a flat 3,000 with no saddle to craft and no stamina spent holding that speed, so over a long crossing it arrives ahead of a Jetragon that stopped to recover. Astralym joined it in 1.1: beat the World Tree boss, follow Zenara through the End of the World mission, and hatch the egg she hands over. It also flies at 3,000 with no saddle and no stamina drain, and its Homeostasis passive blocks ordinary attack damage to the rider. Extra eggs cost 100 Paloxite Ingots each, and Astralym cannot be bred.
+      </p>
+      <p>
+        Eidrolon is the build-around pick. Its partner skill raises its own Attack and Movement Speed for each other Dragon or Dark Pal in the party, 2 percent per Pal at base and 6 percent at full condensation. Four matching party members put it near 3,410 before passives, past a base Jetragon. The party slots are the price, and a speed-built Jetragon still wins the ceiling race in section 5.
+      </p>
+      <p>
+        Xenolord deserves its own sentence because bad lists bury it. Its ground ride sprint reads 660 in the files, so rankings built on that field place it near the bottom. In the air it sprints at 2,700 with 300 stamina, saddles at level 66, and gains up to 20 percent ride speed from condensing, reaching 3,240. For a player who wants one flyer for everything, that combination beats Jetragon on most real trips.
+      </p>
+    </div>
+    <div class="w-full h-64 bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden my-6">
+      <img
+        src="/images/panthalus.webp"
+        alt="Panthalus, a 3,000 speed flying mount that needs no saddle"
+        class="w-full h-full object-contain"
+        loading="lazy"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">Panthalus holds 3,000 without a saddle or a stamina bar to manage, which wins long crossings against faster sprinters. Image: Pocketpair.</p>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="ground" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      3. Fastest ground mounts
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Pal</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Ride sprint</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Stamina</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Saddle level</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Note</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Necromus</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,900</td><td class="px-4 py-2.5 text-[#b4b4b4]">350</td><td class="px-4 py-2.5 text-[#b4b4b4]">61</td><td class="px-4 py-2.5 text-[#b4b4b4]">Double jump; condensing adds up to 20 percent ride speed</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Hartalis</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,900</td><td class="px-4 py-2.5 text-[#b4b4b4]">400</td><td class="px-4 py-2.5 text-[#b4b4b4]">70</td><td class="px-4 py-2.5 text-[#b4b4b4]">Triple jump and a barrier while mounted; raid egg</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Paladius</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,800</td><td class="px-4 py-2.5 text-[#b4b4b4]">400</td><td class="px-4 py-2.5 text-[#b4b4b4]">61</td><td class="px-4 py-2.5 text-[#b4b4b4]">Triple jump; condensing adds up to 20 percent ride speed</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Ophydia</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,500</td><td class="px-4 py-2.5 text-[#b4b4b4]">100</td><td class="px-4 py-2.5 text-[#b4b4b4]">72</td><td class="px-4 py-2.5 text-[#b4b4b4]">Fast, late, and short on stamina</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Pyrin</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,300</td><td class="px-4 py-2.5 text-[#b4b4b4]">100</td><td class="px-4 py-2.5 text-[#b4b4b4]">29</td><td class="px-4 py-2.5 text-[#b4b4b4]">Fastest ground saddle before level 61</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Pyrin Noct</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,300</td><td class="px-4 py-2.5 text-[#b4b4b4]">100</td><td class="px-4 py-2.5 text-[#b4b4b4]">34</td><td class="px-4 py-2.5 text-[#b4b4b4]">Dark variant, same travel numbers</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Gildane</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,260</td><td class="px-4 py-2.5 text-[#b4b4b4]">200</td><td class="px-4 py-2.5 text-[#b4b4b4]">54</td><td class="px-4 py-2.5 text-[#b4b4b4]">Your attacks become Electric while mounted</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Azurmane</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,260</td><td class="px-4 py-2.5 text-[#b4b4b4]">220</td><td class="px-4 py-2.5 text-[#b4b4b4]">58</td><td class="px-4 py-2.5 text-[#b4b4b4]">Air dash on top of the sprint</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The ground table has a cliff in it. <a href="/pals/necromus/" class="text-[#3ecf8e] hover:underline">Necromus</a>, Hartalis, and <a href="/pals/paladius/" class="text-[#3ecf8e] hover:underline">Paladius</a> sit at 1,800 to 1,900 with 350 to 400 stamina, and the next tier drops to Ophydia at 1,500 with 100 stamina and a level 72 saddle. Necromus and Paladius are the level 60 Legendary Alpha pair in the desert, both saddled at level 61. Hartalis matches Necromus on speed and Paladius on stamina, arrives from the King of Salvation raid, and waits until level 70 for its saddle.
+      </p>
+      <p>
+        Condensing breaks the tie. Necromus and Paladius gain up to 20 percent ride speed at partner level 5, and Hartalis gains no speed from condensing. A finished Necromus outruns a finished Hartalis, while Hartalis keeps the barrier and the triple jump for fights. Ground mounts still earn their slot where flyers cannot go: dungeons, caves, and boss arenas with ceilings.
+      </p>
+    </div>
+    <div class="w-full h-64 bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden my-6">
+      <img
+        src="/images/necromus.webp"
+        alt="Necromus, tied as the fastest ground mount at 1,900 ride sprint"
+        class="w-full h-full object-contain"
+        loading="lazy"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">Necromus ties Hartalis at 1,900, saddles nine levels earlier, and pulls ahead once condensed. Image: Pocketpair.</p>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="water" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      4. Fastest water mounts
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Pal</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Swim dash</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Stamina</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Saddle level</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Note</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Neptilius</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">2,000</td><td class="px-4 py-2.5 text-[#b4b4b4]">410</td><td class="px-4 py-2.5 text-[#b4b4b4]">64</td><td class="px-4 py-2.5 text-[#b4b4b4]">Leaps high over water; swim speed rises with condensing</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Jormuntide</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,800</td><td class="px-4 py-2.5 text-[#b4b4b4]">150</td><td class="px-4 py-2.5 text-[#b4b4b4]">40</td><td class="px-4 py-2.5 text-[#b4b4b4]">The ocean mount most players actually use</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Surfent</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,440</td><td class="px-4 py-2.5 text-[#b4b4b4]">100</td><td class="px-4 py-2.5 text-[#b4b4b4]">16</td><td class="px-4 py-2.5 text-[#b4b4b4]">First water saddle in the game</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Ghangler</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,350</td><td class="px-4 py-2.5 text-[#b4b4b4]">320</td><td class="px-4 py-2.5 text-[#b4b4b4]">31</td><td class="px-4 py-2.5 text-[#b4b4b4]">Party bonus may raise it further; see unconfirmed</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Solmora</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">1,300</td><td class="px-4 py-2.5 text-[#b4b4b4]">220</td><td class="px-4 py-2.5 text-[#b4b4b4]">65</td><td class="px-4 py-2.5 text-[#b4b4b4]">Fishing help; travel speed trails Jormuntide</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        <a href="/pals/neptilius/" class="text-[#3ecf8e] hover:underline">Neptilius</a> leads the water table on both numbers that matter: 2,000 swim dash and 410 stamina, the largest pool of any mount here, with a saddle at level 64. Jormuntide gives up 200 speed and saddles 24 levels earlier at level 40, which makes it the practical ocean mount for most of a playthrough. Surfent at level 16 is where water travel starts, and 1,440 swim dash already beats every early flyer in this guide.
+      </p>
+      <p>
+        Swimming has its own passive family. King of the Waves adds 50 percent water movement speed, Ace Swimmer 40, and Sleek Stroke 30. Whether the general Movement Speed passives also apply on water is still unsettled between sources, so the unconfirmed section carries it.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="early" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      5. The mount ladder by level, and the speed ceiling
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Stage</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Ground</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Flying</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Water</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">First saddles</td><td class="px-4 py-2.5 text-[#b4b4b4]">Direhowl 1,050 at level 9, Univolt 1,100 at 14</td><td class="px-4 py-2.5 text-[#b4b4b4]">Nitewing 750 at level 15</td><td class="px-4 py-2.5 text-[#b4b4b4]">Surfent 1,440 at level 16</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 25 to 40</td><td class="px-4 py-2.5 text-[#b4b4b4]">Pyrin 1,300 at level 29</td><td class="px-4 py-2.5 text-[#b4b4b4]">Helzephyr 1,100 at 25, Beakon 1,200 at 29, Ragnahawk 1,300 at 33</td><td class="px-4 py-2.5 text-[#b4b4b4]">Jormuntide 1,800 at level 40</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Level 47 to 64</td><td class="px-4 py-2.5 text-[#b4b4b4]">Necromus and Paladius at level 61</td><td class="px-4 py-2.5 text-[#b4b4b4]">Selyne 1,600 at 53, Frostallion 1,800 at 62</td><td class="px-4 py-2.5 text-[#b4b4b4]">Neptilius 2,000 at level 64</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Endgame</td><td class="px-4 py-2.5 text-[#b4b4b4]">Hartalis 1,900 at level 70</td><td class="px-4 py-2.5 text-[#b4b4b4]">Xenolord 2,700 at 66, Eidrolon 2,750 at 68, Jetragon 3,300 at 70</td><td class="px-4 py-2.5 text-[#b4b4b4]">Neptilius stays on top</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Mount speed arrives in steps, and the big steps bunch at the end. Beakon at level 29 is the fastest flyer before level 30, Ragnahawk at 33 carries the midgame, and nothing between Ragnahawk and Selyne at level 53 changes how fast you cross the map. Players who feel slow in the 30s and 40s are reading the ladder correctly. The fix is a speed passive on the mount they have, which leads to the ceiling.
+      </p>
+    </div>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm text-left border-collapse">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#2e2e2e]">
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Passive</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Movement Speed</th>
+            <th class="px-4 py-2.5 text-xs font-medium text-[#898989] uppercase tracking-wider">Where it comes from</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Dimensional Leap</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">+50%</td><td class="px-4 py-2.5 text-[#b4b4b4]">World Tree Pals, inheritable; hunger drains 15 percent faster</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Swift</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">+30%</td><td class="px-4 py-2.5 text-[#b4b4b4]">Rare passive, inheritable, also an implant</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Runner</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">+20%</td><td class="px-4 py-2.5 text-[#b4b4b4]">Common passive, inheritable, also an implant</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Legend</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">+20%</td><td class="px-4 py-2.5 text-[#b4b4b4]">Born on Jetragon, Frostallion, Necromus, Paladius, Neptilius; inheritable</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Nimble</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">+10%</td><td class="px-4 py-2.5 text-[#b4b4b4]">Filler slot when a bigger passive is missing</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Eternal Engine</td><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Stamina +75%</td><td class="px-4 py-2.5 text-[#b4b4b4]">Rideable Pals only; swap it in for Runner on long trips</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The best four speed passives total plus 120 percent, so a finished Jetragon sprints near 7,260 and a finished Panthalus near 6,600. Without World Tree access the ceiling is plus 80 percent from Swift, Runner, Legend, and Nimble. For trips that empty the stamina bar, the standard trade swaps Runner for Eternal Engine: plus 100 percent speed with 75 percent more stamina to hold it. Breeding the set onto a legendary means breeding two of the same species, since legendaries produce only themselves; the <a href="/breeding-how-to/" class="text-[#3ecf8e] hover:underline">breeding guide</a> covers inheritance, and implants at the Pal Surgery Table fix the last slot.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="unconfirmed" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      6. What is not confirmed
+    </h2>
+    <ul class="space-y-2 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+      <li><strong class="text-[#fafafa]">Chillet on water:</strong> some speed lists rank Chillet second among swimmers at 1,890 swim dash with a level 11 saddle, and others leave it out of the water table entirely and class it as a ground mount. Until the swim figure is checked in game, Jormuntide is the safe second pick.</li>
+      <li><strong class="text-[#fafafa]">Party bonuses on water:</strong> Ghangler and Jormuntide carry partner bonuses typed as ride speed. Game data does not settle whether that bonus applies while swimming, so their water ceilings stay open.</li>
+      <li><strong class="text-[#fafafa]">General speed passives on water:</strong> sources disagree on whether Dimensional Leap and Swift raise swim speed or only the water-specific passives count. Build a swimmer around King of the Waves, Ace Swimmer, and Sleek Stroke first.</li>
+      <li><strong class="text-[#fafafa]">Astralym base stats:</strong> game-file readers list different HP, Attack, and Defense lines for Astralym. Its 3,000 ride sprint, no-saddle flight, and no stamina drain agree across sources; the combat line does not.</li>
+      <li><strong class="text-[#fafafa]">Exact stamina drain rates:</strong> Pocketpair publishes stamina pools, and drain per second while sprinting comes from player measurement. Rankings here compare pools, which is the part the files settle.</li>
+    </ul>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="first" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      7. What to ride first
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        On a fresh run, saddle Direhowl at level 9, Nitewing at 15, and Surfent at 16, then aim at Beakon or Pyrin at level 29 and Jormuntide at 40. That ladder covers ground, air, and water with no legendary required, and a Swift or Runner passive on any of them beats waiting for the next saddle.
+      </p>
+      <p>
+        In the endgame, pick by trip. Xenolord at level 66 is the one-flyer answer for distance. Panthalus holds 3,000 forever once the quest gives it to you, and Astralym does the same after the story ends. Jetragon at level 70 wins every short hop and every speed ceiling, and Eidrolon rewards a party built around it. On the ground, condense Necromus; on water, saddle Neptilius at 64 and retire the Jormuntide with thanks. The fastest mount in the files is Jetragon. The fastest trip is usually the one that never stops to breathe.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="faq" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      8. FAQ
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Sources
+    </h2>
+    <ul class="space-y-2 text-sm text-[#898989] leading-relaxed list-disc pl-5">
+      <li><a href="https://lanternoutpost.com/palworld/best-mounts/" class="text-[#3ecf8e] hover:underline">Lantern Outpost, Best Mounts in Palworld 1.1</a> and <a href="https://palboard.com.br/en/blog/palworld-mount-ranking-base-vs-max-speed" class="text-[#3ecf8e] hover:underline">PalBoard, Mount Ranking: Base Speed and Real Maximum</a>: flying, ground, and water tables with sprint speed, stamina, and saddle levels from 1.0 and 1.1 game data, plus passive stacking and condensation bonuses.</li>
+      <li><a href="https://game8.co/games/Palworld/archives/440041" class="text-[#3ecf8e] hover:underline">Game8, Jetragon</a> and <a href="https://paldb.gg/pal/jetragon/" class="text-[#3ecf8e] hover:underline">paldb.gg, Jetragon</a>: 3,300 sprint, 110 stamina, level 70 gear, Legend at plus 20 percent. Patch 1.0.3 moved the gear from level 79 to 70.</li>
+      <li><a href="https://game8.co/games/Palworld/archives/440516" class="text-[#3ecf8e] hover:underline">Game8, Fastest Flying Mounts</a> and <a href="https://game8.co/games/Palworld/archives/492094" class="text-[#3ecf8e] hover:underline">Game8, Xenolord</a>: Eidrolon party bonus to about 3,410, Xenolord 2,700 sprint with 300 stamina at level 66 and ride speed from condensing.</li>
+      <li><a href="https://cardnexus.app/palworld/game/astralym" class="text-[#3ecf8e] hover:underline">CardNexus, Astralym</a> and <a href="https://games.gg/palworld/guides/how-to-get-and-hatch-astralym-egg/" class="text-[#3ecf8e] hover:underline">Games.gg, Astralym Egg</a>: End of the World mission after the World Tree boss, 3,000 ride sprint, no saddle, no stamina drain, extra eggs for 100 Paloxite Ingots.</li>
+      <li><a href="https://game8.co/games/Palworld/archives/440547" class="text-[#3ecf8e] hover:underline">Game8, Fastest Ground Mounts</a> and <a href="https://game8.co/games/Palworld/archives/440549" class="text-[#3ecf8e] hover:underline">Game8, Fastest Swimming Mounts</a>: Necromus and Hartalis at 1,900, Paladius at 1,800, Neptilius at 2,000 swim dash, Jormuntide at 1,800.</li>
+      <li><a href="https://www.keengamer.com/articles/guides/palworld-1-0-best-passive-skills-for-combat-mounts-and-base-pals/" class="text-[#3ecf8e] hover:underline">KeenGamer, Best Passive Skills</a>: Dimensional Leap, Swift, Runner, Legend, and Eternal Engine values and the plus 120 percent fastest build.</li>
+    </ul>
+    <p class="text-xs text-[#898989] leading-relaxed mt-4">
+      First published 2026-12-29. Fan guide, not affiliated with Pocketpair. Numbers checked against the sources above on 2026-12-29.
+    </p>
+  </section>
+
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/pals/jetragon/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Jetragon Guide →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Where the fastest mount lives, and how the level 70 Alpha fight goes.
+        </p>
+      </a>
+      <a href="/pals/panthalus/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Panthalus: The Guaranteed Legendary →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The 3,000 speed flyer with no saddle, and the quest that hands it over.
+        </p>
+      </a>
+      <a href="/best-legendary-pals/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Best Legendary Pals →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          All seven legendaries ranked, including the mounts on this page.
+        </p>
+      </a>
+      <a href="/breeding-how-to/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Palworld Breeding Guide →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Inheritance rules for stacking Swift, Runner, and Legend onto a mount.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <div class="mt-10 bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-8 text-center">
+    <h2 class="text-lg font-normal mb-2">Still riding a level 79 Jetragon?</h2>
+    <p class="text-sm text-[#898989] mb-5">Share this with anyone whose mount list predates patch 1.0.3.</p>
+    <div class="flex justify-center">
+      <ShareButtons title="Palworld Fastest Mounts: Jetragon vs the Field (1.1)" />
+    </div>
+    <p class="text-[10px] text-[#4d4d4d] mt-4">Bookmark this page. Speed wins hops, stamina wins crossings.</p>
+  </div>
+</BaseLayout>
