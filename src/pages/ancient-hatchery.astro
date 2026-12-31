@@ -1,0 +1,376 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShareButtons from '../modules/seo/ShareButtons.astro';
+
+const faqItems = [
+  {
+    question: 'How do you unlock the Ancient Hatchery in Palworld?',
+    answer: 'Reach Technology level 76 and spend 8 Ancient Technology Points in the Ancient tree. Building it takes 100 Paloxite Ingot, 50 AI Core, 30 Ancient Civilization Parts, and 20 Ancient Civilization Core, and it needs base electricity to run.',
+  },
+  {
+    question: 'Why is my Ancient Hatchery not producing eggs?',
+    answer: 'Check three things in order: a male and a female Pal assigned to it, cake stocked in it, and power reaching the base. The Hatchery only makes eggs while it has cake, and a browned-out grid stops it like any other electric structure.',
+  },
+  {
+    question: 'Why have I never seen a Radiant Mutated Egg?',
+    answer: 'Two usual causes. Radiant eggs only come from breeding at the Ancient Hatchery, never from a Breeding Farm. And weak parents cannot roll one at all in community testing: use a strong pair such as two Jetragon or two Aegidron, feed Extravagant Vegetable Cake, and keep the solo recruited Victor at that base. Even then the best setup runs about 1 Radiant egg in 33.',
+  },
+  {
+    question: 'Which Victor boosts mutation odds?',
+    answer: 'The Victor who joins alone, through his DNA Modification passive, which adds 2 percentage points to mutation chance while he works at the same base as the Hatchery. The version paired with Shadowbeak does not carry that bonus, and a second Victor adds nothing.',
+  },
+  {
+    question: 'Does the Ancient Hatchery replace the Breeding Farm?',
+    answer: 'For volume, yes. It breeds on a 10-second cycle against the farm 300 seconds, incubates in the same machine across 10 egg slots, and is the only structure that rolls Radiant Mutated Eggs. Keep a farm if you breed occasionally or cannot spare the 50 AI Cores and 1,200 power.',
+  },
+  {
+    question: 'How fast does the Ancient Hatchery burn cake?',
+    answer: 'One cake per breeding cycle, and a cycle takes 10 seconds, so a stocked Hatchery can eat up to six cakes a minute. Vegetable Cake lays two eggs per cake for volume runs. Extravagant Vegetable Cake is the pick when the goal is mutations and Radiant eggs.',
+  },
+  {
+    question: 'Is the Ancient Hatchery worth 50 AI Cores?',
+    answer: 'Yes if you condense workers, chase perfect passives, breed tower boss pairs, or hunt Radiant eggs, because all four reward egg volume. No if you only need a few Paldeck entries, or if those cores would finish your power grid or production line first.',
+  },
+];
+---
+
+<BaseLayout
+  title="Palworld Ancient Hatchery Guide: Cost, Speed, Radiant Eggs"
+  description="The Ancient Hatchery unlocks at level 76 for 8 Ancient points, breeds in 10 seconds, and is the only source of Radiant Mutated Eggs. Cost, cakes, and odds."
+  ogImage="/images/1.1-egg.webp"
+  datePublished="2026-12-31"
+  dateModified="2026-12-31"
+>
+  <section class="mb-10">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 mb-2">
+      <h1 class="text-[28px] font-normal tracking-tight leading-tight">
+        Palworld <span class="text-[#3ecf8e]">Ancient Hatchery</span> Guide
+      </h1>
+      <div class="flex items-center gap-2 text-xs font-medium">
+        <span class="border border-[#3ecf8e]/20 bg-[#3ecf8e]/10 text-[#3ecf8e] px-2.5 py-1 rounded-full">Palworld 1.1</span>
+        <span class="border border-[#2e2e2e] bg-[#1a1a1a] text-[#898989] px-2.5 py-1 rounded-full">Endgame Guide</span>
+      </div>
+    </div>
+    <p class="text-[15px] text-[#b4b4b4] leading-relaxed max-w-3xl">
+      A Breeding Farm takes 300 seconds to make one egg. The Ancient Hatchery takes 10, incubates the egg in the same machine, and since 1.1 it is the only structure that can roll a Radiant Mutated Egg, the one that hatches a four-star, already awakened Alpha. The catch sits in the recipe: 50 AI Cores, 100 Paloxite Ingots, and a 1,200-power draw that never switches off. This guide covers the unlock, the real cost under the recipe, how to run it, and when the cores are better spent elsewhere.
+    </p>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#3ecf8e] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-2">TL;DR</p>
+      <ul class="space-y-1.5 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+        <li><strong class="text-[#fafafa]">Unlock:</strong> Technology level 76, 8 Ancient Technology Points. Build cost is 100 Paloxite Ingot, 50 AI Core, 30 Ancient Civilization Parts, and 20 Ancient Civilization Core.</li>
+        <li><strong class="text-[#fafafa]">Speed:</strong> a 10-second breeding cycle against the Breeding Farm 300 seconds, with 10 incubation slots in the same machine. Cake supply becomes the bottleneck, at up to six cakes a minute.</li>
+        <li><strong class="text-[#fafafa]">Running cost:</strong> 1,200 power, two assigned Pals, and one cake per cycle. No cake or no power means no eggs.</li>
+        <li><strong class="text-[#fafafa]">Radiant eggs:</strong> only from this structure, never from a Breeding Farm. Community estimates put the best setup, Extravagant Vegetable Cake plus the solo Victor at the base, near 1 Radiant egg in 33.</li>
+        <li><strong class="text-[#fafafa]">Parents matter:</strong> weak pairs cannot roll a Radiant egg in community testing. Two Jetragon or two Aegidron are the standard hunting pair.</li>
+        <li><strong class="text-[#fafafa]">Verdict:</strong> build it for condensation copies, passive hunts, tower boss pairs, and Radiant rolls. Skip it for a few Paldeck entries.</li>
+      </ul>
+    </div>
+    <div class="w-full bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden mt-6">
+      <img
+        src="/images/1.1-egg.webp"
+        alt="A Radiant Mutated Egg glowing inside the Ancient Hatchery in Palworld"
+        class="w-full h-auto"
+        loading="eager"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">A Radiant Mutated Egg in the Ancient Hatchery. Since 1.1, this machine is the only place that egg can come from. Image: Pocketpair.</p>
+    <p class="text-sm text-[#898989] leading-relaxed mt-4">
+      Spoiler note: the Hatchery is endgame content. The steps below name regions, bosses, and items, and skip story scenes.
+    </p>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="unlock" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      1. Unlock and build cost
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The Ancient Hatchery sits in the Ancient Technology tree at level 76 and costs 8 Ancient Technology Points. Those points come from boss progression rather than levelling, so the gate is your boss clear list as much as your level. Game8, Games.gg, and CardNexus all list the same unlock and the same four build materials.
+      </p>
+    </div>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-[#2e2e2e] text-left">
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Requirement</th>
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Amount</th>
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Where it comes from</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Technology level</td><td class="px-4 py-2.5 text-[#b4b4b4]">76</td><td class="px-4 py-2.5 text-[#b4b4b4]">Ancient Technology tree, Pal tab of the build menu</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Ancient Technology Points</td><td class="px-4 py-2.5 text-[#b4b4b4]">8</td><td class="px-4 py-2.5 text-[#b4b4b4]">Boss progression currency, not regular points</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Paloxite Ingot</td><td class="px-4 py-2.5 text-[#b4b4b4]">100</td><td class="px-4 py-2.5 text-[#b4b4b4]">Smelted from World Tree materials</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">AI Core</td><td class="px-4 py-2.5 text-[#b4b4b4]">50</td><td class="px-4 py-2.5 text-[#b4b4b4]">Crafted at the Advanced Workshop</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Ancient Civilization Parts</td><td class="px-4 py-2.5 text-[#b4b4b4]">30</td><td class="px-4 py-2.5 text-[#b4b4b4]">Alpha Pal drops</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Ancient Civilization Core</td><td class="px-4 py-2.5 text-[#b4b4b4]">20</td><td class="px-4 py-2.5 text-[#b4b4b4]">Crates and relic recycling, plus 50 more inside the AI Cores</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The build sheet understates the bill. Each AI Core recipe itself contains 1 Ancient Civilization Core, so the 50 cores in the recipe hide 50 more, for 70 Ancient Civilization Cores in total. Palworld-db counts the full sub-recipe chain at 1,100 Soralite as well, and advises buying the level 72 Soralite Quarry before the Hatchery so that supply runs itself. Start the AI Core queue the day you decide you want the machine, and gather the World Tree materials while it grinds. The 30 Ancient Civilization Parts are the easy line at this stage.
+      </p>
+      <p>
+        Placement has two rules that catch people out. The Hatchery must sit inside base range, and it cannot be built in a raid boss arena. Plan the breeding base around it rather than squeezing it into a raid layout.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="running" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      2. How it runs
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Assign one male and one female Pal, stock cake, and keep the grid powered. The machine breeds and incubates in one unit, so eggs never make the walk from farm to incubator row. Game8 lists 10 egg slots, with Set Egg for one egg and Set All Eggs for a batch, and hatched Pals collect from the Hatchery itself. Its in-game description also promises a higher inheritance rate for rare skills, though no guide has published the exact figure behind that line.
+      </p>
+    </div>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-[#2e2e2e] text-left">
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Structure</th>
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Tech level</th>
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Power</th>
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">What it does</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Breeding Farm</td><td class="px-4 py-2.5 text-[#b4b4b4]">19</td><td class="px-4 py-2.5 text-[#b4b4b4]">None</td><td class="px-4 py-2.5 text-[#b4b4b4]">Makes eggs on a 300-second cycle, 1 cake per egg</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Egg Incubator</td><td class="px-4 py-2.5 text-[#b4b4b4]">10</td><td class="px-4 py-2.5 text-[#b4b4b4]">None</td><td class="px-4 py-2.5 text-[#b4b4b4]">Hatches 1 egg, temperature managed by hand</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Large Incubator</td><td class="px-4 py-2.5 text-[#b4b4b4]">48</td><td class="px-4 py-2.5 text-[#b4b4b4]">None</td><td class="px-4 py-2.5 text-[#b4b4b4]">Hatches 10 eggs at once, still no power needed</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Large-Scale Electric Egg Incubator</td><td class="px-4 py-2.5 text-[#b4b4b4]">58</td><td class="px-4 py-2.5 text-[#b4b4b4]">800</td><td class="px-4 py-2.5 text-[#b4b4b4]">10 eggs at optimal temperature</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Ancient Hatchery</td><td class="px-4 py-2.5 text-[#b4b4b4]">76</td><td class="px-4 py-2.5 text-[#b4b4b4]">1,200</td><td class="px-4 py-2.5 text-[#b4b4b4]">Breeds in 10 seconds and hatches in the same machine, 10 slots, better rare-skill inheritance</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Speed moves the bottleneck. On a farm, time limits you. On the Hatchery, cake does: every 10-second cycle eats one cake, so a fed machine can burn up to six cakes a minute. Set up the kitchen before the machine, with cooking Pals, cold storage, and ingredient farms near the Hatchery, and clear Palbox space for batches of finished Pals. The <a href="/breeding-how-to/" class="text-[#3ecf8e] hover:underline">breeding guide</a> covers the inheritance rules underneath every batch.
+      </p>
+    </div>
+    <div class="mt-5 bg-[#0d0d0d] border-l-2 border-[#f59e0b] rounded-r-lg p-5">
+      <p class="text-sm text-[#fafafa] font-semibold mb-1">Power first, machine second</p>
+      <p class="text-[15px] text-[#b4b4b4] leading-relaxed">
+        The 1,200 draw is always on, on top of whatever your furnaces and workbenches already pull. A grid that browns out under normal production will stall the Hatchery and the AI Core queue feeding it. Bank the cores and the power headroom before you place the frame.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="cakes" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      3. Which cake to feed it
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        All five cakes work in the Hatchery, and the right pick depends on what the batch is for. Volume runs want eggs per cake. Mutation and Radiant hunts want the odds cake. Passive lines want the inheritance cake once the parents are final.
+      </p>
+    </div>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-[#2e2e2e] text-left">
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Cake</th>
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Unlock</th>
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Effect</th>
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Use it for</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Cake</td><td class="px-4 py-2.5 text-[#b4b4b4]">Level 17</td><td class="px-4 py-2.5 text-[#b4b4b4]">One normal egg, no bonus</td><td class="px-4 py-2.5 text-[#b4b4b4]">Cheap filler cycles</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Mushroom Cake</td><td class="px-4 py-2.5 text-[#b4b4b4]">Level 30</td><td class="px-4 py-2.5 text-[#b4b4b4]">Small talent boost on the offspring</td><td class="px-4 py-2.5 text-[#b4b4b4]">Talent grinding</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Vegetable Cake</td><td class="px-4 py-2.5 text-[#b4b4b4]">Level 47</td><td class="px-4 py-2.5 text-[#b4b4b4]">Two eggs from one cycle</td><td class="px-4 py-2.5 text-[#b4b4b4]">Condensation copies and volume</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Extravagant Vegetable Cake</td><td class="px-4 py-2.5 text-[#b4b4b4]">Level 60</td><td class="px-4 py-2.5 text-[#b4b4b4]">Mutation chance from about 1% to 3%, plus a talent boost</td><td class="px-4 py-2.5 text-[#b4b4b4]">Mutation and Radiant hunts</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Special Cake</td><td class="px-4 py-2.5 text-[#b4b4b4]">Level 74</td><td class="px-4 py-2.5 text-[#b4b4b4]">Four parent passives inherited</td><td class="px-4 py-2.5 text-[#b4b4b4]">Locking in a finished passive line</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Vegetable Cake deserves a second look from Radiant hunters. It keeps the base odds and lays two eggs per cake, and each egg rolls on its own, so it halves the ingredient cost per roll. The Extravagant cake still wins on odds per egg, which matters when Victor and strong parents are already in place and your time is the scarce input. Our <a href="/awakening-mutation/" class="text-[#3ecf8e] hover:underline">awakening and mutation guide</a> tables the full mutation system behind these numbers.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="radiant" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      4. Radiant Mutated Eggs, the 1.1 reason to build it
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        Pocketpair added the Radiant Mutated Egg in the 1.1 Side by Side notes on 2026-12-15 with one line: a rare chance when breeding at the Ancient Hatchery, hatching more powerful individuals of various species. No rate, no species pool, no stat list. Everything precise below comes from community game-file reading and large-sample testing since launch, and it is labelled that way in the sources.
+      </p>
+      <p>
+        The roll stacks on the normal mutation roll. Community data puts base mutation near 1% per egg, Extravagant Vegetable Cake adds 2 points, and the solo recruited <a href="/victor-recruitment/" class="text-[#3ecf8e] hover:underline">Victor</a> at the same base adds 2 more through DNA Modification. About 60% of qualifying mutations at the Hatchery then turn Radiant, which produces the planning figures in the table.
+      </p>
+    </div>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-[#2e2e2e] text-left">
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Setup</th>
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Mutation chance</th>
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Radiant chance</th>
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">About</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Any other cake</td><td class="px-4 py-2.5 text-[#b4b4b4]">1%</td><td class="px-4 py-2.5 text-[#b4b4b4]">0.6%</td><td class="px-4 py-2.5 text-[#b4b4b4]">1 in 167 eggs</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Extravagant Vegetable Cake</td><td class="px-4 py-2.5 text-[#b4b4b4]">3%</td><td class="px-4 py-2.5 text-[#b4b4b4]">1.8%</td><td class="px-4 py-2.5 text-[#b4b4b4]">1 in 56 eggs</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Extravagant cake plus Victor at the base</td><td class="px-4 py-2.5 text-[#b4b4b4]">5%</td><td class="px-4 py-2.5 text-[#b4b4b4]">3%</td><td class="px-4 py-2.5 text-[#b4b4b4]">1 in 33 eggs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="w-full bg-[#141414] border border-[#2e2e2e] rounded-xl overflow-hidden mt-6">
+      <img
+        src="/images/jetragon.webp"
+        alt="Jetragon, the standard strong parent for Radiant egg hunting in Palworld"
+        class="w-full h-auto"
+        loading="lazy"
+      />
+    </div>
+    <p class="text-xs text-[#898989] mt-2">Two Jetragon are the standard Radiant hunting pair. The parents decide whether the egg can turn Radiant, never which species hatches. Image: Pocketpair.</p>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed mt-4">
+      <p>
+        Parents gate the roll. Community testing is consistent that weak pairs never produce a Radiant egg, while strong same-species pairs such as two <a href="/pals/jetragon/" class="text-[#3ecf8e] hover:underline">Jetragon</a> or two Aegidron do, and the species inside is drawn from a wider pool rather than the parents normal child. What hatches is the payoff: an Alpha at level 1 with four condensation stars, awakening already applied, perfect talents, one work suitability at level 10, and a mutation-only passive such as Babysitter, Heavily Armored, Idiosyncratic, Immortality, or Sky Strider. The rarest slot in the pool is the Golden Chikipi, which lays Golden Eggs at a Ranch that sell for 1,000,000 gold each and comes from no other source.
+      </p>
+      <p>
+        Run parents whose ordinary eggs still pay rent. At 1 in 33, about 32 normal eggs land between Radiant ones, so pick a pair you also want condensation copies or passives from, and the hunt funds itself while it runs.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="worth" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      5. Is it worth 50 AI Cores?
+    </h2>
+    <div class="overflow-x-auto rounded-lg border border-[#2e2e2e] bg-[#1a1a1a] my-5">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-[#2e2e2e] text-left">
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Your goal</th>
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Build it?</th>
+            <th class="px-4 py-3 text-[#fafafa] font-semibold">Why</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#2e2e2e]">
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Fill a few Paldeck entries</td><td class="px-4 py-2.5 text-[#b4b4b4]">No</td><td class="px-4 py-2.5 text-[#b4b4b4]">A Breeding Farm and Large Incubator do the job for a fraction of the cost</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Condense base workers</td><td class="px-4 py-2.5 text-[#b4b4b4]">Yes</td><td class="px-4 py-2.5 text-[#b4b4b4]">Copies become the whole job, and Vegetable Cake doubles eggs per cycle</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Perfect passives on a carry</td><td class="px-4 py-2.5 text-[#b4b4b4]">Yes</td><td class="px-4 py-2.5 text-[#b4b4b4]">Attempts per hour decide passive hunts, and rare-skill inheritance improves</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Tower boss pairs from 1.1</td><td class="px-4 py-2.5 text-[#b4b4b4]">Yes</td><td class="px-4 py-2.5 text-[#b4b4b4]">Grizzbolt, Lyleen, Orserk, Faleris, Shadowbeak, Selyne, Bastigor, and Shaolong breeding lines all reward volume</td></tr>
+          <tr class="bg-[#171717]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Radiant eggs or Golden Chikipi</td><td class="px-4 py-2.5 text-[#b4b4b4]">Yes</td><td class="px-4 py-2.5 text-[#b4b4b4]">Only this machine rolls them, and 10-second cycles stack rolls fast</td></tr>
+          <tr class="bg-[#1a1a1a]"><td class="px-4 py-2.5 text-[#fafafa] whitespace-nowrap">Power grid still failing</td><td class="px-4 py-2.5 text-[#b4b4b4]">Wait</td><td class="px-4 py-2.5 text-[#b4b4b4]">Fix generation first, or the 1,200 draw stalls everything else</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        The pattern is simple. The Hatchery pays off when you need many eggs, and every extra project you run through it makes the 50 AI Cores cheaper. Compare it against your next best use of those cores, never against materials sitting idle.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="unconfirmed" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      6. What is not confirmed
+    </h2>
+    <ul class="space-y-2 text-[15px] text-[#b4b4b4] leading-relaxed list-disc pl-5">
+      <li><strong class="text-[#fafafa]">Official Radiant rates:</strong> Pocketpair published no percentages. The 1-in-167, 1-in-56, and 1-in-33 figures are community game-file reading plus large-sample testing, solid for planning and still estimates.</li>
+      <li><strong class="text-[#fafafa]">The exact parent threshold:</strong> testers agree weak pairs never roll Radiant and strong pairs do. The precise breeding-rank cutoff behind that gate is reported differently between guides and remains unpublished by Pocketpair.</li>
+      <li><strong class="text-[#fafafa]">The rare-skill inheritance bonus:</strong> the in-game description promises a higher rate and Game8 repeats it, but no source we checked publishes the number. Treat it as a bonus on top of the speed, never as the reason to build.</li>
+      <li><strong class="text-[#fafafa]">Build workload:</strong> Game8 lists 10,000, while PalMods and Palworld-db list 1,000,000. Expect the assembly itself to take a while either way, and staff it with your best builders.</li>
+      <li><strong class="text-[#fafafa]">The Radiant species pool:</strong> which species can hatch, and Golden Chikipi exact share, are still being documented from hatches. Parents do not choose the species.</li>
+    </ul>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="first" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      7. What to do first
+    </h2>
+    <div class="space-y-4 text-[15px] text-[#b4b4b4] leading-relaxed">
+      <p>
+        If you are below level 76 or short on Ancient points, keep breeding on the farm and bank boss clears. Buy the Soralite Quarry at level 72 when it opens, since the Hatchery recipe chain eats Soralite in bulk, and start the AI Core queue early because 50 cores is the long pole.
+      </p>
+      <p>
+        If the unlock is in reach, sequence it in this order: power headroom for 1,200 more draw, all 50 AI Cores and 100 Paloxite Ingots banked, cake kitchen stocked for the batch you plan, then the machine. Assign a strong pair, feed Extravagant Vegetable Cake for Radiant rolls or Vegetable Cake for copies, station the solo Victor at that base, and let the 10-second cycle work. The <a href="/1.1-update/" class="text-[#3ecf8e] hover:underline">1.1 Side by Side guide</a> covers the rest of what changed around it.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 id="faq" class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e] scroll-mt-24">
+      8. FAQ
+    </h2>
+    <div class="space-y-3">
+      {faqItems.map((item) => (
+        <div class="bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5">
+          <h3 class="text-[16px] font-normal text-[#fafafa] mb-2">{item.question}</h3>
+          <p class="text-sm text-[#b4b4b4] leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-[20px] font-normal text-[#fafafa] mb-4 pb-2 border-b border-[#2e2e2e]">
+      Sources
+    </h2>
+    <ul class="space-y-2 text-sm text-[#898989] leading-relaxed list-disc pl-5">
+      <li>Pocketpair, Side by Side v1.1 notes (Steam announcement, 2026-12-15): Radiant Mutated Eggs added, with a rare chance when breeding at the Ancient Hatchery and more powerful individuals of various species. Hero image from the 1.1 announcement.</li>
+      <li><a href="https://game8.co/games/Palworld/archives/610225" class="text-[#3ecf8e] hover:underline">Game8, How to Get Ancient Hatchery</a> and <a href="https://games.gg/palworld/guides/palworld-radiant-mutated-egg-how-to-get-what-hatches/" class="text-[#3ecf8e] hover:underline">Games.gg, Radiant Mutated Egg</a>: level 76 unlock, 8 Ancient Technology Points, the four build materials, cake requirement, 10 egg slots with Set Egg and Set All Eggs, higher rare-passive inheritance.</li>
+      <li><a href="https://www.palmods.gg/blog/palworld-ancient-hatchery-50-ai-cores" class="text-[#3ecf8e] hover:underline">PalMods, Ancient Hatchery in 1.1</a> and <a href="https://www.neoseeker.com/palworld/Breeding_Guide" class="text-[#3ecf8e] hover:underline">Neoseeker, Breeding Guide</a>: 10-second breeding cycle against the farm 300 seconds, one cake per cycle, cake effects, tower boss breeding pairs.</li>
+      <li><a href="https://www.palworld-db.com/guides/how-to-get-ancient-hatchery" class="text-[#3ecf8e] hover:underline">Palworld-db, Ancient Hatchery</a> and <a href="https://paldb.cc/Pal" class="text-[#3ecf8e] hover:underline">paldb.gg structure data</a>: 1,200 power draw, 10 slots, placement limits, sub-recipe totals including 70 Ancient Civilization Cores.</li>
+      <li><a href="https://cardnexus.app/palworld/game/radiant-mutated-egg" class="text-[#3ecf8e] hover:underline">CardNexus, Radiant Mutated Egg</a>: odds by setup from game-file reading and a 2,277-egg community test, strong-parent gating, four-star awakened Alpha hatch, Golden Chikipi.</li>
+    </ul>
+    <p class="text-xs text-[#898989] leading-relaxed mt-4">
+      First published 2026-12-31. Fan guide, not affiliated with Pocketpair. Numbers checked against the sources above on 2026-12-31.
+    </p>
+  </section>
+
+  <section class="mt-10 border-t border-[#2e2e2e] pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/awakening-mutation/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Awakening and Mutation Guide →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The crystal costs and mutation odds the Radiant egg shortcut skips.
+        </p>
+      </a>
+      <a href="/victor-recruitment/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          How to Recruit Victor →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          The tower boss whose passive adds 2 points to every mutation roll at his base.
+        </p>
+      </a>
+      <a href="/breeding-how-to/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Palworld Breeding Guide →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Inheritance rules and cake choices underneath every Hatchery batch.
+        </p>
+      </a>
+      <a href="/1.1-update/" class="block bg-[#1a1a1a] border border-[#2e2e2e] rounded-lg p-5 hover:border-[#3ecf8e]/30 hover:bg-[#1e1e1e] transition-all group">
+        <p class="text-sm font-semibold text-[#fafafa] group-hover:text-[#3ecf8e] transition-colors mb-1">
+          Palworld 1.1 Side by Side Guide →
+        </p>
+        <p class="text-xs text-[#898989] leading-relaxed">
+          Recruitable bosses, Radiant eggs, and everything else 1.1 changed.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <div class="mt-10 bg-[#1a1a1a] border border-[#2e2e2e] rounded-xl p-8 text-center">
+    <h2 class="text-lg font-normal mb-2">Still walking eggs to an incubator?</h2>
+    <p class="text-sm text-[#898989] mb-5">Share this with anyone saving AI Cores without a plan for them.</p>
+    <div class="flex justify-center">
+      <ShareButtons title="Palworld Ancient Hatchery Guide" />
+    </div>
+    <p class="text-[10px] text-[#4d4d4d] mt-4">Bookmark this page. Cake in, eggs out, Radiant eventually.</p>
+  </div>
+</BaseLayout>
